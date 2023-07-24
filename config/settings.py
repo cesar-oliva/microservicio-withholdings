@@ -28,7 +28,8 @@ SECRET_KEY = 'django-insecure-=l@jxho_cq2*cxqk21d(x3#sj!w9j39fuac9i^wv=9rk45y@#n
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['192.168.81.128','localhost','127.0.0.1']
+#ALLOWED_HOSTS = ['192.168.81.128','localhost','127.0.0.1']
+ALLOWED_HOSTS = ['192.168.1.2','localhost','127.0.0.1']
 
 
 # Application definition
@@ -89,7 +90,8 @@ DATABASES = {
         'NAME': 'lubresrl',
         'ENGINE': 'django.db.backends.mysql',
         'USER': 'admin',
-        'PASSWORD': '110900',
+        #'PASSWORD': '110900',
+	'PASSWORD': 'lubresrl',
         'HOST': 'localhost',
         'PORT': '3306'
         #'PASSWORD': getpass(),
