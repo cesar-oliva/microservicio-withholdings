@@ -1,4 +1,0 @@
-#ignorar migrations
-/django-lubresrl/apps/rrhh/migrations
-/django-lubresrl/apps/main/migrations
-/django-lubresrl/apps/adm/migrations
