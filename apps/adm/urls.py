@@ -1,6 +1,6 @@
-from django.conf.urls import url
-from  . import views
+from django.urls import path
+from adm.views import adm_retenciones
 
 urlpatterns = [
-	url(r'^$', views.post_list, name='post_list'),
+	path("adm/retenciones/", adm_retenciones ),
 ]
