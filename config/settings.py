@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.join(BASE_DIR,'apps')) # definir carpeta apps
 SECRET_KEY = 'django-insecure-=l@jxho_cq2*cxqk21d(x3#sj!w9j39fuac9i^wv=9rk45y@#n'
 
 # SECURITY WARNING: don't run with debug turned on in production!
+SECURE_CROSS_ORIGIN_OPENER_POLICY = None # coorige error en consola de  cors
 DEBUG = True
 
 ALLOWED_HOSTS = ['192.168.81.128','localhost','127.0.0.1']
@@ -132,6 +133,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR,"static_global")
+]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field

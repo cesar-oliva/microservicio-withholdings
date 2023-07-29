@@ -1,11 +1,11 @@
 from django.db import models
 
 # Create your models here.
-class Levy(models.Model):
+class Retention(models.Model):
     class Meta:
-        app_label = 'levy'
-        verbose_name = 'levy'
-        verbose_name_plural = 'levies'
+        app_label = 'Retention'
+        verbose_name = 'retention'
+        verbose_name_plural = 'retentions'
         ordering = 'number'
 
     def __str__(self):

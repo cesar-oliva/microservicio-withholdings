@@ -20,6 +20,6 @@ from config.views import greeting
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('greeting/',greeting),
-    path('', include('apps.adm.urls'))
+    path('',greeting),
+    path('adm/', include('apps.adm.urls'))
 ]
