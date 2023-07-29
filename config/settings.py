@@ -30,7 +30,7 @@ SECURE_CROSS_ORIGIN_OPENER_POLICY = None # coorige error en consola de  cors
 DEBUG = True
 
 ALLOWED_HOSTS = ['192.168.81.128','localhost','127.0.0.1']
-
+#ALLOWED_HOSTS = ['192.168.1.2','localhost','127.0.0.1']
 
 # Application definition
 
@@ -91,6 +91,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'USER': 'admin',
         'PASSWORD': '110900',
+        #'PASSWORD': 'lubresrl',
         'HOST': 'localhost',
         'PORT': '3306'
         #'PASSWORD': getpass(),
@@ -134,7 +135,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR,"static_global")
+    os.path.join(BASE_DIR,"static")
 ]
 
 # Default primary key field type
