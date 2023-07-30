@@ -1,5 +1,17 @@
+:root {
+    --bg-color-green: #00AF41;
+    --bg-color-black: #000000;
+    --bg-color-blue: #0091D2;
+    --bg-color-brown: #B8876E;
+}
+    
 .navbar{
-    margin: 1% auto;
-    padding-left: 15px;
-    background-color: grey;
+    background-color: #00AF41;
+}
+.navbar-brand{
+    margin-left: 10px;
+}
+.collapse{
+    justify-content: space-between;
+    
 }
