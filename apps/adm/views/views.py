@@ -1,11 +1,27 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from adm.models.retention import Retention
 
 # Create your views here.
-def index(request):
+def home(request):
     return render(request, 'adm/index.html')
 
 def retention_generate(request):
+    next = Retention.objects.latest('date') 
     return render(request, 'retention/generate.html')
 
 def retention_details(request):
-    return render(request, 'retention/details.html')
+    retention = Retention.objects.all()
+    return render(request, 'retention/details.html',{"retention":retention})
+
+def retention_register(request):
+    date =  request.POST['txtDate']
+    number = request.POST['txtNumber']
+    company = request.POST['txtCompany']
+    tax = request.POST['txtTax']
+    receip = request.POST['txtReceip']
+    amount = request.POST['txtAmount']
+    total = request.POST['txtTotal']
+
+    retention =  Retention.objects.create(
+		date=date, number=number,company=company, tax=tax,receip=receip, amount=amount,total=total)
+    return redirect('/')
