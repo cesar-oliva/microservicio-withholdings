@@ -43,9 +43,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'fontawesomefree',
     # my apps
-    'apps.main',
-    'apps.rrhh',
-    'apps.adm',
+    'main',
+    'rrhh',
+    'adm',
 ]
 
 MIDDLEWARE = [

@@ -1,11 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Details</title>
-    </head>
-    <body>
-        <h1> Es el detalle</h1>
-    </body>
-</html>
+{% extends '../templates/index.html' %}
+{% block title %} Retenciones{% endblock %}
+
+{% block content%}
+<div class="container">
+    <div class="row">
+        <div class="col-sm-6">
+            <h3>Detalle de Retenciones</h3>
+        </div>
+        <div class="col-sm-6">
+            <a class="btn btn-primary d-block" asp-action="Create" asp-controller="Employee">Generar Nueva Retencion</a>
+        </div>
+    </div>
+    <!--breadcrumb-->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href='/adm'>Administracion</a></li>
+            <li class="breadcrumb-item"><a href='/adm/retencion'>Retencion</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Detalle</li>
+        </ol>
+    </nav>
+</div>
+{% endblock %}

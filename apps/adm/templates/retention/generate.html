@@ -3,45 +3,85 @@
 
 {% block content%}
 <div class="container">
-  <form>  
-    <div class="form-group col-3">
-      <label for="exampleFormControlInput1">Date</label>
-      <input type="date" class="form-control" placeholder="29/07/2023">
-    </div>
+  <form>
+    <label for="exampleFormControlInput1"><strong>Detalle de Comprobante</strong></label>
+    <br> 
+    <div style="display:flex">
+      <div class="form-group pe-5 col-3">
+        <label for="exampleFormControlInput1">Fecha</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text" id="basic-addon1">fecha</span>
+          <input type="date" class="form-control" placeholder="29/07/2023">
+        </div>
+      </div>
+      <div class="form-group col-6">
+        <label for="exampleFormControlSelect1">Numero de Certificado</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text" id="basic-addon1">numero</span>
+          <input type="text" class="form-control" placeholder="0000-02563" disabled>
+        </div>
+      </div>
+    </div> 
+
+    <label for="exampleFormControlInput1"><strong>Detalle de Cliente</strong></label>
     <br>
-    <label for="exampleFormControlInput1"><strong>Customer Details</strong></label>
-    <br>
-    <div class="form-group col-6">
-      <label for="exampleFormControlSelect1">CUIT</label>
-      <div class="input-group mb-3">
-        <span class="input-group-text" id="basic-addon1">number</span>
-        <input type="text" class="form-control" placeholder="cuit" placeholder="23284795849">
+    <div style="display:flex">
+      <div class="form-group pe-5 col-3">
+        <label for="exampleFormControlSelect1">CUIT</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text" id="basic-addon1">numero</span>
+          <input type="text" class="form-control" placeholder="23284795849">
+        </div>
+      </div>
+      <div class="form-group col-6">
+        <label for="exampleFormControlSelect1">Razon Social</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text" id="basic-addon1">nombre</span>
+          <input type="text" class="form-control" placeholder="Oliva Cesar Oscar" disabled>
+        </div>
       </div>
     </div>
-    <div class="form-group col-6">
-      <label for="exampleFormControlSelect1">Company</label>
-      <div class="input-group mb-3">
-        <span class="input-group-text" id="basic-addon1">name</span>
-        <input type="text" class="form-control" placeholder="Oliva Cesar Oscar" disabled>
+    <div style="display:flex">
+      <div class="form-group pe-5 col-6">
+        <label for="exampleFormControlSelect1">Direccion</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text" id="basic-addon1">calle</span>
+          <input type="text" class="form-control" placeholder="Av. Sarmiento 785" disabled>
+        </div>
+      </div>
+      <div class="form-group col-3">
+        <label for="exampleFormControlSelect1">Alicuota</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text" id="basic-addon1">%</span>
+          <input type="text" class="form-control" placeholder="3.5" disabled>
+        </div>
       </div>
     </div>
-    <div class="form-group col-6">
-      <label for="exampleFormControlSelect1">Address</label>
-      <div class="input-group mb-3">
-        <span class="input-group-text" id="basic-addon1">street</span>
-        <input type="text" class="form-control" placeholder="Av. Sarmiento 785" disabled>
+
+    <label for="exampleFormControlInput1"><strong>Detalle de Operacion</strong></label>
+    <br>
+    <div style="display:flex">
+      <div class="form-group pe-5 col-3">
+        <label for="exampleFormControlSelect1">Comprobante de Origen</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text" id="basic-addon1">numero</span>
+          <input type="text" class="form-control" placeholder="0000-0036">
+        </div>
       </div>
-    </div>
-    <br>
-    <label for="exampleFormControlInput1"><strong>Operations Details</strong></label>
-    <br>
-    <div class="form-group">
-      <label for="exampleFormControlSelect2">Example multiple select</label>
-      <input type="text" class="form-control" id="exampleFormControlInput2" placeholder="Oliva Cesar Oscar" disabled>
-    </div>
-    <div class="form-group">
-      <label for="exampleFormControlTextarea1">Example textarea</label>
-      <input type="text" class="form-control" id="exampleFormControlInput2" placeholder="Oliva Cesar Oscar" disabled>
+      <div class="form-group pe-5 col-3">
+        <label for="exampleFormControlSelect1">Monto del Comprobante</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text" id="basic-addon1">$</span>
+          <input type="text" class="form-control" placeholder="250000,00">
+        </div>
+      </div>
+      <div class="form-group col-3">
+        <label for="exampleFormControlSelect1">Monto de Retencion</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text" id="basic-addon1">$</span>
+          <input type="text" class="form-control" placeholder="8750,00" disabled>
+        </div>
+      </div>
     </div>
   </form>
 </div>

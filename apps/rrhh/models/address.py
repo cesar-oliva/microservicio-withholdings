@@ -7,6 +7,7 @@ class Address(models.Model):
         app_label = 'rrhh'
         verbose_name = 'Address'
         verbose_name_plural = 'Addresses'
+        ordering = ['id']
 
     def __str__(self):
         return self.address
