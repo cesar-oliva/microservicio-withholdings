@@ -98,6 +98,6 @@ class Employee(Person):
     task = models.ForeignKey(Task, on_delete=models.CASCADE, blank=True, null=True)
     start_date = models.DateField('start date', blank=True, null=True)
     end_date = models.DateField('end date',blank=True, null=True)
-    image = models.FileField(upload_to='rrhh/employee/', blank=True, null=True)
+    image = models.ImageField(verbose_name="Image", upload_to='rrhh/employee')
     user = models.OneToOneField(User, on_delete=models.CASCADE, blank=True, null=True)
     age = property(get_age, set_age)
