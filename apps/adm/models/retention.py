@@ -11,7 +11,7 @@ class Retention(models.Model):
         ordering = ['number']
 
     def __str__(self):
-        return self.total
+        return self.receipt
 
     date = models.DateField(default=datetime.now, verbose_name='Fecha')
     number = models.IntegerField(blank=False, null=False, verbose_name='Numero')

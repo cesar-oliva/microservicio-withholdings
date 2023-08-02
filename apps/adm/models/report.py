@@ -10,7 +10,8 @@ class Report(models.Model):
         ordering = ['id']
 
     def __str__(self):
-        return self.total
+        cadena = str(self.id_company)
+        return cadena
 
     id_company = models.ForeignKey(Company, on_delete=models.CASCADE)
     start_date = models.DateField('start', blank=True, null=True)

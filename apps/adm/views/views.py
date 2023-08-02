@@ -1,13 +1,16 @@
 from django.shortcuts import render, redirect
 from adm.models.retention import Retention
+from adm.models.report import Report
+from datetime import datetime
 
 # Create your views here.
 def home(request):
     return render(request, 'adm/index.html')
 
 def retention_generate(request):
-    next = Retention.objects.latest('date') 
-    return render(request, 'retention/generate.html')
+    next = Retention.objects.all().last()
+    print(str(next))
+    return render(request, 'retention/generate.html',{"next" : next.number+1})
 
 def retention_details(request):
     retention = Retention.objects.all()
