@@ -2,93 +2,141 @@
 {% block title %} Retentions{% endblock %}
 
 {% block content%}
-<div class="container">
-  <form>
-    <label class="py-2" for="exampleFormControlInput1"><strong>Detalle de Comprobante</strong></label>
-    <div style="display:flex">
-      <div class="form-group pe-5 col-3">
-        <label for="exampleFormControlInput1">Fecha</label>
-        <div class="input-group mb-3">
-          <span class="input-group-text" id="basic-addon1">fecha</span>
-          <input type="date" class="form-control" placeholder="29/07/2023">
-        </div>
-      </div>
-      <div class="form-group col-6">
-        <label for="exampleFormControlSelect1">Numero de Certificado</label>
-        <div class="input-group mb-3">
-          <span class="input-group-text" id="basic-addon1">numero</span>
-          <input type="text" class="form-control" value="{{number}}" placeholder="0000-02563" disabled>
-        </div>
-      </div>
-    </div> 
-    <label class="py-4" for="exampleFormControlInput1"><strong>Detalle de Cliente</strong></label>
-    <div style="display:flex">
-      <div class="form-group pe-5 col-3">
-        <label for="exampleFormControlSelect1">CUIT</label>
-        <div class="input-group mb-3">
-          <span class="input-group-text" id="basic-addon1">numero</span>
-          <input type="text" class="form-control" maxlength="11" placeholder="23284795849">
-        </div>
-      </div>
-      <div class="form-group col-6">
-        <label for="exampleFormControlSelect1">Razon Social</label>
-        <div class="input-group mb-3">
-          <span class="input-group-text" id="basic-addon1">nombre</span>
-          <input type="text" class="form-control" placeholder="Oliva Cesar Oscar" disabled>
-        </div>
-      </div>
-    </div>
-    <div style="display:flex">
-      <div class="form-group pe-5 col-6">
-        <label for="exampleFormControlSelect1">Direccion</label>
-        <div class="input-group mb-3">
-          <span class="input-group-text" id="basic-addon1">calle</span>
-          <input type="text" class="form-control" placeholder="Av. Sarmiento 785" disabled>
-        </div>
-      </div>
-      <div class="form-group col-3">
-        <label for="exampleFormControlSelect1">Alicuota</label>
-        <div class="input-group mb-3">
-          <span class="input-group-text" id="basic-addon1">%</span>
-          <input type="text" class="form-control" placeholder="3.5" disabled>
-        </div>
-      </div>
-    </div>
-    <label class="py-4" for="exampleFormControlInput1"><strong>Detalle de Operacion</strong></label>
-    <div style="display:flex">
-      <div class="form-group pe-5 col-3">
-        <label for="exampleFormControlSelect1">Comprobante de Origen</label>
-        <div class="input-group mb-3">
-          <span class="input-group-text" id="basic-addon1">numero</span>
-          <input type="text" class="form-control" placeholder="0000-0036">
-        </div>
-      </div>
-      <div class="form-group pe-5 col-3">
-        <label for="exampleFormControlSelect1">Monto del Comprobante</label>
-        <div class="input-group mb-3">
-          <span class="input-group-text" id="basic-addon1">$</span>
-          <input type="text" class="form-control" placeholder="250000,00">
-        </div>
-      </div>
-    </div>
-    <div style="display:flex">
-      <div class="form-group pe-5 col-3">
-        <label for="exampleFormControlSelect1">Base para el calculo</label>
-        <div class="input-group mb-3">
-          <span class="input-group-text" id="basic-addon1">numero</span>
-          <input type="text" class="form-control" placeholder="0000-0036">
-        </div>
-      </div>
-      <div class="form-group pe-5 col-3">
-        <label for="exampleFormControlSelect1">Monto de Retencion</label>
-        <div class="input-group mb-3">
-          <span class="input-group-text" id="basic-addon1">$</span>
-          <input type="text" class="form-control" placeholder="250000,00">
-        </div>
-      </div>
-    </div>
 
-  </form>
+<div class="row ms-4"> 
+  <div class="row ms-4 py-2 col-4">
+    <div class="card">
+      <div class="card-body">
+        <form>
+          <div class="row">
+            <label for="exampleFormControlInput1"><strong>Detalle de Comprobante</strong></label>
+            <div class="form-group col-6">
+              <label for="exampleFormControlInput1">Fecha</label>
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">//</span>
+                <input type="date" class="form-control" placeholder="29/07/2023">
+              </div>
+            </div>
+            <div class="form-group col-6">
+              <label for="exampleFormControlSelect1">Certificado</label>
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">#</span>
+                <input type="text" class="form-control" value="{{number}}" placeholder="0000-02563" disabled>
+              </div>
+            </div>
+          </div>
+            <div class="row">
+              <div class="form-group col-6">
+                <label for="exampleFormControlSelect1">Cuit</label>
+                <div class="input-group mb-3">
+                  <span class="input-group-text" id="basic-addon1">#</span>
+                  <input type="text" class="form-control" maxlength="11" placeholder="23284795849">
+                </div>
+              </div>
+              <div class="form-group col-6">
+                <label for="exampleFormControlSelect1"></label>
+                <div class="input-group mb-3">
+                  <button type="button" class="btn btn-primary col-9">Buscar</button>
+                </div>
+              </div>
+            </div> 
+
+          <div class="row">
+            <label for="exampleFormControlInput1"><strong>Detalle de Cliente</strong></label>
+            <div class="form-group col-6">
+              <label for="exampleFormControlSelect1">Razon Social</label>
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">nombre</span>
+                <input type="text" class="form-control" placeholder="Oliva Cesar Oscar" disabled>
+              </div>
+            </div>
+            <div class="form-group col-6">
+              <label for="exampleFormControlSelect1">Alicuota</label>
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">%</span>
+                <input type="text" class="form-control" placeholder="3.5" disabled>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-12">
+              <label for="exampleFormControlSelect1">Direccion</label>
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">calle</span>
+                <input type="text" class="form-control" placeholder="Av. Sarmiento 785" disabled>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <label for="exampleFormControlInput1"><strong>Detalle de Operacion</strong></label>
+            <div class="form-group col-6">
+              <label for="exampleFormControlSelect1">Comprobante de Origen</label>
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">#</span>
+                <input type="text" class="form-control" placeholder="0000-0036">
+              </div>
+            </div>
+            <div class="form-group col-6">
+              <label for="exampleFormControlSelect1">Monto del Comprobante</label>
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">$</span>
+                <input type="text" class="form-control" placeholder="250000,00">
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-6">
+              <label for="exampleFormControlSelect1">Base para el calculo</label>
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">$</span>
+                <input type="text" class="form-control" placeholder="2500">
+              </div>
+            </div>
+            <div class="form-group col-6">
+              <label for="exampleFormControlSelect1">Monto de Retencion</label>
+              <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">$</span>
+                <input type="text" class="form-control" placeholder="250000,00">
+              </div>
+            </div>
+          </div>
+          <div class="row ms-4">
+            <button type="button" class="btn btn-danger col-4">Cancelar</button>
+            <button type="button" class="btn btn-success col-4 ms-4">Generar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="row ms-4 py-2 col-7">
+    <div class="card">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table id="datatable" class="table table-striped">
+            <caption>Retenciones</caption>
+            <thead>
+              <tr>
+                <th class="centered">Certificado</th>
+                <th class="centered">Fecha</th>
+                <th class="centered">Cuit</th>
+                <th class="centered">Comprobante origen</th>
+                <th class="centered">Base de Calculo</th>
+                <th class="centered">Porcentaje</th>
+                <th class="centered">Importe Retenido</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>  
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  
 </div>
-
 {% endblock %}
