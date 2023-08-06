@@ -16,7 +16,6 @@
 
     <!-- Bootstrap core CSS -->
     <link rel="stylesheet" type="text/css" href="{% static './bootstrapv5.3/css/bootstrap.min.css' %}">
-    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
 
      <!-- Custom styles for this template -->
     <link rel="stylesheet" type="text/css" href="{% static './css/index.css' %}">
@@ -49,14 +48,16 @@
     <!-- Optional JavaScript -->
     <!-- jQuery first -->
     <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
-    <!--Datatable.js-->
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
     <!--then Popper.js, then Bootstrap JS -->
     <script src="{% static 'bootstrapv5.3/js/bootstrap.bundle.min.js' %}"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
     <script src="{% static 'bootstrapv5.3/js/bootstrap.min.js'%}"></script>
     <!-- Custom JS -->
     <script src="{% static './js/index.js' %}">
+
+    {% block js %}
+    {% endblock %} 
+
   </body>
 </html>
+

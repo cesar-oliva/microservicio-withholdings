@@ -1,3 +1,4 @@
+from django.http.response import JsonResponse
 from django.shortcuts import render, redirect
 from adm.models.retention import Retention
 from adm.models.report import Report
@@ -6,6 +7,11 @@ from datetime import datetime, date
 # Create your views here.
 def home(request):
     return render(request, 'adm/index.html')
+
+def list_retentions(_request):
+    retentions = list(Retention.objects.values())
+    data = {'retentions': retentions}
+    return JsonResponse(data)
 
 def retention_generate(request):
     next = Retention.objects.all().last()

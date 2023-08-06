@@ -1,8 +1,35 @@
 {% extends '../templates/index.html' %}
 {% block title %} Retentions {% endblock %}
 {% load static %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/adm-index.css' %}">
+
 
 {% block content %}
+<!-- Custom styles for this template -->
+
+
+<div class="container text-center">
+  <div class="row">
+    <div class="col-sm-6">col 1</div>
+    <div class="col-sm-6">col 2</div>
+  </div>
+  <div class="row">
+    <div class="col-sm-4">col 1</div>
+    <div class="col-sm-8">col 2</div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} 
 <div class="container">
     <div class="card" style="width: 18rem;">
         <img src="{% static 'assets/icon/ret.png' %}" class="card-img-top p-4 mx-auto d-block" style="width:150px;height:150px;" alt="...">
@@ -11,5 +38,9 @@
         </div>
     </div>
 </div>
+{% endcomment %}
+
 
 {% endblock %}
+
+
