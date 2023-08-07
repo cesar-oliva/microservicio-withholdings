@@ -33,7 +33,7 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text" id="inputGroupPrepend2">dd/mm/aa</span>
                 </div>
-                <input type="text" class="form-control" id="validationDefaultUsername" placeholder="05/08/23" aria-describedby="inputGroupPrepend2" disabled>
+                <input type="text" class="form-control" id="validationDefaultUsername" value = "{{ day }}" placeholder="05/08/23" aria-describedby="inputGroupPrepend2" disabled>
               </div>      
             </div>
             <div class="col-md-6 mb-6 pe-2">
@@ -42,7 +42,7 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text" id="inputGroupPrepend2">#</span>
                 </div>
-                <input type="text" class="form-control" id="validationDefaultUsername" placeholder="000-0025" aria-describedby="inputGroupPrepend2" disabled>
+                <input type="text" class="form-control" id="validationDefaultUsername"value = "{{ number }}" placeholder="000-0025" aria-describedby="inputGroupPrepend2" disabled>
               </div>  
             </div>
           </div>
@@ -160,7 +160,6 @@
                   <th class="centered">Base de Calculo</th>
                   <th class="centered">Porcentaje</th>
                   <th class="centered">Importe Retenido</th>
-                  <th class="centered">Hired?</th>
                   <th class="centered">Options</th>
                 </tr>
               </thead>

@@ -37,10 +37,9 @@ const listRetentions = async() => {
                     <td>${element.amount}</td>
                     <td>${element.tax}</td>
                     <td>${element.total}</td>
-                    <td>${element.tax}</td>
                     <td>
+                        <button class='btn btn-sm btn-danger'><i class='fa-solid fa-file-pdf'></i></button>
                         <button class='btn btn-sm btn-primary'><i class='fa-solid fa-pencil'></i></button>
-                        <button class='btn btn-sm btn-danger'><i class='fa-solid fa-trash-can'></i></button>
                     </td>
                 </tr>
             `;

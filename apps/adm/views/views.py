@@ -17,7 +17,9 @@ def retention_generate(request):
     next = Retention.objects.all().last()
     context = {
         'number': next.number+1,
+        'date': date.today(),
     }
+    print(str(date.today()))
     return render(request, 'retention/generate.html',context)
 
 def retention_details(request):
