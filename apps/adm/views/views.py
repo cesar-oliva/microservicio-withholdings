@@ -8,23 +8,15 @@ from datetime import datetime, date
 def home(request):
     return render(request, 'adm/index.html')
 
-def list_retentions(_request):
-    retentions = list(Retention.objects.values())
-    data = {'retentions': retentions}
-    return JsonResponse(data)
-
-def retention_generate(request):
-    next = Retention.objects.all().last()
+def retention_details(request):
+    retention = Retention.objects.all()
+    next = retention.last()
     context = {
         'number': next.number+1,
         'date': date.today(),
+        'retention':retention
     }
-    print(str(date.today()))
-    return render(request, 'retention/generate.html',context)
-
-def retention_details(request):
-    retention = Retention.objects.all()
-    return render(request, 'retention/details.html',{"retention":retention})
+    return render(request, 'retention/details.html',context)
 
 def retention_register(request):
     date =  request.POST['txtDate']
@@ -36,5 +28,5 @@ def retention_register(request):
     total = request.POST['txtTotal']
 
     retention =  Retention.objects.create(
-		date=date, number=number,company=company, tax=tax,receip=receip, amount=amount,total=total)
-    return redirect('/')
+		date=date, number=number, company=company, tax=tax, receip=receip, amount=amount, total=total)
+    return redirect('retention/details.html')

@@ -11,13 +11,13 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
 from pathlib import Path
-from getpass import getpass # para que pida la contraseña cuando se ejecute
-import os, sys
+import os, sys, dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, os.path.join(BASE_DIR,'apps')) # definir carpeta apps
 
+dotenv.load_dotenv() #load the environment variables
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
@@ -88,14 +88,13 @@ DATABASES = {
         #'NAME': BASE_DIR / 'db.sqlite3',
     #},
     'default': {
-        'NAME': 'lubresrl',
+        'NAME': os.getenv('NAME_DB'),
         'ENGINE': 'django.db.backends.mysql',
-        'USER': 'admin',
-        'PASSWORD': '110900',
+        'USER': os.getenv('USER_DB'),
+        'PASSWORD': os.getenv('PASSWORD_DB'),
         #'PASSWORD': 'lubresrl',
         'HOST': 'localhost',
         'PORT': '3306'
-        #'PASSWORD': getpass(),
     }
 }
 
