@@ -28,9 +28,11 @@ SECRET_KEY = 'django-insecure-=l@jxho_cq2*cxqk21d(x3#sj!w9j39fuac9i^wv=9rk45y@#n
 # SECURITY WARNING: don't run with debug turned on in production!
 SECURE_CROSS_ORIGIN_OPENER_POLICY = None # coorige error en consola de  cors
 DEBUG = True
+# format date
+DATE_INPUT_FORMATS = ["%Y%m%d"]
+USE_L10N = False
 
-ALLOWED_HOSTS = ['192.168.81.128','localhost','127.0.0.1']
-#ALLOWED_HOSTS = ['192.168.1.2','localhost','127.0.0.1']
+ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1']
 
 # Application definition
 
@@ -121,9 +123,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'es-ar'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Buenos_Aires'
 
 USE_I18N = True
 

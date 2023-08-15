@@ -19,21 +19,13 @@ fecha = new Date();
 dateControl.value = fecha.getFullYear() + "-" + ("0" + (fecha.getMonth() + 1)).slice(-2) + "-" + fecha.getDate();
 
 /*Obtener el valor de una datatable a imput*/
-const table = document.getElementById('tableBody_Retentions');
-const form = document.getElementById('form_retention');
-const cuit = document.querySelector('#txtCuit');
-const company = document.querySelector('#txtCompany');
-const tax= document.querySelector('#txtTax');
-let count = 0;
-
-table.addEventListener('click',(e) =>{
-    e.stopPropagation();
-    let data = e.target.parentElement.parentElement.children;
-    fillData(data)
-})
-
-const fillData = (data) => {
-    cuit.value = data[2].textContent;
-    company.value = data[3].textContent;
-    tax.value = data[6].textContent;
-}
+// agrega un listener del evento on('click') para capturar cuando se presiona un botón
+$('#tableBody_Retentions').on( 'click', '#btn-select', function () {
+    // cuando eso suceda, captura el valor de la primer columna, y asígnalo al input donde quieres mostrarlo
+    var cuit = $(this).closest('tr').find('td:eq(2)').text();
+    var company = $(this).closest('tr').find('td:eq(3)').text();
+    var tax = $(this).closest('tr').find('td:eq(6)').text();
+    $('#txtCuit').val(cuit);
+    $('#txtCompany').val(company);
+    $('#txtTax').val(tax);
+} );

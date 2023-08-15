@@ -13,14 +13,20 @@ class Retention(models.Model):
     def __str__(self):
         return self.receipt
 
-    date = models.DateField(default=datetime.now, verbose_name='Fecha')
-    number = models.IntegerField(blank=False, null=False, verbose_name='Numero')
-    id_company = models.ForeignKey(Company, on_delete=models.CASCADE)
-    tax = models.DecimalField(max_digits=9, decimal_places=3, blank=False, null=False, verbose_name='Alicuota')
-    receipt = models.CharField(max_length=10, blank=False, null=False, verbose_name='Comprobante')
-    amount = models.DecimalField(max_digits=9, decimal_places=5, blank=False, null=False, verbose_name='Monto')
-    total= models.DecimalField(default=0.00, max_digits=9, decimal_places=2, verbose_name='Importe')
+    date = models.DateField(default=datetime.now, verbose_name='Date')
+    number = models.IntegerField(blank=False, null=False, verbose_name='Number')
+    document_type = models.CharField(max_length=2, blank=False, default='80')
+    cuit_company = models.ForeignKey(Company, on_delete=models.CASCADE)
+    receipt_type = models.CharField(max_length=2, blank=False, default='99')
+    letter = models.CharField(max_length=1, blank=False, default='A')
+    place_of_issue = models.CharField(max_length=4, blank=False, default='0001', verbose_name='Place Of Issue')
+    tax = models.DecimalField(default=0.00, max_digits=6, decimal_places=3, blank=False, null=False, verbose_name='Tax')
+    number_receipt = models.CharField(max_length=8, blank=False, null=False, verbose_name='Number Receipt')
+    amount = models.DecimalField(default=0.00, max_digits=15, decimal_places=2, blank=False, null=False, verbose_name='Amount')
+    base_calculation = models.DecimalField(default=0.00, max_digits=15, decimal_places=2, blank=False, null=False, verbose_name='Base Calculation')
+    total_tax= models.DecimalField(default=0.00, max_digits=15, decimal_places=2, verbose_name='Total Tax')
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
+    state = models.BooleanField(default=True)
     
 
