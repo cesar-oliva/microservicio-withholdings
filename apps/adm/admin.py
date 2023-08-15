@@ -8,7 +8,7 @@ class CompanyAdmin(admin.ModelAdmin):
 
 @admin.register(report.Report)
 class ReportAdmin(admin.ModelAdmin):
-    list_display = ('id','id_company','start_date','end_date','tax','date_creation','date_updated','state')
+    list_display = ('id','id_company','start_date','end_date','condition','tax','date_creation','date_updated','state')
 
 @admin.register(retention.Retention)
 class RetentionAdmin(admin.ModelAdmin): 

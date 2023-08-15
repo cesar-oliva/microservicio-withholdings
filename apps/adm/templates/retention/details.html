@@ -27,7 +27,7 @@
         <form action="/registrarRetencion" id="form_retention" method="POST">{% csrf_token %}
           <label for="exampleFormControlInput1"><strong>Detalle de Certificado</strong></label>
           <div class="form-row py-2 d-flex">
-            <div class="col-md-4 mb-4 pe-2">
+            <div class="col-md-6 mb-6 pe-2">
               <label for="validationCustomUsername">Fecha</label>
               <div class="input-group">
                 <div class="input-group-prepend">
@@ -36,7 +36,7 @@
                 <input type="date" class="form-control" id="txtDate" data-inputmask="'mask':'99999999'" data-toggle="masked"  aria-describedby="inputGroupPrepend2">
               </div>      
             </div>
-            <div class="col-md-8 mb-8 pe-2">
+            <div class="col-md-6 mb-6 pe-2">
               <label for="validationCustomUsername">Certificado</label>
               <div class="input-group">
                 <div class="input-group-prepend">
@@ -146,30 +146,24 @@
               <caption>Retenciones</caption>
               <thead>
                 <tr>
-                  <th class="centered">#</th>
-                  <th class="centered">Fecha</th>
                   <th class="centered">Cuit</th>
-                  <th class="centered">Razon Social</th>
-                  <th class="centered">Comprobante</th>
-                  <th class="centered">Base</th>
-                  <th class="centered">%</th>
-                  <th class="centered">$</th>
-                  <th class="centered">Opciones</th>
+                  <th class="centered">Company</th>
+                  <th class="centered">Tax</th>
+		  <th class="centered">Cond.</th>
+                  <th class="centered">Update</th>
+                  <th class="centered">Option</th>
                 </tr>
               </thead>
               <tbody id="tableBody_Retentions">
-              {% for item in retention %}
+              {% for item in reports %}
                 <tr>
-                    <td>{{ item.number }}</td>
-                    <td>{{ item.date }}</td>
-                    <td>{{ item.id_company.cuit }}</td>
-                    <td>{{ item.id_company.name }}</td>
-                    <td>{{ item.receipt }}</td>
-                    <td>{{ item.amount }}</td>
-                    <td>{{ item.tax }}</td>
-                    <td>{{ item.total }}</td>
+                    <td class="td-item">{{ item.id_company.cuit }}</td>
+                    <td class="td-item">{{ item.id_company.name }}</td>
+                    <td class="td-item">{{ item.tax }}</td>
+		    <td class="td-item">{{ item.condition }}</td>
+                    <td class="td-item">{{ item.date_updated }}</td>
                     <td>
-                        <button id="btn-select" class='btn btn-sm btn-primary'>seleccionar</i></button>
+                        <button id="btn-select" class='btn btn-sm btn-primary'><i class="fa-solid fa-circle-check"></i></button>
                     </td>
                 </tr>
               {% endfor %}

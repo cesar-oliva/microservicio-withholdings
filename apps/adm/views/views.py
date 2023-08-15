@@ -8,13 +8,13 @@ from datetime import datetime, date
 def home(request):
     return render(request, 'adm/index.html')
 
-def retention_details(request):
-    retention = Retention.objects.all()
-    next = retention.last()
+def reports_details(request):
+    reports = Report.objects.all()
+    next = Retention.objects.all().last()
     context = {
         'number': next.number+1,
         'date': date.today(),
-        'retention':retention
+        'reports':reports
     }
     return render(request, 'retention/details.html',context)
 
