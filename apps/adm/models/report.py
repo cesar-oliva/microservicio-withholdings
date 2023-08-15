@@ -13,7 +13,7 @@ class Report(models.Model):
         cadena = str(self.id_company)
         return cadena
 
-    cuit_company = models.ForeignKey(Company, on_delete=models.CASCADE)
+    id_company = models.ForeignKey(Company, db_column='cuit', on_delete=models.CASCADE)
     start_date = models.DateField('start', blank=True, null=True)
     end_date = models.DateField('end', blank=True, null=True)
     tax = models.DecimalField(default=0.00, max_digits=6, decimal_places=3, blank=False, null=False)

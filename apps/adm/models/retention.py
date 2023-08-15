@@ -11,12 +11,12 @@ class Retention(models.Model):
         ordering = ['number']
 
     def __str__(self):
-        return self.receipt
+        return self.receipt_type
 
     date = models.DateField(default=datetime.now, verbose_name='Date')
     number = models.IntegerField(blank=False, null=False, verbose_name='Number')
     document_type = models.CharField(max_length=2, blank=False, default='80')
-    cuit_company = models.ForeignKey(Company, on_delete=models.CASCADE)
+    id_company = models.ForeignKey(Company,  db_column='cuit', on_delete=models.CASCADE)
     receipt_type = models.CharField(max_length=2, blank=False, default='99')
     letter = models.CharField(max_length=1, blank=False, default='A')
     place_of_issue = models.CharField(max_length=4, blank=False, default='0001', verbose_name='Place Of Issue')

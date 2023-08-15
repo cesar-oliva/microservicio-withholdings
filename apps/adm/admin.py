@@ -8,16 +8,16 @@ class CompanyAdmin(admin.ModelAdmin):
 
 @admin.register(report.Report)
 class ReportAdmin(admin.ModelAdmin):
-    list_display = ('id','cuit_company','start_date','end_date','tax','date_creation','date_updated','state')
+    list_display = ('id','id_company','start_date','end_date','tax','date_creation','date_updated','state')
 
 @admin.register(retention.Retention)
 class RetentionAdmin(admin.ModelAdmin): 
-    list_display = ('id','date','number','cuit_company','tax','number_receipt','amount','total_tax','date_creation','date_updated') # campos que se muestran
+    list_display = ('id','date','number','id_company','tax','number_receipt','amount','total_tax','date_creation','date_updated') # campos que se muestran
     ordering = ('-number',) # ordenamiento
     search_fields = ('number','number_receipt') # busqueda
     list_editable = ('number_receipt',) # campo editable
     list_display_links = ('number',) # link para edicion
-    list_filter = ('cuit_company',) # filtro de muestra
+    list_filter = ('id_company',) # filtro de muestra
     list_per_page = 10 # numero de item por pagina
     exclude = ('date_creation','date_updated') #excluye los campos en el formulario admin
     
