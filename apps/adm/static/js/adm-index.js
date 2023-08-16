@@ -39,3 +39,6 @@ $("#txtBase").change(function(){
     
 }); 
 
+function openUrl(url){
+ console.log(url)
+}

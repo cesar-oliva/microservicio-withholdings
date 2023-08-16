@@ -19,6 +19,21 @@
 
 
 {% block content%}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Retention Details</li>
+  </ol>
+</nav>
+
+<div class="d-flex flex-row justify-content-between">
+  <div class="title">
+    <h1>List Retentions</h1>
+  </div>
+  <div class="button">
+    <a class="btn btn-outline-primary" href="{% url 'generate' %}">Add New Retentions</a> 
+  </div>
+</div>
 
 <div class="row">
   <div class="col">

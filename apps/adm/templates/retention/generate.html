@@ -20,6 +20,23 @@
 
 {% block content%}
 
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'details' %}">Details Retention</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Generate Retention</li>
+  </ol>
+</nav>
+
+<div class="d-flex flex-row justify-content-between>
+  <div class="title">
+    <h1>Generate Retention</h1>
+  </div>
+  <div class="title">
+    <h1>Details Tax</h1>
+  </div>
+</div>
+
 <div class="row">
   <div class="col-md-6">
     <div class="card col py-2">
@@ -131,13 +148,14 @@
             </div>
           </div>
           <div class="row py-4 justify-content-around">
-            <button type="button" class="btn btn-danger col-4">Cancelar</button>
+            <a href="{% url 'details' %}"  class="btn btn-danger col-4">Cancelar</a>
             <button type="submit" class="btn btn-success col-4 ms-4">Generar</button>
           </div>
         </form>
       </div>
     </div>
   </div>
+
   <div class="col-sm-12 col-md-6 col-lg-6 col-xl-6">
       <div class="card">
         <div class="card-body">
