@@ -1,5 +1,5 @@
 {% extends '../templates/index.html' %}
-{% block title %} Retentions{% endblock %}
+{% block title %} Details {% endblock %}
 
 {% load static %}
 
@@ -21,149 +21,44 @@
 {% block content%}
 
 <div class="row">
-  <div class="col-md-6">
+  <div class="col">
     <div class="card col py-2">
-      <div class="card-body">
-        <form action="/registrarRetencion" id="form_retention" method="POST">{% csrf_token %}
-          <label for="exampleFormControlInput1"><strong>Detalle de Certificado</strong></label>
-          <div class="form-row py-2 d-flex">
-            <div class="col-md-6 mb-6 pe-2">
-              <label for="validationCustomUsername">Fecha</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text" id="inputGroupPrepend2">dd/mm/aa</span>
-                </div>
-                <input type="date" class="form-control" id="txtDate" data-inputmask="'mask':'99999999'" data-toggle="masked"  aria-describedby="inputGroupPrepend2">
-              </div>      
-            </div>
-            <div class="col-md-6 mb-6 pe-2">
-              <label for="validationCustomUsername">Certificado</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text" id="inputGroupPrepend2">#</span>
-                </div>
-                <input type="text" class="form-control" id="txtNumber" value = "{{ number }}" aria-describedby="inputGroupPrepend2" disabled>
-              </div>  
-            </div>
-          </div>
-          <label for="exampleFormControlInput1"><strong>Detalle de Cliente</strong></label>
-          <div class="form-row py-2 d-flex">
-            <div class="col-md-4 mb-4 pe-2">
-              <label for="validationCustomUsername">Cuit</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text" id="inputGroupPrepend2">#</span>
-                </div>
-                <input type="text" class="form-control" id="txtCuit" aria-describedby="inputGroupPrepend2" required>
-              </div>      
-            </div>
-            <div class="col-md-8 mb-8">
-              <label for="validationCustomUsername">Razon Social</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
-                </div>
-                <input type="text" class="form-control" id="txtCompany" aria-describedby="inputGroupPrepend2" disabled>
-              </div>      
-            </div>
-          </div>
-          <div class="form-row d-flex">
-            <div class="col-md-12 mb-6">
-              <label for="validationCustomUsername">Domicilio</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text" id="inputGroupPrepend2">calle</span>
-                </div>
-                <input type="text" class="form-control" id="txtAddress" aria-describedby="inputGroupPrepend2" required>
-              </div>      
-            </div>
-          </div>
-          <label for="exampleFormControlInput1"><strong>Detalle de Operacion</strong></label>
-          <div class="form-row py-2 d-flex">
-            <div class="col-md-4 mb-6 pe-2">
-              <label for="validationCustomUsername">Alicuota</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text" id="inputGroupPrepend2">%</span>
-                </div>
-                <input type="text" class="form-control" id="txtTax" aria-describedby="inputGroupPrepend2" disabled>
-              </div>  
-            </div>
-          </div>
-          <div class="form-row py-2 d-flex">
-            <div class="col-md-6 mb-6 pe-2">
-              <label for="validationCustomUsername">Comprobante de Origen</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text" id="inputGroupPrepend2">#</span>
-                </div>
-                <input type="text" class="form-control" id="txtReceipt" aria-describedby="inputGroupPrepend2" required>
-              </div>      
-            </div>
-            <div class="col-md-6 mb-6 pe-2">
-              <label for="validationCustomUsername">Monto</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text" id="inputGroupPrepend2">$</span>
-                </div>
-                <input type="text" class="form-control" id="txtAmount" aria-describedby="inputGroupPrepend2" required>
-              </div>  
-            </div>
-          </div>
-          <div class="form-row py-2 d-flex">
-            <div class="col-md-6 mb-6 pe-2">
-              <label for="validationCustomUsername">Base de Calculo</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text" id="inputGroupPrepend2">$</span>
-                </div>
-                <input type="text" class="form-control" id="txtBase"  aria-describedby="inputGroupPrepend2" required>
-              </div>      
-            </div>
-            <div class="col-md-6 mb-6 pe-2">
-              <label for="validationCustomUsername">Importe a Retener</label>
-              <div class="input-group">
-                <div class="input-group-prepend">
-                  <span class="input-group-text" id="inputGroupPrepend2">$</span>
-                </div>
-                <input type="text" class="form-control" id="txtTotal" aria-describedby="inputGroupPrepend2" disabled>
-              </div>  
-            </div>
-          </div>
-          <div class="row py-4 justify-content-around">
-            <button type="button" class="btn btn-danger col-4">Cancelar</button>
-            <button type="submit" class="btn btn-success col-4 ms-4">Generar</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-  <div class="col-sm-12 col-md-6 col-lg-6 col-xl-6">
-      <div class="card">
         <div class="card-body">
           <div class="table-responsive">
             <table id="datatable-retentions" class="table table-striped">
               <caption>Retenciones</caption>
               <thead>
                 <tr>
+                  <th class="centered">Id</th>
+                  <th class="centered">Number</th>
+                  <th class="centered">Date</th>
                   <th class="centered">Cuit</th>
-                  <th class="centered">Company</th>
+		              <th class="centered">Company</th>
                   <th class="centered">Tax</th>
-		  <th class="centered">Cond.</th>
-                  <th class="centered">Update</th>
+                  <th class="centered">Receipt</th>
+                  <th class="centered">Amount</th>
+                  <th class="centered">Base Calculation</th>
+                  <th class="centered">Total Tax</th>
                   <th class="centered">Option</th>
                 </tr>
               </thead>
               <tbody id="tableBody_Retentions">
-              {% for item in reports %}
+              {% for item in retentions %}
                 <tr>
+                    <td class="td-item">{{ item.id}}</td>
+                    <td class="td-item">{{ item.number }}</td>
+                    <td class="td-item">{{ item.date }}</td>
                     <td class="td-item">{{ item.id_company.cuit }}</td>
-                    <td class="td-item">{{ item.id_company.name }}</td>
-                    <td class="td-item">{{ item.tax }}</td>
-		    <td class="td-item">{{ item.condition }}</td>
-                    <td class="td-item">{{ item.date_updated }}</td>
-                    <td>
-                        <button id="btn-select" class='btn btn-sm btn-primary'><i class="fa-solid fa-circle-check"></i></button>
+		                <td class="td-item">{{ item.id_company.name}}</td>
+                    <td class="td-item">{{ item.tax}}</td>
+                    <td class="td-item">{{ item.number_receipt}}</td>
+                    <td class="td-item">{{ item.amount}}</td>
+                    <td class="td-item">{{ item.base_calculation}}</td>
+                    <td class="td-item">{{ item.total_tax}}</td>
+                    <td class="btn-icon">
+                        <button id="btn-select" class='btn btn-sm btn-primary'><i class="fa-solid fa-download"></i></button>
+                        <button id="btn-select" class='btn btn-sm btn-warning'><i class="fa-solid fa-pencil"></i></button>
+                        <button id="btn-select" class='btn btn-sm btn-danger'><i class="fa-solid fa-file-pdf"></i></button>
                     </td>
                 </tr>
               {% endfor %}

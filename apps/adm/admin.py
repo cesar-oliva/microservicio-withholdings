@@ -12,10 +12,10 @@ class ReportAdmin(admin.ModelAdmin):
 
 @admin.register(retention.Retention)
 class RetentionAdmin(admin.ModelAdmin): 
-    list_display = ('id','date','number','id_company','tax','number_receipt','amount','total_tax','date_creation','date_updated') # campos que se muestran
+    list_display = ('id','date','number','id_company','tax','number_receipt','amount','base_calculation','total_tax','date_creation','date_updated') # campos que se muestran
     ordering = ('-number',) # ordenamiento
-    search_fields = ('number','number_receipt') # busqueda
-    list_editable = ('number_receipt',) # campo editable
+    search_fields = ('number','id_company') # busqueda
+    #list_editable = ('number_receipt',) # campo editable
     list_display_links = ('number',) # link para edicion
     list_filter = ('id_company',) # filtro de muestra
     list_per_page = 10 # numero de item por pagina

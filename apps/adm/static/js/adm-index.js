@@ -2,9 +2,9 @@
 /* parametros de la datatable*/
 const dataTableOptions = {
     columnDefs: [
-        {className: "centered", targets: [0,1,2,3,4,5,6]},
-        {orderable: false, targets: [6,7]},
-        {searchable: false, targets: [0,1]}
+        {className: "centered", targets: [0,1,2,3,4,5]},
+        {orderable: false, targets: [0]},
+        {searchable: false, targets: [0,1]},
     ],
     pageLength: 20,
     destroy: true,
@@ -29,3 +29,13 @@ $('#tableBody_Retentions').on( 'click', '#btn-select', function () {
     $('#txtCompany').val(company);
     $('#txtTax').val(tax);
 } );
+
+$("#txtBase").change(function(){
+    var totalTaxontrol = document.querySelector('#txtTotal');
+    var base =  parseFloat(document.getElementById("txtBase").value);
+    var tax =  parseFloat(document.getElementById("txtTax").value);
+    totalTaxontrol.value = base * (tax/100);
+    console.log(base);
+    
+}); 
+

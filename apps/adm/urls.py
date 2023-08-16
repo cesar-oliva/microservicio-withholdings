@@ -1,9 +1,9 @@
 from django.urls import path
-from adm.views.views import home, reports_details, retention_register
+from adm.views.views import home, retention_generate, retention_add, retention_details
 
 urlpatterns = [
-	path('', home),
-    path('retencion/', reports_details),
-    path('registrarRetencion/', retention_register),
-
+	path('', home, name='home'),
+    path('retention/generate', retention_generate, name='generate'),
+    path('retention/add', retention_add, name='add'),
+    path('retention/details', retention_details, name='details'),
 ]
