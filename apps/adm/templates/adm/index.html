@@ -1,12 +1,13 @@
 {% extends '../templates/index.html' %}
 {% block title %} Retentions {% endblock %}
 {% load static %}
+
+{% block css %}
 <link rel="stylesheet" type="text/css" href="{% static 'css/adm-index.css' %}">
+{% endblock %}
 
 
 {% block content %}
-<!-- Custom styles for this template -->
-
 
 <div class = "row" id = "image-report"> <<>>
    <img src="{% static 'assets/icon/ret.png' %}" class="card-img-top p-4 mx-auto d-block" style="width:150px;height:150px;" alt="...">
