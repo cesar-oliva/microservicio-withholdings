@@ -60,7 +60,7 @@
               <tbody id="tableBody_Retentions">
               {% for item in retentions %}
                 <tr>
-                    <td class="td-item">{{ item.id}}</td>
+                    <td class="td-item">{{ item.id }}</td>
                     <td class="td-item">{{ item.number }}</td>
                     <td class="td-item">{{ item.date }}</td>
                     <td class="td-item">{{ item.id_company.cuit }}</td>
@@ -73,7 +73,7 @@
                     <td class="btn-icon">
                         <button id="btn-select" class='btn btn-sm btn-primary'><i class="fa-solid fa-download"></i></button>
                         <button id="btn-select" class='btn btn-sm btn-warning'><i class="fa-solid fa-pencil"></i></button>
-                        <button id="btn-select" class='btn btn-sm btn-danger'><i class="fa-solid fa-file-pdf"></i></button>
+                        <a href="{% url 'pdf' number=item.number  %}" class='btn btn-sm btn-danger'><i class="fa-solid fa-file-pdf"></i></a>
                     </td>
                 </tr>
               {% endfor %}

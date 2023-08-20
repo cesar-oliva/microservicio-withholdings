@@ -30,6 +30,15 @@ $('#tableBody_Retentions').on( 'click', '#btn-select', function () {
     $('#txtTax').val(tax);
 } );
 
+
+function getNumber(){
+    $('#tableBody_Retentions').on( 'click', '#btn-select', function () {
+        // cuando eso suceda, captura el valor de la primer columna, y asígnalo al input donde quieres mostrarlo
+        var number = $(this).closest('tr').find('td:eq(1)').text();
+        return parseInt(number);
+    } );
+}
+
 $("#txtBase").change(function(){
     var totalTaxontrol = document.querySelector('#txtTotal');
     var base =  parseFloat(document.getElementById("txtBase").value);

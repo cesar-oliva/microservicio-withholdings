@@ -58,16 +58,11 @@ def retention_add(request):
     
     return redirect('home')
 
-
-
-
-
-def retention_pdf(request):
+def retention_pdf(request, number):
     template_path = 'retention/retention_report.html'
-    #context = extract_request_variables(request)
     retentions = Retention.objects.all()
     context = {
-    'retentions': retentions.filter(number = 279),
+    'retentions': retentions.filter(number = number),
     'agent': 'LUBRE SRL',
     'cuit':'30710051859',
     'address': 'RUTA NACIONAL 9 KM 1306 ',
@@ -75,19 +70,13 @@ def retention_pdf(request):
     }
     response = HttpResponse(content_type='application/pdf')
     response['Content-Disposition'] = 'attachment; filename="retention-279.pdf"'
-    
-    if request.POST.get('show_html', ''):
-        response['Content-Type'] = 'application/text'
-        response['Content-Disposition'] = 'attachment; filename="retention-279.txt"'
-        response.write(html)
-    else:
-        template = get_template(template_path)
-        html = template.render(context)
-        result = BytesIO()
-        pdf = pisa.pisaDocument(BytesIO(html.encode("ISO-8859-1")), result)
-        if not pdf.err:
-            return HttpResponse(result.getvalue(), content_type='application/pdf')
-        return None
-    return response
+    template = get_template(template_path)
+    html = template.render(context)
+    result = BytesIO()
+    pdf = pisa.pisaDocument(BytesIO(html.encode("ISO-8859-1")), result)
+    if not pdf.err:
+        return HttpResponse(result.getvalue(), content_type='application/pdf')
+    return None  
+
 
     

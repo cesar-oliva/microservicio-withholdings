@@ -3,7 +3,7 @@ from adm.views.views import home, retention_generate, retention_add, retention_d
 
 urlpatterns = [
 	path('', home, name='home'),
-    path('retention/report', retention_pdf, name='pdf'),
+    path('retention/report/<int:number>', retention_pdf, name='pdf'),
     path('retention/generate', retention_generate, name='generate'),
     path('retention/add', retention_add, name='add'),
     path('retention/details', retention_details, name='details'),

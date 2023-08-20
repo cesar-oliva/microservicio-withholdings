@@ -4,75 +4,96 @@
 {% load static %}
 
 {% block css %}
-<link rel="stylesheet" type="text/css" href="{% static 'css/adm-report.css' %}">
+<style>
+   @page {
+      size: a4 portrait;
+      @frame content_frame {
+         left: 30pt;
+         width: 560pt;
+         top: 10pt;
+         height: 810pt;
+     }
+   }
+   h3{
+      font-size: 14px;
+   }
+      
+   h4, h5{
+      font-size: 12px;
+   }
+
+   span {
+      font-weight: bold;
+      font-size: 12px;
+   }
+   .img{
+      width:200px;
+      height:100px;
+   }
+   .signature {
+      width:160px;
+      height:100px;
+   }
+
+</style>
 {% endblock %}
 
 {% block content %}
 
 {% for item in retentions %}
 
-<div class="row" id="image-report"> 
-   <img src="{% static 'assets/icon/ret.png' %}" class="card-img-top p-4 mx-auto d-block" style="width:150px;height:150px;" alt="...">
-</div>
+<logo class="logo"> 
+   <img src="static/assets/icon/logo.jpg" class="img" alt="...">
+</logo>
 
-<div class="row" id="head-report">
+<div class="header">
    <h3>DGR - TUCUMAN</h3>
-   <hr/>
+   <hr>
    <h4>Retencion de INGRESOS BRUTOS</h4>
-   <div class="row">
+   <div class="flex">
       <div class="col-6">
       </div>
       <div class="col-6">
-        <h4>CERTIFICADO Nº: <span>{{ item.number }}</span></h4>
-        <h4>FECHA: <span>{{ item.date }}</span></h4>
+         <h4 align="right">CERTIFICADO No.: <span>{{ item.number }}</span></h4>
+         <h4 align="right">FECHA: <span>{{ item.date }}</span></h4>
       </div>
-    </div> 
-    <hr/>
+   </div> 
+   <hr>
 </div>
 
-<div class="row"> 
-   <br/>
+<div class="body"> 
    <h4> A. Datos del Agente de Retencion </h4>
-   <br/>
-   <br/>
    <h5>Apellido Y Nombre o Denominacion : <span>{{ agent }}</span></h5>
-   <h5>C.U.I.T. Nº : <span>{{ cuit }}</span></h5>
+   <h5>C.U.I.T. No. : <span>{{ cuit }}</span></h5>
    <h5>Domicilio : <span>{{ address }}</span></h5>
    <h5>Ing. Brutos : <span>{{ iibb }}</span></h5>
-   <br/>
-   <br/>
+   <br>
    <h4>B. Datos del Sujeto Retenido</h4>
-   <br/>
-   <br/>
    <h5>Apellido y Nombre o Denominacion : <span>{{ item.id_company.name }}</span></h5>
-   <h5>C.U.I.T: Nº : <span>{{ item.id_company.cuit }}</span></h5>
+   <h5>C.U.I.T: No. : <span>{{ item.id_company.cuit }}</span></h5>
    <h5>Domicilio : <span>{{ item.id_company.address }}</span></h5>
-   <br/>
-   <br/>
+   <br>
    <h4>C. Datos de la Retencion Practicada</h4>
-   <br/>
-   <br/>
    <div class="row">
       <div class="col-9">
          <h5>Impuesto : Impuesto a los Ingresos Brutos</h5>
-         <h5>Comporbante que origina la Retencion : <span>{{ item.number_receipt }}</span></h5>
-         <h5>Monto del Comprobante que origina la retencion : $ <span>{{ item.amount }}</span></h5>
-         <h5>Base de Calculo para la retencion : $ <span>{{ item.base_calculation }}</span></h5>
+         <h5>Comprobante que origina la Retencion : <span>{{ item.number_receipt }}</span></h5>
+         <h5>Monto del comprobante que origina la retencion : $ <span>{{ item.amount }}</span></h5>
+         <h5>Base de calculo para la retencion : $ <span>{{ item.base_calculation }}</span></h5>
          <h5>Monto de la retencion : $ <span>{{ item.total_tax }}</span></h5>
          <h5>Porcentaje de retencion : <span>{{ item.tax }}</span> %</h5>
       </div>
    </div>
-   <br/>
 </div>
-   <br/>
-<div class="row"  id="footy-report">
+<h1></h1>
+<div class="footy">
+   <signature class="row">
+      <img src="static/assets/icon/firma.jpg" class="signature" alt="...">
+   </signature>
    <div class="col-6">
-      <h5> Firma del Agente de Retencion </h5>
-      <h5> Aclaracion </h5>
-      <h5> Cargo </h5>
-   </div>
-   <div class="col-6">
-      <img src="{% static 'assets/icon/ret.png' %}" class="card-img-top p-4 mx-auto d-block" style="width:150px;height:150px;" alt="...">
+      <h5> Firma del Agente de Retencion</h5>
+      <h5> Aclaracion : CPN Tan Jun Veronica</h5>
+      <h5> Cargo : Apoderada</h5>
    </div>
 </div>
 <hr/>
