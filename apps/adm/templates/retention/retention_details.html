@@ -19,6 +19,23 @@
 
 
 {% block content%}
+
+{% block alert %}
+{% if messages %}
+  {% for message in messages %}
+  <div {% if message.tags %} class="alert alert-{{message.tags}} {% endif %} alert-dismissible fade show" role="alert">
+    <strong>Message: </strong> {{message}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+{% endif %}
+
+
+{% for message in messages %}
+
+{% endfor %}
+{% endblock %} 
+
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
@@ -63,15 +80,15 @@
                     <td class="td-item">{{ item.id }}</td>
                     <td class="td-item">{{ item.number }}</td>
                     <td class="td-item">{{ item.date }}</td>
-                    <td class="td-item">{{ item.id_company.cuit }}</td>
-		                <td class="td-item">{{ item.id_company.name}}</td>
+                    <td class="td-item">{{ item.cuit_company }}</td>
+		                <td class="td-item">{{ item.cuit_company.name}}</td>
                     <td class="td-item">{{ item.tax}}</td>
                     <td class="td-item">{{ item.number_receipt}}</td>
                     <td class="td-item">{{ item.amount}}</td>
                     <td class="td-item">{{ item.base_calculation}}</td>
                     <td class="td-item">{{ item.total_tax}}</td>
                     <td class="btn-icon">
-                        <button id="btn-select" class='btn btn-sm btn-primary'><i class="fa-solid fa-download"></i></button>
+                        <button id="btn-select" class='btn btn-sm btn-primary'><i class="fa-solid fa-remove"></i></button>
                         <button id="btn-select" class='btn btn-sm btn-warning'><i class="fa-solid fa-pencil"></i></button>
                         <a href="{% url 'pdf' number=item.number  %}" class='btn btn-sm btn-danger'><i class="fa-solid fa-file-pdf"></i></a>
                     </td>

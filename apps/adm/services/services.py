@@ -1,5 +1,5 @@
 import requests
-
+import pandas as pd
 
 def generate_request(url, params={}):
     response = requests.get(url, params=params)
@@ -14,5 +14,8 @@ def get_username(params={}):
        return user.get('name').get('first')
     return ''
 
-
-
+def import_FileFromExcel(file,sheet_name):
+    df = None
+    df = pd.read_excel(file,sheet_name)
+    values = df.values
+    return values

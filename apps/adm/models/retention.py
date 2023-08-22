@@ -1,6 +1,6 @@
 from django.db import models
 from datetime import datetime
-from adm.models.company import Company
+from adm.models.report import Report
 
 # Create your models here.
 class Retention(models.Model):
@@ -8,7 +8,7 @@ class Retention(models.Model):
         app_label = 'adm'
         verbose_name = 'retention'
         verbose_name_plural = 'retentions'
-        ordering = ['number']
+        ordering = ['-number',]
 
     def __str__(self):
         return self.receipt_type
@@ -16,7 +16,7 @@ class Retention(models.Model):
     date = models.DateField(default=datetime.now, verbose_name='Date')
     number = models.IntegerField(blank=False, null=False, verbose_name='Number')
     document_type = models.CharField(max_length=2, blank=False, default='80')
-    id_company = models.ForeignKey(Company,  db_column='cuit', on_delete=models.CASCADE)
+    cuit_company = models.ForeignKey(Report,  db_column='cuit', on_delete=models.CASCADE)
     receipt_type = models.CharField(max_length=2, blank=False, default='99')
     letter = models.CharField(max_length=1, blank=False, default='A')
     place_of_issue = models.CharField(max_length=4, blank=False, default='0001', verbose_name='Place Of Issue')

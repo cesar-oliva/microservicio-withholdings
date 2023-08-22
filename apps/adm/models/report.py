@@ -1,5 +1,4 @@
 from django.db import models
-from adm.models.company import Company
 
 # Create your models here.
 class Report(models.Model):
@@ -7,13 +6,15 @@ class Report(models.Model):
         app_label = 'adm'
         verbose_name = 'report'
         verbose_name_plural = 'reports'
-        ordering = ['id']
+        ordering = ['cuit',]
 
     def __str__(self):
-        cadena = str(self.id_company)
+        cadena = str(self.cuit)
         return cadena
 
-    id_company = models.ForeignKey(Company, db_column='cuit', on_delete=models.CASCADE)
+    cuit = models.CharField(primary_key=True, unique=True, editable=True, max_length=11)
+    name = models.CharField(max_length=90,blank=False, null=False, verbose_name='Name Company')
+    address = models.CharField(max_length=90,blank=True, null=True, verbose_name='Address')
     start_date = models.DateField('start', blank=True, null=True)
     end_date = models.DateField('end', blank=True, null=True)
     condition =  models.CharField(default='CL', max_length=2, blank=False, null=False)
