@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 from io import BytesIO
 from adm.models.retention import Retention
 from adm.models.report import Report
@@ -85,9 +85,16 @@ def file_upload(request):
             value = Report(
                 cuit = data[0],
                 name = data[5],
-                #start_date = data[3],
-                #end_date = data[4],
+                start_date = int_to_date(data[3]),
+                end_date = int_to_date(data[4]),
                 condition = data[2],
+		date_updated =  datetime.now(),
                 tax = data[6],
             )
             value.save()
+
+
+
+def  int_to_date(integer_date):
+	date_object = date.fromisoformat(f'{integer_date}')
+	print(date_object)

@@ -13,7 +13,7 @@ class Report(models.Model):
         return cadena
 
     cuit = models.CharField(primary_key=True, unique=True, editable=True, max_length=11)
-    name = models.CharField(max_length=90,blank=False, null=False, verbose_name='Name Company')
+    name = models.CharField(max_length=190,blank=False, null=False, verbose_name='Name Company')
     address = models.CharField(max_length=90,blank=True, null=True, verbose_name='Address')
     start_date = models.DateField('start', blank=True, null=True)
     end_date = models.DateField('end', blank=True, null=True)

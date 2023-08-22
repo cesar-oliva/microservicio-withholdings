@@ -6,7 +6,7 @@ const dataTableOptions = {
         {orderable: false, targets: [0]},
         {searchable: false, targets: [0,1]},
     ],
-    pageLength: 20,
+    pageLength: 5,
     destroy: true,
 };
 
