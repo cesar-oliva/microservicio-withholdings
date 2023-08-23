@@ -34,8 +34,9 @@ def retention_upload_file(request):
         if(msj):
             messages.success(request,'Data upload was successful')
             return redirect('generate')
-        messages.error(request,'wrong format')
-        return redirect('generate')
-            
+        else:
+            messages.error(request,'wrong format')
+            return redirect('generate')
+                
 
     

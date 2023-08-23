@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from decimal import Decimal
 from io import BytesIO
 from adm.models.retention import Retention
 from adm.models.report import Report
@@ -71,30 +72,36 @@ def render_to_pdf(number):
     return None  
 
 def file_upload(request):
-  
         report_resource = ReportResources()
         dataset =  Dataset()
         new_report = request.FILES['reportFile']
-        print(new_report)
 
         if not new_report.name.endswith('xlsx'):
                 return False
         
         imported_data = dataset.load(new_report.read(),format='xlsx')
         for data in imported_data:
-            value = Report(
-                cuit = data[0],
-                name = data[5],
-                start_date = int_to_date(data[3]),
-                end_date = int_to_date(data[4]),
-                condition = data[2],
-		date_updated =  datetime.now(),
-                tax = data[6],
-            )
-            value.save()
+            dateFormater = '%Y%m%d'
+            start_string = str(data[3])
+            end_string = str(data[4])
 
-
-
-def  int_to_date(integer_date):
-	date_object = date.fromisoformat(f'{integer_date}')
-	print(date_object)
+            if (Report.objects.get(cuit=str(data[0]))):
+                report = Report.objects.get(cuit= str(data[0]))
+                print(data[2])
+                #report.start_date = datetime.strptime(start_string,dateFormater),
+                #report.end_date = datetime.strptime(end_string,dateFormater),
+                #report.condition = (data[2]),
+                #report.tax = data[6],
+                report.date_updated = datetime.now()
+                report.save()
+            else:
+                value = Report(
+                    cuit = data[0],
+                    name = data[5],
+                    start_date = datetime.strptime(start_string,dateFormater),
+                    end_date = datetime.strptime(end_string,dateFormater),
+                    condition = data[2],
+                    tax = data[6],
+                    date_updated = datetime.now()
+                )
+                value.save()
