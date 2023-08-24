@@ -1,11 +1,15 @@
 from django.urls import path
-from adm.views.views import home, retention_generate, retention_add, retention_details, retention_pdf, retention_upload_file
+from adm.views.report_views import *
+from adm.views.retention_views import *
+from adm.views.home_views import *
+
 
 urlpatterns = [
 	path('', home, name='home'),
-    path('retention/report/<int:number>', retention_pdf, name='pdf'),
-    path('retention/generate', retention_generate, name='generate'),
-    path('retention/add', retention_add, name='add'),
-    path('retention/details', retention_details, name='details'),
-    path('retention/upload', retention_upload_file, name='upload'),
+    path('retention/pdf/<int:number>', retention_pdf, name='retention_pdf'),
+    path('retention/generate', retention_new, name='retention_new'),
+    path('retention/', retention_details, name='retention_details'),
+    path('retention/add', retention_add, name='retention_add'),
+    path('report/', report_details, name='report_details'),
+    path('report/upload', report_upload_file, name='report_upload'),
 ]

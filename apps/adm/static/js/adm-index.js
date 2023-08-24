@@ -18,17 +18,7 @@ var dateControl = document.querySelector('#txtDate');
 fecha = new Date();
 dateControl.value = fecha.getFullYear() + "-" + ("0" + (fecha.getMonth() + 1)).slice(-2) + "-" + fecha.getDate();
 
-/*Obtener el valor de una datatable a imput*/
-// agrega un listener del evento on('click') para capturar cuando se presiona un botón
-$('#tableBody_Retentions').on( 'click', '#btn-select', function () {
-    // cuando eso suceda, captura el valor de la primer columna, y asígnalo al input donde quieres mostrarlo
-    var cuit = $(this).closest('tr').find('td:eq(0)').text();
-    var company = $(this).closest('tr').find('td:eq(1)').text();
-    var tax = $(this).closest('tr').find('td:eq(2)').text();
-    $('#txtCuit').val(cuit);
-    $('#txtCompany').val(company);
-    $('#txtTax').val(tax);
-} );
+
 
 
 function getNumber(){
@@ -48,6 +38,3 @@ $("#txtBase").change(function(){
     
 }); 
 
-function openUrl(url){
- console.log(url)
-}

@@ -48,7 +48,7 @@
     <h1>List Retentions</h1>
   </div>
   <div class="button">
-    <a class="btn btn-outline-primary" href="{% url 'generate' %}">Add New Retentions</a> 
+    <a class="btn btn-outline-primary" href="{% url 'report_details' %}">Add New Retentions</a> 
   </div>
 </div>
 
@@ -90,7 +90,7 @@
                     <td class="btn-icon">
                         <button id="btn-select" class='btn btn-sm btn-primary'><i class="fa-solid fa-remove"></i></button>
                         <button id="btn-select" class='btn btn-sm btn-warning'><i class="fa-solid fa-pencil"></i></button>
-                        <a href="{% url 'pdf' number=item.number  %}" class='btn btn-sm btn-danger'><i class="fa-solid fa-file-pdf"></i></a>
+                        <a href="{% url 'retention_pdf' number=item.number  %}" class='btn btn-sm btn-danger'><i class="fa-solid fa-file-pdf"></i></a>
                     </td>
                 </tr>
               {% endfor %}

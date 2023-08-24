@@ -1,0 +1,147 @@
+
+
+<div class="modal-dialog modal-lg" role="document">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title">Add Retention</h2>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card col py-2">
+            <div class="card-body">
+              <form action="{% url 'retention_add' %}" id="form_retention" method="POST">{% csrf_token %}
+                <label for="exampleFormControlInput1"><strong>Detalle de Certificado</strong></label>
+                <div class="form-row py-2 d-flex">
+                  <div class="col-md-6 mb-6 pe-2">
+                    <label for="validationCustomUsername">Fecha</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroupPrepend2">dd/mm/aa</span>
+                      </div>
+                      <input type="date" name ="date" class="form-control" id="txtDate" data-inputmask="'mask':'99999999'" data-toggle="masked"  aria-describedby="inputGroupPrepend2">
+                    </div>      
+                  </div>
+                  <div class="col-md-6 mb-6 pe-2">
+                    <label for="validationCustomUsername">Certificado</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroupPrepend2">#</span>
+                      </div>
+                      <input type="text" class="form-control" name ="number" id="txtNumber" value = "{{ number }}" aria-describedby="inputGroupPrepend2"must be a "Company" instance>
+                    </div>  
+                  </div>
+                </div>
+                <label for="exampleFormControlInput1"><strong>Detalle de Cliente</strong></label>
+                <div class="form-row py-2 d-flex">
+                  <div class="col-md-4 mb-4 pe-2">
+                    <label for="validationCustomUsername">Cuit</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroupPrepend2">#</span>
+                      </div>
+                      <input type="text" name ="cuit" class="form-control" id="txtCuit" aria-describedby="inputGroupPrepend2" required>
+                    </div>      
+                  </div>
+                  <div class="col-md-8 mb-8">
+                    <label for="validationCustomUsername">Razon Social</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
+                      </div>
+                      <input type="text" name ="company" class="form-control" id="txtCompany" aria-describedby="inputGroupPrepend2" disabled>
+                    </div>      
+                  </div>
+                </div>
+                <div class="form-row d-flex">
+                  <div class="col-md-12 mb-6">
+                    <label for="validationCustomUsername">Domicilio</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroupPrepend2">calle</span>
+                      </div>
+                      <input type="text" name ="address" class="form-control" id="txtAddress" aria-describedby="inputGroupPrepend2" required>
+                    </div>      
+                  </div>
+                </div>
+                <label for="exampleFormControlInput1"><strong>Detalle de Operacion</strong></label>
+                <div class="form-row py-2 d-flex">
+                  <div class="col-md-4 mb-6 pe-2">
+                    <label for="validationCustomUsername">Alicuota</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroupPrepend2">%</span>
+                      </div>
+                      <input type="text" name ="tax" class="form-control" id="txtTax" aria-describedby="inputGroupPrepend2">
+                    </div>  
+                  </div>
+                </div>
+                <div class="form-row py-2 d-flex">
+                  <div class="col-md-6 mb-6 pe-2">
+                    <label for="validationCustomUsername">Comprobante de Origen</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroupPrepend2">#</span>
+                      </div>
+                      <input type="text" name ="receipt" class="form-control" id="txtReceipt" aria-describedby="inputGroupPrepend2" required>
+                    </div>      
+                  </div>
+                  <div class="col-md-6 mb-6 pe-2">
+                    <label for="validationCustomUsername">Monto</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroupPrepend2">$</span>
+                      </div>
+                      <input type="text" name ="amount" class="form-control" id="txtAmount" aria-describedby="inputGroupPrepend2" required>
+                    </div>  
+                  </div>
+                </div>
+                <div class="form-row py-2 d-flex">
+                  <div class="col-md-6 mb-6 pe-2">
+                    <label for="validationCustomUsername">Base de Calculo</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroupPrepend2">$</span>
+                      </div>
+                      <input type="text" name ="base" class="form-control" id="txtBase"  aria-describedby="inputGroupPrepend2" required>
+                    </div>      
+                  </div>
+                  <div class="col-md-6 mb-6 pe-2">
+                    <label for="validationCustomUsername">Importe a Retener</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text" id="inputGroupPrepend2">$</span>
+                      </div>
+                      <input type="text" name ="total" class="form-control" id="txtTotal" aria-describedby="inputGroupPrepend2">
+                    </div>  
+                  </div>
+                </div>
+                <div class="row py-4 justify-content-around">
+                  <a href="{% url 'report_details' %}"  class="btn btn-danger col-4">Cancelar</a>
+                  <button type="submit" class="btn btn-success col-4 ms-4">Generar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+    </div>
+  </div>
+</div>  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

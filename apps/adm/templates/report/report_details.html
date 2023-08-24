@@ -1,0 +1,101 @@
+{% extends '../templates/index.html' %}
+{% block title %} Retentions{% endblock %}
+
+{% load static %}
+
+<!-- Custom styles for this template -->
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/adm-index.css' %}">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+{% endblock %}
+
+ <!-- Custom js for this template -->
+{% block js %}
+<script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script src="{% static 'js/adm-index.js' %}"></script>
+{% endblock %} 
+
+
+{% block content%}
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'retention_details' %}">Retention Details</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Report Details</li>
+  </ol>
+</nav>
+
+<div class="d-flex flex-row justify-content-between">
+  <div class="title">
+    <h1>Report Details</h1>
+  </div>
+  <div class="button">
+    <a class="btn btn-outline-primary" href="{% url 'report_details' %}">Upload Report</a> 
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+    <div class="card">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table id="datatable-retentions" class="table table-striped">
+            <caption>Retenciones</caption>
+            <thead>
+              <tr>
+                <th class="centered">Cuit</th>
+                <th class="centered">Company</th>
+                <th class="centered">Tax</th>
+                <th class="centered">Cond.</th>
+                <th class="centered">Update</th>
+                <th class="centered">Option</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody_Retentions">
+            {% for item in reports %}
+              <tr>
+                  <td class="td-item">{{ item.cuit }}</td>
+                  <td class="td-item">{{ item.name }}</td>
+                  <td class="td-item">{{ item.tax }}</td>
+                  <td class="td-item">{{ item.condition }}</td>
+                  <td class="td-item">{{ item.date_updated }}</td>
+                  <td class="btn-icon">
+                    <button id="btn-edit" class='btn btn-sm btn-warning'><i class="fa-solid fa-pencil"></i></button>
+                    <button onclick="open_modal('{% url 'retention_new' %}')" id="btn-select" class='btn btn-sm btn-primary'><i class="fa-solid fa-circle-check"></i></button>
+                  </td>
+              </tr>
+            {% endfor %}
+            </tbody>  
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="py-3 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+    <div class="card">
+      <div class="card-body">
+        <div class="container">
+          <form action="{% url 'report_upload' %}" method="POST" enctype="multipart/form-data">{% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label">Upload File</label>
+              <input class="form-control" type="file" name="reportFile"> 
+            </div>
+            <div class="d-flex">
+            <button type="submit" id="btn-select" class='btn btn-md btn-primary col-4 '>subir</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="add" role="dialog">
+
+</div>
+
+{% endblock %}
+
