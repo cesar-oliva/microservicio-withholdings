@@ -35,8 +35,16 @@ $("#txtBase").change(function(){
     
 }); 
 
-function open_modal(url){
-$('#add').load(url,function(){
-    $(this).modal('show');
-});
-}
+/*Obtener el valor de una datatable*/
+$('#tableBody_Retentions').on( 'click', '#btn-modal', function () {
+    var cuit = $(this).closest('tr').find('td:eq(0)').text();
+    var company = $(this).closest('tr').find('td:eq(1)').text();
+    var tax = $(this).closest('tr').find('td:eq(3)').text();
+    var address = $(this).closest('tr').find('td:eq(2)').text();
+    $('#txtCuit').val(cuit);
+    $('#txtCompany').val(company);
+    $('#txtTax').val(tax);
+    $('#txtAddress').val(address);
+})
+
+$ ('close').click();$('#exampleModal.close');

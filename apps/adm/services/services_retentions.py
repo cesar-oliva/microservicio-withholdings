@@ -1,5 +1,7 @@
 from datetime import date
 from io import BytesIO
+from django.contrib import messages
+from django.shortcuts import redirect
 from adm.models.retention import Retention
 from adm.models.report import Report
 from django.http import HttpResponse
@@ -9,21 +11,24 @@ from xhtml2pdf import pisa
 
 def add_new_retention(request):
     try:
-        date =  request.POST.get('date')
-        number = request.POST.get('number')
-        cuit = Report.objects.get(cuit = request.POST.get('cuit'))
-        tax = request.POST.get('tax')
-        number_receipt = request.POST.get('receipt')
-        amount = request.POST.get('amount')
-        base_calculation = request.POST.get('base')
-        total_tax = request.POST.get('total')
+        if request.method == "POST":
+            date =  request.POST.get('date')
+            number = request.POST.get('number')
+            cuit = Report.objects.get(cuit = request.POST.get('cuit'))
+            tax = request.POST.get('tax')
+            number_receipt = request.POST.get('receipt')
+            amount = request.POST.get('amount')
+            base_calculation = request.POST.get('base')
+            total_tax = request.POST.get('total')
 
-        retention =  Retention.objects.create(
-            date=date, number=number, id_company=cuit, tax=tax, number_receipt=number_receipt, amount=amount,base_calculation=base_calculation , total_tax=total_tax)
-        retention.save()
-        return number
+            retention =  Retention.objects.create(
+                date=date, number=number, cuit_company=cuit, tax=tax, number_receipt=number_receipt, amount=amount,base_calculation=base_calculation , total_tax=total_tax)
+            retention.save()
+            messages.success(request,'Se ha generado con exito la retencion %s' % request.POST.get('number'))
+            return redirect('retention_details')
     except Exception as e:
-        return e
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return redirect('retention_details')
 
 def get_all_retention():
     try:
