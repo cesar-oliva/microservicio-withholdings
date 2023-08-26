@@ -1,7 +1,6 @@
-from datetime import date
 from io import BytesIO
 from django.contrib import messages
-from django.shortcuts import redirect
+from django.shortcuts import redirect, render
 from adm.models.retention import Retention
 from adm.models.report import Report
 from django.http import HttpResponse
@@ -30,43 +29,45 @@ def add_new_retention(request):
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('retention_details')
 
-def get_all_retention():
+def get_all_retention(request):
     try:
         retentions = Retention.objects.all()
         context = {
             'retentions': retentions
         }
-        return context
+        return render(request, 'retention/retention_details.html',context)
     except Exception as e:
-        return e
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return redirect('retention_details')
 
 def new_retention():
     try:
         next = Retention.objects.all().last()
-        context = {
-            'number': next.number+1,
-            'date': date.today(),
-        }
-        return context
+        return next.number+1
     except Exception as e:
-        return e
+        messages.error('Ha ocurrido un error %s' % e)
+        return redirect('retention_details')
     
-def render_to_pdf(number):
-    template_path = 'retention/retention_pdf.html'
-    retentions = Retention.objects.all()
-    context = {
-    'retentions': retentions.filter(number = number),
-    'agent': 'LUBRE SRL',
-    'cuit':'30710051859',
-    'address': 'RUTA NACIONAL 9 KM 1306 ',
-    'iibb': '924-404884-5'
-    }
-    response = HttpResponse(content_type='application/pdf')
-    response['Content-Disposition'] = 'attachment; filename="retention-279.pdf"'
-    template = get_template(template_path)
-    html = template.render(context)
-    result = BytesIO()
-    pdf = pisa.pisaDocument(BytesIO(html.encode("ISO-8859-1")), result)
-    if not pdf.err:
-        return HttpResponse(result.getvalue(), content_type='application/pdf')
-    return None  
+def render_to_pdf(request, number):
+    try:
+        template_path = 'retention/retention_pdf.html'
+        retentions = Retention.objects.all()
+        context = {
+        'retentions': retentions.filter(number = number),
+        'agent': 'LUBRE SRL',
+        'cuit':'30710051859',
+        'address': 'RUTA NACIONAL 9 KM 1306 ',
+        'iibb': '924-404884-5'
+        }
+        response = HttpResponse(content_type='application/pdf')
+        response['Content-Disposition'] = 'attachment; filename="retention.pdf"'
+        template = get_template(template_path)
+        html = template.render(context)
+        result = BytesIO()
+        pdf = pisa.pisaDocument(BytesIO(html.encode("ISO-8859-1")), result)
+        if not pdf.err:
+            return HttpResponse(result.getvalue(), content_type='application/pdf')
+    except Exception as e:
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return redirect('retention_details')
+    
