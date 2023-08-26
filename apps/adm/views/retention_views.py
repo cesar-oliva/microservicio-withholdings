@@ -7,19 +7,16 @@ def home(request):
     return render(request, 'adm/index.html')
 
 def retention_new(request):
-    context = new_retention()
-    return render(request, 'retention/retention_new.html',context)
+    return render(request, 'retention/retention_new.html')
 
 def retention_details(request):
-    context = get_all_retention()
-    return render(request, 'retention/retention_details.html',context)
+    return get_all_retention(request)
 
 def retention_add(request):
     return add_new_retention(request)
         
-
 def retention_pdf(request, number):
-    return render_to_pdf(number)
+    return render_to_pdf(request, number)
 
 
     

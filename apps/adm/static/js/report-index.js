@@ -20,7 +20,6 @@ dateControl.value = fecha.getFullYear() + "-" + ("0" + (fecha.getMonth() + 1)).s
 
 function getNumber(){
     $('#tableBody_Retentions').on( 'click', '#btn-select', function () {
-        // cuando eso suceda, captura el valor de la primer columna, y asígnalo al input donde quieres mostrarlo
         var number = $(this).closest('tr').find('td:eq(1)').text();
         return parseInt(number);
     } );

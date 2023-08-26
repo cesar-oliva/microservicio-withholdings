@@ -20,6 +20,22 @@
 
 {% block content%}
 
+{% block alert %}
+{% if messages %}
+  {% for message in messages %}
+  <div {% if message.tags %} class="alert alert-{{message.tags}} {% endif %} alert-dismissible fade show" role="alert">
+    <strong>Message: </strong> {{message}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+{% endif %}
+
+
+{% for message in messages %}
+
+{% endfor %}
+{% endblock %} 
+
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
@@ -33,7 +49,7 @@
     <h1>Report Details</h1>
   </div>
   <div class="button">
-    <a class="btn btn-outline-primary" href="{% url 'report_details' %}">Upload Report</a> 
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadReport">Upload Report</button>
   </div>
 </div>
 
@@ -66,7 +82,7 @@
                   <td class="td-item">{{ item.date_updated }}</td>
                   <td class="btn-icon">
                     <button id="btn-edit" class='btn btn-sm btn-warning'><i class="fa-solid fa-pencil"></i></button>
-                    <button id="btn-modal" type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"  data-bs-target="#exampleModal" data-cuit={{ item.cuit}} data-name={{ item.name }} data-tax={{ item.tax }} data-address={{ item.address }}><i class="fa-solid fa-circle-check"></i></button>
+                    <button id="btn-modal" type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"  data-bs-target="#createRetention" data-cuit={{ item.cuit}} data-name={{ item.name }} data-tax={{ item.tax }} data-address={{ item.address }}><i class="fa-solid fa-circle-check"></i></button>
                   </td>
               </tr>
             {% endfor %}
@@ -76,32 +92,49 @@
       </div>
     </div>
   </div>
-  <div class="py-3 col-sm-6 col-md-6 col-lg-6 col-xl-6">
-    <div class="card">
-      <div class="card-body">
-        <div class="container">
-          <form action="{% url 'report_upload' %}" method="POST" enctype="multipart/form-data">{% csrf_token %}
-            <div class="mb-3">
-              <label class="form-label">Upload File</label>
-              <input class="form-control" type="file" name="reportFile"> 
+</div>
+
+
+<!-- Modal update report-->
+<div class="modal fade" id="uploadReport" tabindex="-1" aria-labelledby="uploadReportLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="uploadReportLabel">Upload Report</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+          <div class="card">
+            <div class="card-body">
+              <div class="container">
+                <form action="{% url 'report_upload' %}" method="POST" enctype="multipart/form-data">{% csrf_token %}
+                  <div class="mb-3">
+                    <label class="form-label">Upload File</label>
+                    <input class="form-control" type="file" name="reportFile" required> 
+                  </div>
+                  <div class="row justify-content-around">
+                    <a href="{% url 'report_details' %}" class="btn btn-danger col-4">Cancelar</a>
+                    <button type="submit" class="btn btn-success col-4 ms-4">Upload</button>
+                  </div>
+                </form>
+              </div>
             </div>
-            <div class="d-flex">
-            <button type="submit" id="btn-select" class='btn btn-md btn-primary col-4 '>subir</button>
-            </div>
-          </form>
+          </div>
         </div>
+      </div>
+      <div class="modal-footer">
       </div>
     </div>
   </div>
 </div>
 
-
-<!-- Modal -->
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<!-- Modal create retention-->
+<div class="modal fade" id="createRetention" tabindex="-1" aria-labelledby="createRetentionLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">New Retention</h5>
+        <h5 class="modal-title" id="createRetentionLabel">New Retention</h5>
       </div>
       <div class="modal-body">
         <div class="row">
@@ -214,7 +247,7 @@
                       </div>  
                     </div>
                   </div>
-                  <div class="row py-4 justify-content-around">
+                  <div class="row py-2 justify-content-around">
                     <a href="{% url 'report_details' %}" class="btn btn-danger col-4">Cancelar</a>
                     <button type="submit" class="btn btn-success col-4 ms-4">Generar</button>
                   </div>

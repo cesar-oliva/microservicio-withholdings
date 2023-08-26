@@ -1,50 +1,63 @@
-from datetime import datetime
+from datetime import date, datetime
 from adm.models.report import Report
 from adm.models.resources import ReportResources
 from tablib import Dataset
+from django.shortcuts import redirect, render
+from django.contrib import messages
+
+from apps.adm.services.services_retentions import new_retention
 
 
-def details_reports():
+def details_reports(request):
     try:
         reports = Report.objects.all()
-        context = {
-            'reports':reports,
-        }
-        return context
+        last_retention = new_retention()
+        return render(request, 'report/report_details.html',context ={'reports':reports,'date': date.today(),'number':last_retention}) 
     except Exception as e:
-        return e
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return redirect('report_details')
 
 def file_upload(request):
-        report_resource = ReportResources()
-        dataset =  Dataset()
-        new_report = request.FILES['reportFile']
+    try:
+        if request.method == "POST":    
+            report_resource = ReportResources()
+            dataset =  Dataset()
+            new_report = request.FILES['reportFile']
 
-        if not new_report.name.endswith('xlsx'):
-                return False
-        
-        imported_data = dataset.load(new_report.read(),format='xlsx')
-        for data in imported_data:
-            dateFormater = '%Y%m%d'
-            start_string = str(data[3])
-            end_string = str(data[4])
+            if not new_report.name.endswith('xlsx'):
+                messages.error(request,'wrong format')    
+                return redirect('report_details')
+            
+            imported_data = dataset.load(new_report.read(),format='xlsx')
+            for data in imported_data:
+                dateFormater = '%Y%m%d'
+                start_string = str(data[3])
+                end_string = str(data[4])
 
-            if (Report.objects.get(cuit=str(data[0]))):
-                report = Report.objects.get(cuit= str(data[0]))
-                print(data[2])
-                #report.start_date = datetime.strptime(start_string,dateFormater),
-                #report.end_date = datetime.strptime(end_string,dateFormater),
-                #report.condition = (data[2]),
-                #report.tax = data[6],
-                report.date_updated = datetime.now()
-                report.save()
-            else:
-                value = Report(
-                    cuit = data[0],
-                    name = data[5],
-                    start_date = datetime.strptime(start_string,dateFormater),
-                    end_date = datetime.strptime(end_string,dateFormater),
-                    condition = data[2],
-                    tax = data[6],
-                    date_updated = datetime.now()
-                )
-                value.save()
+                if (Report.objects.get(cuit=str(data[0]))):
+                    report = Report.objects.get(cuit= str(data[0]))
+                    print(data[2])
+                    #report.start_date = datetime.strptime(start_string,dateFormater),
+                    #report.end_date = datetime.strptime(end_string,dateFormater),
+                    #report.condition = (data[2]),
+                    #report.tax = data[6],
+                    report.date_updated = datetime.now()
+                    report.save()
+                else:
+                    value = Report(
+                        cuit = data[0],
+                        name = data[5],
+                        start_date = datetime.strptime(start_string,dateFormater),
+                        end_date = datetime.strptime(end_string,dateFormater),
+                        condition = data[2],
+                        tax = data[6],
+                        date_updated = datetime.now()
+                    )
+                    value.save()
+        messages.success(request,'Data update was successfull')
+        return redirect('report_details')
+    except Exception as e:
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return redirect('report_details')
+
+                

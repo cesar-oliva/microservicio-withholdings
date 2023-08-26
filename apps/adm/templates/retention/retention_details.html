@@ -90,7 +90,7 @@
                     <td class="btn-icon">
                         <button id="btn-select" class='btn btn-sm btn-primary'><i class="fa-solid fa-remove"></i></button>
                         <button id="btn-select" class='btn btn-sm btn-warning'><i class="fa-solid fa-pencil"></i></button>
-                        <a href="{% url 'retention_pdf' number=item.number  %}" class='btn btn-sm btn-danger'><i class="fa-solid fa-file-pdf"></i></a>
+                        <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" rel="noopener noreferrer" class='btn btn-sm btn-danger'><i class="fa-solid fa-file-pdf"></i></a>
                     </td>
                 </tr>
               {% endfor %}
