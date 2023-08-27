@@ -5,14 +5,10 @@ from tablib import Dataset
 from django.shortcuts import redirect, render
 from django.contrib import messages
 
-from apps.adm.services.services_retentions import new_retention
-
-
 def details_reports(request):
     try:
         reports = Report.objects.all()
-        last_retention = new_retention()
-        return render(request, 'report/report_details.html',context ={'reports':reports,'date': date.today(),'number':last_retention}) 
+        return render(request, 'report/report_details.html',context ={'reports':reports,'date': date.today()}) 
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('report_details')

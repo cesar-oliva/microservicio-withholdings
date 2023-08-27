@@ -11,8 +11,13 @@ from xhtml2pdf import pisa
 def add_new_retention(request):
     try:
         if request.method == "POST":
+            print(request.POST.get('tax'))
+            if request.POST.get('tax') == '0.000':
+                messages.warning(request,'No se ha generado la retencion, tiene una tasa nula')
+                return redirect('report_details')
+    
             date =  request.POST.get('date')
-            number = request.POST.get('number')
+            number = new_retention()
             cuit = Report.objects.get(cuit = request.POST.get('cuit'))
             tax = request.POST.get('tax')
             number_receipt = request.POST.get('receipt')
@@ -23,7 +28,7 @@ def add_new_retention(request):
             retention =  Retention.objects.create(
                 date=date, number=number, cuit_company=cuit, tax=tax, number_receipt=number_receipt, amount=amount,base_calculation=base_calculation , total_tax=total_tax)
             retention.save()
-            messages.success(request,'Se ha generado con exito la retencion %s' % request.POST.get('number'))
+            messages.success(request,'Se ha generado con exito la retencion %s' % number)
             return redirect('retention_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
@@ -42,7 +47,7 @@ def get_all_retention(request):
 
 def new_retention():
     try:
-        next = Retention.objects.all().last()
+        next = Retention.objects.all().first()
         return next.number+1
     except Exception as e:
         messages.error('Ha ocurrido un error %s' % e)
