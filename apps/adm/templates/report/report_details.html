@@ -81,6 +81,7 @@
                   <td class="td-item">{{ item.condition }}</td>
                   <td class="td-item">{{ item.date_updated }}</td>
                   <td class="btn-icon">
+                    <button id="btn-edit" class='btn btn-sm btn-success'><i class="fa-solid fa-add"></i></button>
                     <button id="btn-edit" class='btn btn-sm btn-warning'><i class="fa-solid fa-pencil"></i></button>
                     <button id="btn-modal" type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"  data-bs-target="#createRetention" data-cuit={{ item.cuit}} data-name={{ item.name }} data-tax={{ item.tax }} data-address={{ item.address }}><i class="fa-solid fa-circle-check"></i></button>
                   </td>
@@ -142,7 +143,6 @@
             <div class="card col py-2">
               <div class="card-body">
                 <form action="{% url 'retention_add' %}" id="form_retention" method="POST">{% csrf_token %}
-                  <label for="exampleFormControlInput1"><strong>Detalle de Certificado</strong></label>
                   <div class="form-row py-2 d-flex">
                     <div class="col-md-6 mb-6 pe-2">
                       <label for="validationCustomUsername">Fecha</label>
@@ -154,27 +154,18 @@
                       </div>      
                     </div>
                     <div class="col-md-6 mb-6 pe-2">
-                      <label for="validationCustomUsername">Certificado</label>
-                      <div class="input-group">
-                        <div class="input-group-prepend">
-                          <span class="input-group-text" id="inputGroupPrepend2">#</span>
-                        </div>
-                        <input type="text" class="form-control" name ="number" id="txtNumber" value = "{{ number }}" aria-describedby="inputGroupPrepend2"must be a "Company" instance>
-                      </div>  
-                    </div>
-                  </div>
-                  <label for="exampleFormControlInput1"><strong>Detalle de Cliente</strong></label>
-                  <div class="form-row py-2 d-flex">
-                    <div class="col-md-4 mb-4 pe-2">
                       <label for="validationCustomUsername">Cuit</label>
                       <div class="input-group">
                         <div class="input-group-prepend">
                           <span class="input-group-text" id="inputGroupPrepend2">#</span>
                         </div>
-                        <input type="text" name ="cuit" class="form-control" id="txtCuit" aria-describedby="inputGroupPrepend2" required>
+                        <input type="text" name ="cuit" class="form-control" id="txtCuit" aria-describedby="inputGroupPrepend2"  placeholder="___________" data-slots="_" size="22" minlength="22" maxlength="22" required>
                       </div>      
                     </div>
-                    <div class="col-md-8 mb-8">
+                  </div>
+                  <label for="exampleFormControlInput1"><strong>Detalle de Cliente</strong></label>
+                  <div class="form-row py-2 d-flex">
+                    <div class="col-md-12 mb-6">
                       <label for="validationCustomUsername">Razon Social</label>
                       <div class="input-group">
                         <div class="input-group-prepend">
@@ -203,7 +194,7 @@
                         <div class="input-group-prepend">
                           <span class="input-group-text" id="inputGroupPrepend2">%</span>
                         </div>
-                        <input type="text" name ="tax" class="form-control" id="txtTax" aria-describedby="inputGroupPrepend2">
+                        <input type="text" name ="tax" maxlength="12" placeholder="__.___" data-slots="_" size="12" class="form-control" id="txtTax" aria-describedby="inputGroupPrepend2">
                       </div>  
                     </div>
                   </div>
@@ -214,7 +205,7 @@
                         <div class="input-group-prepend">
                           <span class="input-group-text" id="inputGroupPrepend2">#</span>
                         </div>
-                        <input type="text" name ="receipt" class="form-control" id="txtReceipt" aria-describedby="inputGroupPrepend2" required>
+                        <input type="text" name ="receipt" placeholder="________" data-slots="_" size="16" minlength="16" maxlength="16" class="form-control" id="txtReceipt" aria-describedby="inputGroupPrepend2" required>
                       </div>      
                     </div>
                     <div class="col-md-6 mb-6 pe-2">
@@ -223,7 +214,7 @@
                         <div class="input-group-prepend">
                           <span class="input-group-text" id="inputGroupPrepend2">$</span>
                         </div>
-                        <input type="text" name ="amount" class="form-control" id="txtAmount" aria-describedby="inputGroupPrepend2" required>
+                        <input type="number" step="any" name ="amount" class="form-control" id="txtAmount" aria-describedby="inputGroupPrepend2" required>
                       </div>  
                     </div>
                   </div>
@@ -234,7 +225,7 @@
                         <div class="input-group-prepend">
                           <span class="input-group-text" id="inputGroupPrepend2">$</span>
                         </div>
-                        <input type="text" name ="base" class="form-control" id="txtBase"  aria-describedby="inputGroupPrepend2" required>
+                        <input type="number" step="any" max="15" name ="base" class="form-control" id="txtBase"  aria-describedby="inputGroupPrepend2" required>
                       </div>      
                     </div>
                     <div class="col-md-6 mb-6 pe-2">
@@ -243,7 +234,7 @@
                         <div class="input-group-prepend">
                           <span class="input-group-text" id="inputGroupPrepend2">$</span>
                         </div>
-                        <input type="text" name ="total" class="form-control" id="txtTotal" aria-describedby="inputGroupPrepend2">
+                        <input type="text" name ="total" step="any" maxlength="15" class="form-control" id="txtTotal" aria-describedby="inputGroupPrepend2">
                       </div>  
                     </div>
                   </div>
@@ -262,6 +253,7 @@
     </div>
   </div>
 </div>
+
 
 
 {% endblock %}

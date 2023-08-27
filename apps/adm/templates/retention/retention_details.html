@@ -61,7 +61,6 @@
               <caption>Retenciones</caption>
               <thead>
                 <tr>
-                  <th class="centered">Id</th>
                   <th class="centered">Number</th>
                   <th class="centered">Date</th>
                   <th class="centered">Cuit</th>
@@ -77,7 +76,6 @@
               <tbody id="tableBody_Retentions">
               {% for item in retentions %}
                 <tr>
-                    <td class="td-item">{{ item.id }}</td>
                     <td class="td-item">{{ item.number }}</td>
                     <td class="td-item">{{ item.date }}</td>
                     <td class="td-item">{{ item.cuit_company }}</td>
@@ -88,9 +86,9 @@
                     <td class="td-item">{{ item.base_calculation}}</td>
                     <td class="td-item">{{ item.total_tax}}</td>
                     <td class="btn-icon">
-                        <button id="btn-select" class='btn btn-sm btn-primary'><i class="fa-solid fa-remove"></i></button>
+                        <button id="btn-select" class='btn btn-sm btn-danger'><i class="fa-solid fa-trash"></i></button>
                         <button id="btn-select" class='btn btn-sm btn-warning'><i class="fa-solid fa-pencil"></i></button>
-                        <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" rel="noopener noreferrer" class='btn btn-sm btn-danger'><i class="fa-solid fa-file-pdf"></i></a>
+                        <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" rel="noopener noreferrer" class='btn btn-sm btn-primary'><i class="fa-solid fa-file-pdf"></i></a>
                     </td>
                 </tr>
               {% endfor %}

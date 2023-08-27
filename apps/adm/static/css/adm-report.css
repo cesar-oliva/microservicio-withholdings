@@ -11,3 +11,4 @@ span {
     font-weight: bold;
     font-size: 18px;
 }
+[data-slots] { font-family: monospace }

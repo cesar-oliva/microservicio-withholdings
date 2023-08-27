@@ -7,5 +7,6 @@ def report_details(request):
 def report_upload_file(request):
     return file_upload(request)
                 
-
+#def report_update(request):
+    #return update_report(request)
     
