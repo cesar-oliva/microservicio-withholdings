@@ -13,15 +13,8 @@ def details_reports(request):
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('report_details')
 
-#def update_report(request):
- #   try:
-  #      reports = Report.objects.all()
-  #      last_retention = new_retention()
-  #      return render(request, 'report/report_details.html',context ={'reports':reports,'date': date.today(),'number':last_retention}) 
-  #  except Exception as e:
-  #      messages.error(request,'Ha ocurrido un error %s' % e)
-  #      return redirect('report_details')
-
+def update_report(request):
+    return redirect('report_details')
 
 
 def file_upload(request):

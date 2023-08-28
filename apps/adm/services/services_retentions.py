@@ -8,16 +8,16 @@ from django.template.loader import get_template
 from xhtml2pdf import pisa
 
 
-def add_new_retention(request):
+def add_retention(request):
     try:
         if request.method == "POST":
-            print(request.POST.get('tax'))
             if request.POST.get('tax') == '0.000':
                 messages.warning(request,'No se ha generado la retencion, tiene una tasa nula')
                 return redirect('report_details')
     
             date =  request.POST.get('date')
-            number = new_retention()
+            number = next_retention()
+            print(number)
             cuit = Report.objects.get(cuit = request.POST.get('cuit'))
             tax = request.POST.get('tax')
             number_receipt = request.POST.get('receipt')
@@ -45,12 +45,20 @@ def get_all_retention(request):
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('retention_details')
 
-def new_retention():
+def next_retention():
+    next = Retention.objects.all().first()
+    return next.number+1
+ 
+
+def remove_retention(request, number):
     try:
-        next = Retention.objects.all().first()
-        return next.number+1
+        retention = Retention.objects.get(number = number)
+        print(retention.tax)
+        retention.delete()
+        messages.success(request,'Se ha eliminado con exito la retencion %s' % number)
+        return redirect('retention_details')
     except Exception as e:
-        messages.error('Ha ocurrido un error %s' % e)
+        messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('retention_details')
     
 def render_to_pdf(request, number):

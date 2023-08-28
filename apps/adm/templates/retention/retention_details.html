@@ -14,7 +14,7 @@
 <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-<script src="{% static 'js/adm-index.js' %}"></script>
+<script src="{% static 'js/retention-index.js' %}"></script>
 {% endblock %} 
 
 
@@ -23,7 +23,7 @@
 {% block alert %}
 {% if messages %}
   {% for message in messages %}
-  <div {% if message.tags %} class="alert alert-{{message.tags}} {% endif %} alert-dismissible fade show" role="alert">
+  <div {% if message.tags %} id="alert" class="alert alert-{{message.tags}} {% endif %} alert-dismissible fade show" role="alert">
     <strong>Message: </strong> {{message}}
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
@@ -86,9 +86,9 @@
                     <td class="td-item">{{ item.base_calculation}}</td>
                     <td class="td-item">{{ item.total_tax}}</td>
                     <td class="btn-icon">
-                        <button id="btn-select" class='btn btn-sm btn-danger'><i class="fa-solid fa-trash"></i></button>
+                        <a href="{% url 'retention_remove' number=item.number  %}" target="_blank" rel="noopener noreferrer" class='btn btn-sm btn-danger'><i class="fa-solid fa-trash"></i></a>
                         <button id="btn-select" class='btn btn-sm btn-warning'><i class="fa-solid fa-pencil"></i></button>
-                        <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" rel="noopener noreferrer" class='btn btn-sm btn-primary'><i class="fa-solid fa-file-pdf"></i></a>
+                        <a href="{% url 'retention_pdf' number=item.number  %}"  class='btn btn-sm btn-primary'><i class="fa-solid fa-file-pdf"></i></a>
                     </td>
                 </tr>
               {% endfor %}

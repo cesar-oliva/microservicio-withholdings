@@ -77,3 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
         el.addEventListener("blur", () => el.value === pattern && (el.value=""));
     }
 });
+
+/*Temporizador para alert*/
+$('#alert').fadeIn();     
+  setTimeout(function() {
+       $("#alert").fadeOut();           
+  },6000);
