@@ -33,10 +33,14 @@ $('#tableBody_Reports').on( 'click', '#btn-modal-create', function () {
     var company = $(this).closest('tr').find('td:eq(1)').text();
     var tax = $(this).closest('tr').find('td:eq(3)').text();
     var address = $(this).closest('tr').find('td:eq(2)').text();
+    var condition = $(this).closest('tr').find('td:eq(6)').text();
     $('#txtCuit').val(cuit);
     $('#txtCompany').val(company);
-    $('#txtTax').val(tax);
     $('#txtAddress').val(address);
+    if(condition == 'CM')
+        $('#txtTax').val(tax/2);
+    else
+        $('#txtTax').val(tax);
 })
 
 /*Get the value of a datatable*/

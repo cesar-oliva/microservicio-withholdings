@@ -18,6 +18,7 @@ def update_report(request, cuit):
         if request.method == "POST":    
             cuit =  request.POST.get('cuit')
             name =  request.POST.get('company')
+            print(name)
             address = request.POST.get('address')
             tax = request.POST.get('tax')
             condition = request.POST.get('condition')
