@@ -11,19 +11,13 @@ const dataTableOptions = {
 };
 
 /*Datatable initialization*/
-$('#datatable-retentions').DataTable({dataTableOptions});
+$('#datatable-Reports').DataTable({dataTableOptions});
 
 /*Place the date on imput date*/
 var dateControl = document.querySelector('#txtDate');
 fecha = new Date();
 dateControl.value = fecha.getFullYear() + "-" + ("0" + (fecha.getMonth() + 1)).slice(-2) + "-" + fecha.getDate();
 
-function getNumber(){
-    $('#tableBody_Retentions').on( 'click', '#btn-select', function () {
-        var number = $(this).closest('tr').find('td:eq(1)').text();
-        return parseInt(number);
-    } );
-}
 /*Calculate the tax when adding the base*/
 $("#txtBase").change(function(){
     var totalTaxontrol = document.querySelector('#txtTotal');
@@ -34,7 +28,7 @@ $("#txtBase").change(function(){
 
 
 /*Get the value of a datatable*/
-$('#tableBody_Retentions').on( 'click', '#btn-modal', function () {
+$('#tableBody_Reports').on( 'click', '#btn-modal-create', function () {
     var cuit = $(this).closest('tr').find('td:eq(0)').text();
     var company = $(this).closest('tr').find('td:eq(1)').text();
     var tax = $(this).closest('tr').find('td:eq(3)').text();
@@ -45,41 +39,32 @@ $('#tableBody_Retentions').on( 'click', '#btn-modal', function () {
     $('#txtAddress').val(address);
 })
 
-$ ('close').click();$('#exampleModal.close');
+/*Get the value of a datatable*/
+$('#tableBody_Reports').on( 'click', '#btn-modal-update', function () {
+    var cuit = $(this).closest('tr').find('td:eq(0)').text();
+    var company = $(this).closest('tr').find('td:eq(1)').text();
+    var tax = $(this).closest('tr').find('td:eq(3)').text();
+    var address = $(this).closest('tr').find('td:eq(2)').text();
+    var condition = $(this).closest('tr').find('td:eq(6)').text();
+    var start = $(this).closest('tr').find('td:eq(4)').text();
+    var end = $(this).closest('tr').find('td:eq(5)').text();
+    $('#txtUpdateCuit').val(cuit);
+    $('#txtUpdateCompany').val(company);
+    $('#txtUpdateTax').val(tax);
+    $('#txtUpdateAddress').val(address);
+    $('#txtUpdateCondition').val(condition);
+    $('#txtUpdateStartDate').val(start);
+    $('#txtUpdateEndDate').val(end);
+    console.log(typeof(end));
+})
 
-// This code empowers all input tags having a placeholder and data-slots attribute
-document.addEventListener('DOMContentLoaded', () => {
-    for (const el of document.querySelectorAll("[placeholder][data-slots]")) {
-        const pattern = el.getAttribute("placeholder"),
-            slots = new Set(el.dataset.slots || "_"),
-            prev = (j => Array.from(pattern, (c,i) => slots.has(c)? j=i+1: j))(0),
-            first = [...pattern].findIndex(c => slots.has(c)),
-            accept = new RegExp(el.dataset.accept || "\\d", "g"),
-            clean = input => {
-                input = input.match(accept) || [];
-                return Array.from(pattern, c =>
-                    input[0] === c || slots.has(c) ? input.shift() || c : c
-                );
-            },
-            format = () => {
-                const [i, j] = [el.selectionStart, el.selectionEnd].map(i => {
-                    i = clean(el.value.slice(0, i)).findIndex(c => slots.has(c));
-                    return i<0? prev[prev.length-1]: back? prev[i-1] || first: i;
-                });
-                el.value = clean(el.value).join``;
-                el.setSelectionRange(i, j);
-                back = false;
-            };
-        let back = false;
-        el.addEventListener("keydown", (e) => back = e.key === "Backspace");
-        el.addEventListener("input", format);
-        el.addEventListener("focus", format);
-        el.addEventListener("blur", () => el.value === pattern && (el.value=""));
-    }
-});
+
+$ ('close').click();$('#exampleModal.close');
 
 /*Temporizador para alert*/
 $('#alert').fadeIn();     
   setTimeout(function() {
        $("#alert").fadeOut();           
   },6000);
+
+
