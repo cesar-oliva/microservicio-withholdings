@@ -5,7 +5,7 @@ from import_export.admin import ImportExportModelAdmin
 
 @admin.register(report.Report)
 class ReportAdmin(ImportExportModelAdmin):
-    list_display = ('cuit','name','address','start_date','end_date','condition','tax','date_creation','date_updated','state')
+    list_display = ('cuit','name','address','condition','tax','date_creation','date_updated','state')
     ordering =('cuit',)
 
 @admin.register(retention.Retention)

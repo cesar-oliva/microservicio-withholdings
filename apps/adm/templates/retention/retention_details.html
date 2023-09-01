@@ -38,17 +38,17 @@
 
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
-    <li class="breadcrumb-item active" aria-current="page">Retention Details</li>
+    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Retenciones</li>
   </ol>
 </nav>
 
 <div class="d-flex flex-row justify-content-between">
   <div class="title">
-    <h1>List Retentions</h1>
+    <h1>Retenciones</h1>
   </div>
   <div class="button">
-    <a class="btn btn-outline-primary" href="{% url 'report_details' %}">Add New Retentions</a> 
+    <a class="btn btn-outline-primary" href="{% url 'report_details' %}">Agregar Nueva Retencion</a> 
   </div>
 </div>
 
@@ -58,19 +58,18 @@
         <div class="card-body">
           <div class="table-responsive">
             <table id="datatable-retentions" class="table table-striped">
-              <caption>Retenciones</caption>
               <thead>
                 <tr>
-                  <th class="centered">Number</th>
-                  <th class="centered">Date</th>
+                  <th class="centered">#</th>
+                  <th class="centered">Fecha</th>
                   <th class="centered">Cuit</th>
-		              <th class="centered">Company</th>
-                  <th class="centered">Tax</th>
-                  <th class="centered">Receipt</th>
-                  <th class="centered">Amount</th>
-                  <th class="centered">Base Calculation</th>
-                  <th class="centered">Total Tax</th>
-                  <th class="centered">Option</th>
+		              <th class="centered">Empresa</th>
+                  <th class="centered">Tasa</th>
+                  <th class="centered">Comprob.</th>
+                  <th class="centered">Monto</th>
+                  <th class="centered">Base</th>
+                  <th class="centered">Total</th>
+                  <th class="centered">Opciones</th>
                 </tr>
               </thead>
               <tbody id="tableBody_Retentions">

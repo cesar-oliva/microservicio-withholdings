@@ -11,7 +11,12 @@ const dataTableOptions = {
 };
 
 /*Datatable initialization*/
-$('#datatable-Reports').DataTable({dataTableOptions});
+$('#datatable-Reports').DataTable({dataTableOptions,
+    "language": {
+        "url": "//cdn.datatables.net/plug-ins/1.10.15/i18n/Spanish.json"
+      }
+});
+
 
 /*Place the date on imput date*/
 var dateControl = document.querySelector('#txtDate');

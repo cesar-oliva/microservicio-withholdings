@@ -4,11 +4,9 @@ h3{
 
 h4{
     font-size: 16px;
-    background-color: blue;
 }
 
 span {
     font-weight: bold;
     font-size: 18px;
 }
-[data-slots] { font-family: monospace }

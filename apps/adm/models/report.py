@@ -15,8 +15,6 @@ class Report(models.Model):
     cuit = models.CharField(primary_key=True, unique=True, editable=True, max_length=11)
     name = models.CharField(max_length=190,blank=False, null=False, verbose_name='Name Company')
     address = models.CharField(max_length=90,blank=True, null=True, verbose_name='Address')
-    start_date = models.DateField('start', blank=True, null=True)
-    end_date = models.DateField('end', blank=True, null=True)
     condition =  models.CharField(default='CL', max_length=2, blank=False, null=False)
     tax = models.DecimalField(default=0.00, max_digits=6, decimal_places=3, blank=False, null=False)
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
