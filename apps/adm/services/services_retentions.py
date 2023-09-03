@@ -8,6 +8,32 @@ from django.template.loader import get_template
 from xhtml2pdf import pisa
 
 
+
+def update_retention(request, number):
+    try:
+        if request.method == "POST":    
+            cuit = request.POST.get('cuit')
+            tax = request.POST.get('tax')
+            number_receipt = request.POST.get('receipt')
+            amount = request.POST.get('amount')
+            base_calculation = request.POST.get('base')
+            total_tax = request.POST.get('total')
+ 
+            retention = Retention.objects.filter(number=number)
+            retention.cuit_company = cuit
+            retention.tax = tax
+            retention.number_receipt = number_receipt 
+            retention.amount =  amount
+            retention.base_calculation = base_calculation   
+            retention.total_tax = total_tax               
+            retention.save()
+            messages.success(request,'Se ha actualizado con exito la retencion %s' % cuit)
+            return redirect('retention_details')
+    except Exception as e:
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return redirect('retention_details')
+
+
 def add_retention(request):
     try:
         if request.method == "POST":
@@ -17,7 +43,6 @@ def add_retention(request):
     
             date =  request.POST.get('date')
             number = next_retention()
-            print(number)
             cuit = Report.objects.get(cuit = request.POST.get('cuit'))
             tax = request.POST.get('tax')
             number_receipt = request.POST.get('receipt')

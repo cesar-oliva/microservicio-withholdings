@@ -12,4 +12,6 @@ def report_add(request):
                 
 def report_update(request, cuit):
     return update_report(request, cuit)
-    
+
+ 
+

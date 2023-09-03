@@ -14,6 +14,9 @@ def retention_add(request):
 
 def retention_remove(request, number):
     return remove_retention(request, number)
+
+def retention_update(request, number):
+    return update_retention(request, number)
         
 def retention_pdf(request, number):
     return render_to_pdf(request, number)

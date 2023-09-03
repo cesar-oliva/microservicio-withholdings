@@ -17,6 +17,33 @@ const dataTableOptions = {
        }
  });
  
+/*Get the value of a datatable*/
+$('#tableBody_Retentions').on( 'click', '#btn-modal-update', function () {
+    var number = $(this).closest('tr').find('td:eq(0)').text();
+    var date = $(this).closest('tr').find('td:eq(1)').text();
+    var cuit = $(this).closest('tr').find('td:eq(2)').text();
+    var name= $(this).closest('tr').find('td:eq(3)').text();
+    var address = $(this).closest('tr').find('td:eq(4)').text();
+    var tax = $(this).closest('tr').find('td:eq(5)').text();
+    var receipt = $(this).closest('tr').find('td:eq(6)').text();
+    var amount = $(this).closest('tr').find('td:eq(7)').text();
+    var base = $(this).closest('tr').find('td:eq(8)').text();
+    var total = $(this).closest('tr').find('td:eq(9)').text();
+
+    $('#txtUpdateDate').val(date);
+    $('#txtUpdateNumber').val(number);
+    $('#txtUpdateCuit').val(cuit);
+    $('#txtUpdateCompany').val(name);
+    $('#txtUpdateAddress').val(address);
+    $('#txtUpdateTax').val(tax);
+    $('#txtUpdateReceipt').val(receipt);
+    $('#txtUpdateAmount').val(amount);
+    $('#txtUpdateBase').val(base);
+    $('#txtUpdateTotal').val(total);
+
+})
+
+$ ('close').click();$('#exampleModal.close');
 
 $('#alert').fadeIn();     
   setTimeout(function() {

@@ -12,14 +12,11 @@ const dataTableOptions = {
 
 /*Datatable initialization*/
 $('#datatable-Reports').DataTable({
-    "serverSide":true,
-    "processing":true,
     dataTableOptions,
     "language": {
         "url": "//cdn.datatables.net/plug-ins/1.10.15/i18n/Spanish.json"
       }
 });
-
 
 /*Place the date on imput date*/
 var dateControl = document.querySelector('#txtDate');
@@ -76,7 +73,6 @@ $('#tableBody_Reports').on( 'click', '#btn-modal-update', function () {
     $('#txtUpdateTax').val(tax);
     $('#txtUpdateAddress').val(address);
     $('#txtUpdateCondition').val(condition);
-    console.log(typeof(end));
 })
 
 

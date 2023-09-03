@@ -5,6 +5,10 @@ from tablib import Dataset
 from django.shortcuts import redirect, render
 from django.contrib import messages
 
+def get_reports():
+    reports = Report.objects.all();
+    return reports
+
 def details_reports(request):
     try:
         reports = Report.objects.filter(state = True).values('cuit','name','address','tax','condition','date_updated')
@@ -49,6 +53,7 @@ def add_report(request):
                 condition = condition,
                 address = address,
                 tax = tax,
+                state = True,
                 date_updated = datetime.now(),)
             report.save() 
             messages.success(request,'Se ha creado con exito el reporte %s' % cuit)

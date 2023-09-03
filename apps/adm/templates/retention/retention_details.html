@@ -64,6 +64,7 @@
                   <th class="centered">Fecha</th>
                   <th class="centered">Cuit</th>
 		              <th class="centered">Empresa</th>
+                  <th class="centered">Direccion</th>
                   <th class="centered">Tasa</th>
                   <th class="centered">Comprob.</th>
                   <th class="centered">Monto</th>
@@ -79,14 +80,15 @@
                     <td class="td-item">{{ item.date }}</td>
                     <td class="td-item">{{ item.cuit_company }}</td>
 		                <td class="td-item">{{ item.cuit_company.name}}</td>
+                    <td class="td-item">{{ item.cuit_company.address}}</td>
                     <td class="td-item">{{ item.tax}}</td>
                     <td class="td-item">{{ item.number_receipt}}</td>
                     <td class="td-item">{{ item.amount}}</td>
                     <td class="td-item">{{ item.base_calculation}}</td>
                     <td class="td-item">{{ item.total_tax}}</td>
                     <td class="btn-icon">
-                        <a href="{% url 'retention_remove' number=item.number  %}" target="_blank" rel="noopener noreferrer" class='btn btn-sm btn-primary'><i class="fa-solid fa-trash"></i></a>
-                        <button id="btn-select" class='btn btn-sm btn-warning'><i class="fa-solid fa-pencil"></i></button>
+                        <a href="{% url 'retention_remove' number=item.number  %}" class='btn btn-sm btn-primary'><i class="fa-solid fa-trash"></i></a>
+                        <button id="btn-modal-update" type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal"  data-bs-target="#updateRetention"><i class="fa-solid fa-pencil"></i></button>
                         <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" class='btn btn-sm btn-danger'><i class="fa-solid fa-file-pdf"></i></a>
                     </td>
                 </tr>
@@ -98,5 +100,124 @@
       </div>
   </div>
 </div>
+
+
+<!-- Modal update retention-->
+<div class="modal fade" id="updateRetention" tabindex="-1" aria-labelledby="updateRetentionLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="updateRetentionLabel">Actualizar Retencion</h5>
+      </div>
+      <div class="modal-body">
+        <form action="{% url 'retention_update' number=0 %}" id="form_retention" method="POST">{% csrf_token %}
+          <div class="form-row py-2 d-flex">
+            <div class="col-md-6 mb-6 pe-2">
+              <label for="validationCustomUsername">Fecha</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">dd/mm/aa</span>
+                </div>
+                <input type="date" name ="date" class="form-control" id="txtUpdateDate" aria-describedby="inputGroupPrepend2">
+              </div>      
+            </div>
+            <div class="col-md-6 mb-6 pe-2">
+              <label for="validationCustomUsername">Cuit</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">#</span>
+                </div>
+                <input type="text" name ="cuit" class="form-control" id="txtUpdateCuit" aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required>
+              </div>      
+            </div>
+          </div>
+          <label for="exampleFormControlInput1"><strong>Detalle de Cliente</strong></label>
+          <div class="form-row py-2 d-flex">
+            <div class="col-md-12 mb-6">
+              <label for="validationCustomUsername">Razon Social</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
+                </div>
+                <input type="text" name ="company" class="form-control" id="txtUpdateCompany" aria-describedby="inputGroupPrepend2" disabled>
+              </div>      
+            </div>
+          </div>
+          <div class="form-row d-flex">
+            <div class="col-md-12 mb-6">
+              <label for="validationCustomUsername">Domicilio</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">calle</span>
+                </div>
+                <input type="text" name ="address" class="form-control" id="txtUpdateAddress" aria-describedby="inputGroupPrepend2" required>
+              </div>      
+            </div>
+          </div>
+          <label for="exampleFormControlInput1"><strong>Detalle de Operacion</strong></label>
+          <div class="form-row py-2 d-flex">
+            <div class="col-md-4 mb-6 pe-2">
+              <label for="validationCustomUsername">Alicuota</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">%</span>
+                </div>
+                <input type="text" name ="tax" maxlength="6" class="form-control" id="txtUpdateTax" aria-describedby="inputGroupPrepend2">
+              </div>  
+            </div>
+          </div>
+          <div class="form-row py-2 d-flex">
+            <div class="col-md-6 mb-6 pe-2">
+              <label for="validationCustomUsername">Comprobante de Origen</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">#</span>
+                </div>
+                <input type="number" name ="receipt" minlength="8" maxlength="8" class="form-control" id="txtUpdateReceipt" aria-describedby="inputGroupPrepend2" required>
+              </div>      
+            </div>
+            <div class="col-md-6 mb-6 pe-2">
+              <label for="validationCustomUsername">Monto</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">$</span>
+                </div>
+                <input type="number" step="any" name ="amount" class="form-control" id="txtUpdateAmount" aria-describedby="inputGroupPrepend2" required>
+              </div>  
+            </div>
+          </div>
+          <div class="form-row py-2 d-flex">
+            <div class="col-md-6 mb-6 pe-2">
+              <label for="validationCustomUsername">Base de Calculo</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">$</span>
+                </div>
+                <input type="number" step="any" name ="base" class="form-control" id="txtUpdateBase"  aria-describedby="inputGroupPrepend2" required>
+              </div>      
+            </div>
+            <div class="col-md-6 mb-6 pe-2">
+              <label for="validationCustomUsername">Importe a Retener</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">$</span>
+                </div>
+                <input type="text" name ="total" step="any" maxlength="15" class="form-control" id="txtUpdateTotal" aria-describedby="inputGroupPrepend2">
+              </div>  
+            </div>
+          </div>
+          <div class="row py-2 justify-content-around">
+            <a href="{% url 'retention_details' %}" class="btn btn-danger col-4">Cancelar</a>
+            <button type="submit" class="btn btn-success col-4 ms-4">Actualizar</button>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+      </div>
+    </div>
+  </div>
+</div>
+
+
 
 {% endblock %}

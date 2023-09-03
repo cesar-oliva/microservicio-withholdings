@@ -82,7 +82,7 @@
                   <td class="td-item">{{ item.date_updated }}</td>
                   <td class="btn-icon">
                     <button id="btn-modal-update" type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal"  data-bs-target="#updateReport"><i class="fa-solid fa-pencil"></i></button>
-                    <button id="btn-modal-create" type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"  data-bs-target="#createRetention"><i class="fa-solid fa-circle-check"></i></button>
+                    <button id="btn-modal-create" type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"  data-bs-target="#createRetention"><i class="fa-solid fa-file-invoice-dollar"></i></button>
                   </td>
               </tr>
             {% endfor %}
@@ -315,7 +315,7 @@
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="addReportLabel">Actualizar Reporte</h5>
+        <h5 class="modal-title" id="addReportLabel">Agregar Reporte</h5>
       </div>
       <div class="modal-body">
         <form action="{% url 'report_add' %}" id="form_report" method="POST">{% csrf_token %}
@@ -327,9 +327,12 @@
                   <span class="input-group-text" id="inputGroupPrepend2">#</span>
                 </div>
                 <input type="text" name ="cuit" class="form-control" id="txtUpdateCuit" aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required>
+                <a href=""class="btn btn-primary col-4">Buscar</a>
               </div>      
             </div>
-            <div class="col-md-4 mb-4 pe-2">
+          </div>
+          <div class="form-row d-flex">
+            <div class="col-md-6 mb-6 pe-2">
               <label for="validationCustomUsername">Condicion</label>
               <div class="input-group">
                 <div class="input-group-prepend">
@@ -338,7 +341,7 @@
                 <input type="text" name ="condition" class="form-control" id="txtUpdateCondition" aria-describedby="inputGroupPrepend2"required>
               </div>      
             </div>
-            <div class="col-md-4 mb-4">
+            <div class="col-md-6 mb-6">
               <label for="validationCustomUsername">Alicuota</label>
               <div class="input-group">
                 <div class="input-group-prepend">
