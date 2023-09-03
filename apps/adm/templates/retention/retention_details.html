@@ -81,11 +81,11 @@
                     <td class="td-item">{{ item.cuit_company }}</td>
 		                <td class="td-item">{{ item.cuit_company.name}}</td>
                     <td class="td-item">{{ item.cuit_company.address}}</td>
-                    <td class="td-item">{{ item.tax}}</td>
+                    <td class="td-item">{{ item.tax}}%</td>
                     <td class="td-item">{{ item.number_receipt}}</td>
-                    <td class="td-item">{{ item.amount}}</td>
-                    <td class="td-item">{{ item.base_calculation}}</td>
-                    <td class="td-item">{{ item.total_tax}}</td>
+                    <td class="td-item">${{ item.amount}}</td>
+                    <td class="td-item">${{ item.base_calculation}}</td>
+                    <td class="td-item">${{ item.total_tax}}</td>
                     <td class="btn-icon">
                         <a href="{% url 'retention_remove' number=item.number  %}" class='btn btn-sm btn-primary'><i class="fa-solid fa-trash"></i></a>
                         <button id="btn-modal-update" type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal"  data-bs-target="#updateRetention"><i class="fa-solid fa-pencil"></i></button>
