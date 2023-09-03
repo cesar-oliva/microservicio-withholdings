@@ -5,7 +5,7 @@
 
 <!-- Custom styles for this template -->
 {% block css %}
-<link rel="stylesheet" type="text/css" href="{% static 'css/adm-index.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'css/adm-report.css' %}">
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
 {% endblock %}
 
@@ -49,7 +49,8 @@
     <h1>Reportes</h1>
   </div>
   <div class="button">
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadReport">Actualizar Reporte</button>
+    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addReport"><i class="fa-solid fa-add"></i> Agregar Reporte</button>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadReport"><i class="fa-solid fa-cloud-arrow-up"></i> Actualizar Reportes</button>
   </div>
 </div>
 
@@ -80,7 +81,6 @@
                   <td class="td-item">{{ item.condition }}</td>
                   <td class="td-item">{{ item.date_updated }}</td>
                   <td class="btn-icon">
-                    <button id="btn-edit" class='btn btn-sm btn-success'><i class="fa-solid fa-add"></i></button>
                     <button id="btn-modal-update" type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal"  data-bs-target="#updateReport"><i class="fa-solid fa-pencil"></i></button>
                     <button id="btn-modal-create" type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal"  data-bs-target="#createRetention"><i class="fa-solid fa-circle-check"></i></button>
                   </td>
@@ -101,7 +101,7 @@
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="uploadReportLabel">Acualizar Reporte</h5>
+        <h5 class="modal-title" id="uploadReportLabel">Actualizar Reportes</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
@@ -137,7 +137,7 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text" id="inputGroupPrepend2">dd/mm/aa</span>
                 </div>
-                <input type="date" name ="date" class="form-control" id="txtDate" data-inputmask="'mask':'99999999'" data-toggle="masked"  aria-describedby="inputGroupPrepend2">
+                <input type="date" name ="date" class="form-control" id="txtDate" aria-describedby="inputGroupPrepend2">
               </div>      
             </div>
             <div class="col-md-6 mb-6 pe-2">
@@ -310,6 +310,77 @@
   </div>
 </div>
 
+<!-- Modal add report-->
+<div class="modal fade" id="addReport" tabindex="-1" aria-labelledby="addReportLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addReportLabel">Actualizar Reporte</h5>
+      </div>
+      <div class="modal-body">
+        <form action="{% url 'report_add' %}" id="form_report" method="POST">{% csrf_token %}
+          <div class="form-row d-flex">
+            <div class="col-md-4 mb-4 pe-2">
+              <label for="validationCustomUsername">Cuit</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">#</span>
+                </div>
+                <input type="text" name ="cuit" class="form-control" id="txtUpdateCuit" aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required>
+              </div>      
+            </div>
+            <div class="col-md-4 mb-4 pe-2">
+              <label for="validationCustomUsername">Condicion</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">#</span>
+                </div>
+                <input type="text" name ="condition" class="form-control" id="txtUpdateCondition" aria-describedby="inputGroupPrepend2"required>
+              </div>      
+            </div>
+            <div class="col-md-4 mb-4">
+              <label for="validationCustomUsername">Alicuota</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">%</span>
+                </div>
+                <input type="text" name ="tax" maxlength="6" class="form-control" id="txtUpdateTax" aria-describedby="inputGroupPrepend2">
+              </div>  
+            </div>
+          </div>
+          <div class="form-row d-flex">
+            <div class="col-md-12 mb-6">
+              <label for="validationCustomUsername">Razon Social</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
+                </div>
+                <input type="text" name ="company" class="form-control" id="txtUpdateCompany" aria-describedby="inputGroupPrepend2">
+              </div>      
+            </div>
+          </div>
+          <div class="form-row py-4 d-flex">
+            <div class="col-md-12 mb-6">
+              <label for="validationCustomUsername">Domicilio</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">calle</span>
+                </div>
+                <input type="text" name ="address" class="form-control" id="txtUpdateAddress" aria-describedby="inputGroupPrepend2" required>
+              </div>      
+            </div>
+          </div>
+          <div class="row py-4 justify-content-around">
+            <a href="{% url 'report_details' %}" class="btn btn-danger col-4">Cancelar</a>
+            <button type="submit" class="btn btn-success col-4 ms-4">Actualizar</button>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+      </div>
+    </div>
+  </div>
+</div>
 
 
 

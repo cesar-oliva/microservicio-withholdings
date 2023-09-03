@@ -7,7 +7,7 @@ from django.contrib import messages
 
 def details_reports(request):
     try:
-        reports = Report.objects.all()
+        reports = Report.objects.filter(state = True).values('cuit','name','address','tax','condition','date_updated')
         return render(request, 'report/report_details.html',context ={'reports':reports,'date': date.today()}) 
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
@@ -18,20 +18,15 @@ def update_report(request, cuit):
         if request.method == "POST":    
             cuit =  request.POST.get('cuit')
             name =  request.POST.get('company')
-            print(name)
             address = request.POST.get('address')
             tax = request.POST.get('tax')
             condition = request.POST.get('condition')
-            start_date = request.POST.get('start_date')
-            end_date = request.POST.get('end_date')
  
             report = Report.objects.get(cuit=cuit)
-            #report.name = name
+            report.name = name
             report.address = address
             report.tax = tax
             report.condition = condition
-            report.start_date = start_date
-            report.end_date = end_date
             report.save()
             messages.success(request,'Se ha actualizado con exito el reporte %s' % cuit)
             return redirect('report_details')
@@ -39,6 +34,28 @@ def update_report(request, cuit):
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('report_details')
 
+def add_report(request):
+    try:
+        if request.method == "POST":    
+            cuit =  request.POST.get('cuit')
+            name =  request.POST.get('company')
+            address = request.POST.get('address')
+            tax = request.POST.get('tax')
+            condition = request.POST.get('condition')
+ 
+            report = Report.objects.create(
+                cuit = cuit,
+                name = name,
+                condition = condition,
+                address = address,
+                tax = tax,
+                date_updated = datetime.now(),)
+            report.save() 
+            messages.success(request,'Se ha creado con exito el reporte %s' % cuit)
+            return redirect('report_details')
+    except Exception as e:
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return redirect('report_details')
 
 def file_upload(request):
     try:

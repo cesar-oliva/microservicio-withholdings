@@ -7,9 +7,10 @@ from import_export.admin import ImportExportModelAdmin
 class ReportAdmin(ImportExportModelAdmin):
     list_display = ('cuit','name','address','condition','tax','date_creation','date_updated','state')
     ordering =('cuit',)
+    search_fields = ('cuit','name') # busqueda
 
 @admin.register(retention.Retention)
-class RetentionAdmin(admin.ModelAdmin): 
+class RetentionAdmin(ImportExportModelAdmin): 
     list_display = ('id','date','number','cuit_company','tax','number_receipt','amount','base_calculation','total_tax','date_creation','date_updated') # campos que se muestran
     ordering = ('-number',) # ordenamiento
     search_fields = ('number','cuit_company') # busqueda

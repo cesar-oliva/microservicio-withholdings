@@ -6,6 +6,9 @@ def report_details(request):
 
 def report_upload_file(request):
     return file_upload(request)
+
+def report_add(request):
+    return add_report(request)
                 
 def report_update(request, cuit):
     return update_report(request, cuit)

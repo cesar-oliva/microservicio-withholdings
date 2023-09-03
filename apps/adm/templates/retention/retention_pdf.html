@@ -16,10 +16,15 @@
    }
    h3{
       font-size: 14px;
+      margin: 2px;
    }
-      
-   h4, h5{
+   h4{
       font-size: 12px;
+   }
+   h5{
+      font-size: 11px;
+      margin: 2px;
+      padding-top: 0px;
    }
 
    span {
@@ -34,6 +39,9 @@
       width:160px;
       height:100px;
    }
+   logo{
+      padding-top: 25px;
+   }
 
 </style>
 {% endblock %}
@@ -43,22 +51,22 @@
 {% for item in retentions %}
 
 <logo class="logo"> 
-   <img src="static/assets/icon/logo.jpg" class="img" alt="...">
+   <img align="right" src="static/assets/icon/logo.jpg" class="img" alt="...">
 </logo>
 
 <div class="header">
    <h3>DGR - TUCUMAN</h3>
-   <hr>
+   <hr size="2">
    <h4>Retencion de INGRESOS BRUTOS</h4>
    <div class="flex">
       <div class="col-6">
       </div>
       <div class="col-6">
-         <h4 align="right">CERTIFICADO No.: <span>{{ item.number }}</span></h4>
+         <h4 align="right">CERTIFICADO No.: <span>0000-0000-{{ item.number }}</span></h4>
          <h4 align="right">FECHA: <span>{{ item.date }}</span></h4>
       </div>
    </div> 
-   <hr>
+   <hr size="2">
 </div>
 
 <div class="body"> 
@@ -76,8 +84,8 @@
    <h4>C. Datos de la Retencion Practicada</h4>
    <div class="row">
       <div class="col-9">
-         <h5>Impuesto : Impuesto a los Ingresos Brutos</h5>
-         <h5>Comprobante que origina la Retencion : <span>{{ item.number_receipt }}</span></h5>
+         <h5>Impuesto : <span>IMPUESTO A LOS INGRESOS BRUTOS</span></h5>
+         <h5>Comprobante que origina la Retencion : <span al>{{ item.number_receipt }}</span></h5>
          <h5>Monto del comprobante que origina la retencion : $ <span>{{ item.amount }}</span></h5>
          <h5>Base de calculo para la retencion : $ <span>{{ item.base_calculation }}</span></h5>
          <h5>Monto de la retencion : $ <span>{{ item.total_tax }}</span></h5>
@@ -85,7 +93,8 @@
       </div>
    </div>
 </div>
-<h1></h1>
+
+<hr size="2">
 <div class="footy">
    <signature class="row">
       <img src="static/assets/icon/firma.jpg" class="signature" alt="...">
@@ -96,6 +105,5 @@
       <h5> Cargo : Apoderada</h5>
    </div>
 </div>
-<hr/>
 {% endfor %}
 {% endblock %}

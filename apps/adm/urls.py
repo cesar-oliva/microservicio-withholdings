@@ -6,11 +6,12 @@ from adm.views.home_views import *
 
 urlpatterns = [
 	path('', home, name='home'),
-    path('retention/pdf/<int:number>', retention_pdf, name='retention_pdf'),
-    path('retention/', retention_details, name='retention_details'),
-    path('retention/remove/<int:number>', retention_remove, name='retention_remove'),
-    path('retention/add', retention_add, name='retention_add'),
-    path('report/', report_details, name='report_details'),
-    path('report/update/<str:cuit>', report_update, name='report_update'),
-    path('report/upload', report_upload_file, name='report_upload'),
+    path('retencion/pdf/<int:number>', retention_pdf, name='retention_pdf'),
+    path('retencion/', retention_details, name='retention_details'),
+    path('retencion/remove/<int:number>', retention_remove, name='retention_remove'),
+    path('retencion/add', retention_add, name='retention_add'),
+    path('reporte/', report_details, name='report_details'),
+    path('reporte/update/<str:cuit>', report_update, name='report_update'),
+    path('reporte/upload', report_upload_file, name='report_upload'),
+    path('reporte/add', report_add, name='report_add'),
 ]
