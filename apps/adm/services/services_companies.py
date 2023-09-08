@@ -1,5 +1,5 @@
 from datetime import date, datetime
-from adm.models.company import Company
+from adm.models.company import Company, Address
 from tablib import Dataset
 from django.shortcuts import redirect, render
 from django.contrib import messages
@@ -42,17 +42,30 @@ def add_company(request):
         if request.method == "POST":    
             cuit =  request.POST.get('cuit')
             name =  request.POST.get('company')
-            address = request.POST.get('address')
+            street = request.POST.get('street')
+            number = request.POST.get('number')
+            zipe = request.POST.get('zipe')
+            town = request.POST.get('town')
+            state = request.POST.get('state')
             tax = request.POST.get('tax')
             condition = request.POST.get('condition')
  
+            address = Address.objects.create(
+                street = street,
+                number = number,
+                zipe = zipe,
+                town = town,
+                state = state,
+                status = True
+            )
+
             company = Company.objects.create(
                 cuit = cuit,
                 name = name,
                 condition = condition,
                 address = address,
                 tax = tax,
-                state = True,
+                status = True,
                 date_updated = datetime.now(),)
             company.save() 
             messages.success(request,'Se ha creado con exito el compania %s' % cuit)
@@ -72,17 +85,19 @@ def file_upload(request):
                 return redirect('companies_details')
             
             imported_data = dataset.load(new_company.read(),format='xlsx')
-            for data in imported_data:
-                obj = Company.objects.filter(cuit=str(data[0]))
-                if obj.exists():
-                    company = Company.objects.get(cuit=str(data[0]))
-                    company.cuit = data[0]
-                    company.name = data[2]
-                    company.condition = data[1]
-                    company.tax = data[3]
-                    company.date_updated = datetime.now()
-                    company.save()
-                    
+            company = Company.objects.all()
+
+            for item in company:
+                for data in imported_data:
+                    if item.cuit == str(data[0]):
+                        item.cuit = data[0]
+                        item.name = data[1]
+                        item.condition = data[2]
+                        item.tax = data[3]
+                        item.date_updated = datetime.now()
+                        item.save()
+                    else:
+                        pass
         messages.success(request,'Data update was successfull')
         return redirect('companies_details')
     except Exception as e:
