@@ -1,5 +1,4 @@
 from django.db import models
-from adm.models.company import Company
 
 # Create your models here.
 class Address(models.Model):
@@ -12,8 +11,7 @@ class Address(models.Model):
     def __str__(self):
         cadena = str(self.street+" "+str(self.number))
         return cadena
-    
-    cuit = models.ForeignKey(Company, on_delete=models.CASCADE)
+       
     street = models.CharField(max_length=40,blank=False, null=False, verbose_name='Street')
     number = models.CharField(max_length=6,blank=True, null=True, verbose_name='Number')
     town =  models.CharField(default='TUCUMAN', max_length=40, blank=False, null=False)

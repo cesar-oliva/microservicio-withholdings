@@ -6,7 +6,7 @@ from import_export.admin import ImportExportModelAdmin
 
 @admin.register(company.Company)
 class CompanyAdmin(ImportExportModelAdmin):
-    list_display = ('id','cuit','name','condition','tax','date_creation','date_updated','status')
+    list_display = ('id','cuit','address','name','condition','tax','date_creation','date_updated','status')
     ordering =('cuit',)
     search_fields = ('cuit','name') # busqueda
 
@@ -23,7 +23,7 @@ class RetentionAdmin(ImportExportModelAdmin):
 
 @admin.register(address.Address)
 class AddressAdmin(ImportExportModelAdmin): 
-    list_display = ('id','cuit','street','number','town','state','zipe','date_creation','date_updated','status') # campos que se muestran
+    list_display = ('id','street','number','town','state','zipe','date_creation','date_updated','status') # campos que se muestran
     ordering = ('id',) # ordenamiento
     search_fields = ('street','state') # busqueda
     #list_editable = ('number_receipt',) # campo editable

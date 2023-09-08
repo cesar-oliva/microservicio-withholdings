@@ -82,14 +82,7 @@ def file_upload(request):
                     company.tax = data[3]
                     company.date_updated = datetime.now()
                     company.save()
-                else:
-                    company = Company.objects.create(
-                        cuit = data[0],
-                        name = data[2],
-                        condition = data[1],
-                        tax = data[3],
-                        date_updated = datetime.now(),)
-                    company.save()  
+                    
         messages.success(request,'Data update was successfull')
         return redirect('companies_details')
     except Exception as e:
