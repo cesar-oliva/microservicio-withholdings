@@ -48,7 +48,7 @@
     <h1>Retenciones</h1>
   </div>
   <div class="button">
-    <a class="btn btn-outline-primary" href="{% url 'report_details' %}">Agregar Nueva Retencion</a> 
+    <a class="btn btn-outline-primary" href="{% url 'companies_details' %}">Agregar Nueva Retencion</a> 
   </div>
 </div>
 
@@ -78,9 +78,9 @@
                 <tr>
                     <td class="td-item">{{ item.number }}</td>
                     <td class="td-item">{{ item.date }}</td>
-                    <td class="td-item">{{ item.cuit_company }}</td>
-		                <td class="td-item">{{ item.cuit_company.name}}</td>
-                    <td class="td-item">{{ item.cuit_company.address}}</td>
+                    <td class="td-item">{{ item.cuit }}</td>
+		                <td class="td-item">{{ item.cuit.name}}</td>
+                    <td class="td-item">{{ item.cuit.address}}</td>
                     <td class="td-item">{{ item.tax}}%</td>
                     <td class="td-item">{{ item.number_receipt}}</td>
                     <td class="td-item">${{ item.amount}}</td>
@@ -207,7 +207,7 @@
             </div>
           </div>
           <div class="row py-2 justify-content-around">
-            <a href="{% url 'retention_details' %}" class="btn btn-danger col-4">Cancelar</a>
+            <a href="{% url 'retentions_details' %}" class="btn btn-danger col-4">Cancelar</a>
             <button type="submit" class="btn btn-success col-4 ms-4">Actualizar</button>
           </div>
         </form>

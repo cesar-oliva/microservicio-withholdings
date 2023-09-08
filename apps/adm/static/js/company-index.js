@@ -11,7 +11,7 @@ const dataTableOptions = {
 };
 
 /*Datatable initialization*/
-$('#datatable-Reports').DataTable({
+$('#datatable-Companies').DataTable({
     dataTableOptions,
     "language": {
         "url": "//cdn.datatables.net/plug-ins/1.10.15/i18n/Spanish.json"
@@ -46,7 +46,7 @@ window.onload = function(){
 
 
 /*Get the value of a datatable*/
-$('#tableBody_Reports').on( 'click', '#btn-modal-create', function () {
+$('#tableBody_Companies').on( 'click', '#btn-modal-create', function () {
     var cuit = $(this).closest('tr').find('td:eq(0)').text();
     var company = $(this).closest('tr').find('td:eq(1)').text();
     var tax = $(this).closest('tr').find('td:eq(3)').text();
@@ -62,7 +62,7 @@ $('#tableBody_Reports').on( 'click', '#btn-modal-create', function () {
 })
 
 /*Get the value of a datatable*/
-$('#tableBody_Reports').on( 'click', '#btn-modal-update', function () {
+$('#tableBody_Companies').on( 'click', '#btn-modal-update', function () {
     var cuit = $(this).closest('tr').find('td:eq(0)').text();
     var company = $(this).closest('tr').find('td:eq(1)').text();
     var tax = $(this).closest('tr').find('td:eq(3)').text();

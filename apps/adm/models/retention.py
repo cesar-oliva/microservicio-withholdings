@@ -1,6 +1,6 @@
 from django.db import models
 from datetime import datetime
-from adm.models.report import Report
+from adm.models.company import Company
 
 # Create your models here.
 class Retention(models.Model):
@@ -16,9 +16,9 @@ class Retention(models.Model):
     date = models.DateField(default=datetime.now, verbose_name='Date')
     number = models.IntegerField(blank=False, null=False, verbose_name='Number')
     document_type = models.CharField(max_length=2, blank=False, default='80')
-    cuit_company = models.ForeignKey(Report,  db_column='cuit', on_delete=models.CASCADE)
+    cuit = models.ForeignKey(Company,  db_column='cuit', on_delete=models.CASCADE)
     receipt_type = models.CharField(max_length=2, blank=False, default='99')
-    letter = models.CharField(max_length=1, blank=False, default='A')
+    letter = models.CharField(max_length=1, blank=True, null=True, default=' ')
     place_of_issue = models.CharField(max_length=4, blank=False, default='0001', verbose_name='Place Of Issue')
     tax = models.DecimalField(default=0.00, max_digits=6, decimal_places=3, blank=False, null=False, verbose_name='Tax')
     number_receipt = models.CharField(max_length=8, blank=False, null=False, verbose_name='Number Receipt')
@@ -27,6 +27,6 @@ class Retention(models.Model):
     total_tax= models.DecimalField(default=0.00, max_digits=15, decimal_places=2, verbose_name='Total Tax')
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
-    state = models.BooleanField(default=True)
+    status = models.BooleanField(default=True)
     
 
