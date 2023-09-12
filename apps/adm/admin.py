@@ -1,11 +1,13 @@
 from django.contrib import admin
-from adm.models import retention, company
+from adm.models import retention, company, resources
 from import_export.admin import ImportExportModelAdmin
+
 
 # Register your models here.
 
 @admin.register(company.Company)
 class CompanyAdmin(ImportExportModelAdmin):
+    resource_class = resources.Resources
     list_display = ('cuit','name','street','number','town','state','zipe','condition','tax','date_creation','date_updated','status')
     ordering =('cuit',)
     search_fields = ('cuit','name') # busqueda
@@ -20,3 +22,5 @@ class RetentionAdmin(ImportExportModelAdmin):
     list_filter = ('cuit',) # filtro de muestra1
     list_per_page = 10 # numero de item por pagina
     exclude = ('date_creation','date_updated') #excluye los campos en el formulario admin
+
+
