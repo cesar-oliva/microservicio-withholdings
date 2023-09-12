@@ -19,6 +19,7 @@ def retention_update(request, number):
     return update_retention(request, number)
         
 def retention_pdf(request, number):
+    print(number)
     return render_to_pdf(request, number)
 
 

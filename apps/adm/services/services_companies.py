@@ -94,8 +94,8 @@ def file_upload(request):
                 for data in imported_data:
                     if item.cuit == str(data[0]):
                         item.cuit = data[0]
-                        item.name = data[1]
-                        item.condition = data[2]
+                        item.name = data[2]
+                        item.condition = data[1]
                         item.tax = data[3]
                         item.date_updated = datetime.now()
                         item.save()

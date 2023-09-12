@@ -8,7 +8,7 @@ from import_export.admin import ImportExportModelAdmin
 @admin.register(company.Company)
 class CompanyAdmin(ImportExportModelAdmin):
     resource_class = resources.Resources
-    list_display = ('cuit','name','street','number','town','state','zipe','condition','tax','date_creation','date_updated','status')
+    list_display = ('cuit','name','street','number','town','state','zip','condition','tax','date_creation','date_updated','status')
     ordering =('cuit',)
     search_fields = ('cuit','name') # busqueda
 

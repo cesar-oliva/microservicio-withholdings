@@ -77,9 +77,9 @@
    <h5>Ing. Brutos : <span>{{ iibb }}</span></h5>
    <br>
    <h4>B. Datos del Sujeto Retenido</h4>
-   <h5>Apellido y Nombre o Denominacion : <span>{{ item.cuit_company.name }}</span></h5>
-   <h5>C.U.I.T: No. : <span>{{ item.cuit_company }}</span></h5>
-   <h5>Domicilio : <span>{{ item.cuit_company.address }}</span></h5>
+   <h5>Apellido y Nombre o Denominacion : <span>{{ item.cuit.name }}</span></h5>
+   <h5>C.U.I.T: No. : <span>{{ item.cuit }}</span></h5>
+   <h5>Domicilio : <span>{{ item.cuit.street }} {{item.cuit.number}}</span></h5>
    <br>
    <h4>C. Datos de la Retencion Practicada</h4>
    <div class="row">

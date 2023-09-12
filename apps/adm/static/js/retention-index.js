@@ -8,6 +8,7 @@ const dataTableOptions = {
      ],
      pageLength: 10,
      destroy: true,
+     order: [[0,"asc"]]
  };
  
  /*Datatable initialization*/

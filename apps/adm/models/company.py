@@ -18,7 +18,7 @@ class Company(models.Model):
     number = models.CharField(max_length=6,blank=True, null=True, verbose_name='Number')
     state =  models.CharField(default='TUCUMAN', max_length=40, blank=False, null=False)
     town = models.CharField(default='SM TUCUMAN', max_length=40, blank=False, null=False)
-    zipe =  models.CharField(default='4000', max_length=8, blank=False, null=False)
+    zip =  models.CharField(default='4000', max_length=8, blank=False, null=False)
     condition =  models.CharField(default='SP', max_length=4, blank=False, null=False)
     tax = models.DecimalField(default=0.00, max_digits=6, decimal_places=3, blank=False, null=False)
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
