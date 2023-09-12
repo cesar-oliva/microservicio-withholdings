@@ -14,5 +14,5 @@ class Town(models.Model):
 
     state = models.ForeignKey(State, on_delete=models.CASCADE, blank=True, null=True)
     description = models.CharField(max_length=40, blank=False, null=False)
-    zip = models.CharField(max_length=12, blank=False, null=False)
+    
     

@@ -1,5 +1,4 @@
 from django.db import models
-from adm.models.address import Address
 
 # Create your models here.
 class Company(models.Model):
@@ -7,15 +6,19 @@ class Company(models.Model):
         app_label = 'adm'
         verbose_name = 'company'
         verbose_name_plural = 'companies'
-        ordering = ['id',]
+        ordering = ['cuit',]
 
     def __str__(self):
         cadena = str(self.cuit)
         return cadena
 
-    cuit = models.CharField(unique=True, editable=True, max_length=11)
+    cuit = models.CharField(primary_key=True, editable=True, max_length=11)
     name = models.CharField(max_length=190,blank=False, null=False, verbose_name='Name Company')
-    address = models.ForeignKey(Address, on_delete=models.CASCADE)
+    street = models.CharField(max_length=40,blank=False, null=False, verbose_name='Street')
+    number = models.CharField(max_length=6,blank=True, null=True, verbose_name='Number')
+    state =  models.CharField(default='TUCUMAN', max_length=40, blank=False, null=False)
+    town = models.CharField(default='SM TUCUMAN', max_length=40, blank=False, null=False)
+    zipe =  models.CharField(default='4000', max_length=8, blank=False, null=False)
     condition =  models.CharField(default='SP', max_length=4, blank=False, null=False)
     tax = models.DecimalField(default=0.00, max_digits=6, decimal_places=3, blank=False, null=False)
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez

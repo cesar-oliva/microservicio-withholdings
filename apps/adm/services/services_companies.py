@@ -1,5 +1,5 @@
 from datetime import date, datetime
-from adm.models.company import Company, Address
+from adm.models.company import Company
 from tablib import Dataset
 from django.shortcuts import redirect, render
 from django.contrib import messages
@@ -21,13 +21,21 @@ def update_company(request, cuit):
         if request.method == "POST":    
             cuit =  request.POST.get('cuit')
             name =  request.POST.get('company')
-            address = request.POST.get('address')
-            tax = request.POST.get('tax')
+            street = request.POST.get('street')
+            number = request.POST.get('number')
+            zipe = request.POST.get('zipe')
+            town = request.POST.get('town')
+            state = request.POST.get('state')
             condition = request.POST.get('condition')
+            tax = request.POST.get('tax')
  
             company = Company.objects.get(cuit=cuit)
             company.name = name
-            company.address = address
+            company.street = street
+            company.number = number
+            company.zipe = zipe
+            company.town = town
+            company.state = state
             company.tax = tax
             company.condition = condition
             company.save()
@@ -49,21 +57,16 @@ def add_company(request):
             state = request.POST.get('state')
             tax = request.POST.get('tax')
             condition = request.POST.get('condition')
- 
-            address = Address.objects.create(
+
+            company = Company.objects.create(
+                cuit = cuit,
+                name = name,
                 street = street,
                 number = number,
                 zipe = zipe,
                 town = town,
                 state = state,
-                status = True
-            )
-
-            company = Company.objects.create(
-                cuit = cuit,
-                name = name,
                 condition = condition,
-                address = address,
                 tax = tax,
                 status = True,
                 date_updated = datetime.now(),)
