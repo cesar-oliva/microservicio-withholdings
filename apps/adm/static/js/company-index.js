@@ -56,11 +56,12 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-create', function () {
     var tax = $(this).closest('tr').find('td:eq(7)').text();
     var address = $(this).closest('tr').find('td:eq(2)').text();
     var number = $(this).closest('tr').find('td:eq(3)').text();
-    var condition = $(this).closest('tr').find('td:eq(6)').text();
+    var condition = $(this).closest('tr').find('td:eq(8)').text();
     $('#txtCuit').val(cuit);
     $('#txtCompany').val(company);
     $('#txtAddress').val(address);
     $('#txtNumber').val(number);
+    console.log(condition);
     if(condition == 'CM')
         $('#txtTax').val(tax/2);
     else
