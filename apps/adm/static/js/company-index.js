@@ -5,6 +5,7 @@ const dataTableOptions = {
         {className: "centered", targets: [0,1,2,3,4,5]},
         {orderable: false, targets: [0]},
         {searchable: false, targets: [0,1]},
+        {visible: false, targets: [2]},
     ],
     pageLength: 10,
     destroy: true,
@@ -15,8 +16,11 @@ $('#datatable-Companies').DataTable({
     dataTableOptions,
     "language": {
         "url": "//cdn.datatables.net/plug-ins/1.10.15/i18n/Spanish.json"
-      }
+      },
 });
+
+/*var dt = $('#datatable-Companies').DataTable()
+  dt.columns([2,3,4,5,6]).visible(false);*/
 
 /*Place the date on imput date*/
 var dateControl = document.querySelector('#txtDate');
@@ -65,13 +69,21 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-create', function () {
 $('#tableBody_Companies').on( 'click', '#btn-modal-update', function () {
     var cuit = $(this).closest('tr').find('td:eq(0)').text();
     var company = $(this).closest('tr').find('td:eq(1)').text();
-    var tax = $(this).closest('tr').find('td:eq(3)').text();
-    var address = $(this).closest('tr').find('td:eq(2)').text();
-    var condition = $(this).closest('tr').find('td:eq(4)').text();
+    var tax = $(this).closest('tr').find('td:eq(7)').text();
+    var street = $(this).closest('tr').find('td:eq(2)').text();
+    var number = $(this).closest('tr').find('td:eq(3)').text();
+    var state = $(this).closest('tr').find('td:eq(4)').text();
+    var town = $(this).closest('tr').find('td:eq(5)').text();
+    var zip = $(this).closest('tr').find('td:eq(6)').text();
+    var condition = $(this).closest('tr').find('td:eq(8)').text();
     $('#txtUpdateCuit').val(cuit);
     $('#txtUpdateCompany').val(company);
     $('#txtUpdateTax').val(tax);
-    $('#txtUpdateAddress').val(address);
+    $('#txtUpdateStreet').val(street);
+    $('#txtUpdateNumber').val(number);
+    $('#txtUpdateState').val(state);
+    $('#txtUpdateTown').val(town);
+    $('#txtUpdateZip').val(zip);
     $('#txtUpdateCondition').val(condition);
 })
 

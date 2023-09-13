@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from decimal import Decimal
 from adm.models.company import Company
 from tablib import Dataset
 from django.shortcuts import redirect, render
@@ -23,17 +24,17 @@ def update_company(request, cuit):
             name =  request.POST.get('company')
             street = request.POST.get('street')
             number = request.POST.get('number')
-            zipe = request.POST.get('zipe')
+            zip = request.POST.get('zipe')
             town = request.POST.get('town')
             state = request.POST.get('state')
             condition = request.POST.get('condition')
-            tax = request.POST.get('tax')
+            tax = Decimal(request.POST.get('tax'))
  
             company = Company.objects.get(cuit=cuit)
             company.name = name
             company.street = street
             company.number = number
-            company.zipe = zipe
+            company.zip = zip
             company.town = town
             company.state = state
             company.tax = tax
@@ -89,8 +90,9 @@ def file_upload(request):
             
             imported_data = dataset.load(new_company.read(),format='xlsx')
             company = Company.objects.all()
-
+            find = False
             for item in company:
+                find = False
                 for data in imported_data:
                     if item.cuit == str(data[0]):
                         item.cuit = data[0]
@@ -99,8 +101,17 @@ def file_upload(request):
                         item.tax = data[3]
                         item.date_updated = datetime.now()
                         item.save()
+                        find = True
+                        break
                     else:
                         pass
+                if find:
+                    pass
+                else:
+                    item.condition = "SP"
+                    item.tax = 7
+                    item.date_updated = datetime.now()
+                    item.save()
         messages.success(request,'Data update was successfull')
         return redirect('companies_details')
     except Exception as e:

@@ -64,8 +64,12 @@
               <tr>
                 <th class="centered">Cuit</th>
                 <th class="centered">Empresa</th>
-                <th class="centered">Direccion</th>
-                <th class="centered">Tasa</th>
+                <th class="centered">Calle</th>
+                <th class="centered">No.</th>
+                <th class="centered">Localidad</th>
+                <th class="centered">Provincia</th>
+                <th class="centered">Co.Po.</th>
+                <th class="centered">Tasa %</th>
                 <th class="centered">Condicion</th>
                 <th class="centered">Actualizado</th>
                 <th class="centered">Opciones</th>
@@ -76,8 +80,12 @@
               <tr>
                   <td class="td-item">{{ item.cuit }}</td>
                   <td class="td-item">{{ item.name }}</td>
-                  <td class="td-item">{{ item.street }} {{ item.number }}</td>
-                  <td class="td-item">{{ item.tax }}%</td>
+                  <td class="td-item">{{ item.street }}</td>
+                  <td class="td-item">{{ item.number }}</td>
+                  <td class="td-item">{{ item.state }}</td>
+                  <td class="td-item">{{ item.town }}</td>
+                  <td class="td-item">{{ item.zip }}</td>
+                  <td class="td-item">{{ item.tax }}</td>
                   <td class="td-item">{{ item.condition }}</td>
                   <td class="td-item">{{ item.date_updated }}</td>
                   <td class="btn-icon">
@@ -287,14 +295,52 @@
               </div>      
             </div>
           </div>
-          <div class="form-row py-4 d-flex">
-            <div class="col-md-12 mb-6">
+          <div class="form-row d-flex">
+            <div class="col-md-6 mb-6 pe-2">
               <label for="validationCustomUsername">Domicilio</label>
               <div class="input-group">
                 <div class="input-group-prepend">
                   <span class="input-group-text" id="inputGroupPrepend2">calle</span>
                 </div>
-                <input type="text" name ="address" class="form-control" id="txtUpdateAddress" aria-describedby="inputGroupPrepend2" required>
+                <input type="text" name ="street" class="form-control" id="txtUpdateStreet" aria-describedby="inputGroupPrepend2" required>
+              </div>      
+            </div>
+            <div class="col-md-3 mb-3 pe-2">
+              <label for="validationCustomUsername">numero</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">#</span>
+                </div>
+                <input type="text" name ="number" class="form-control" id="txtUpdateNumber" aria-describedby="inputGroupPrepend2" required>
+              </div>      
+            </div>
+            <div class="col-md-3 mb-3">
+              <label for="validationCustomUsername">Codigo Postal</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">#</span>
+                </div>
+                <input type="text" name ="zipe" class="form-control" id="txtUpdateZip" aria-describedby="inputGroupPrepend2" required>
+              </div>      
+            </div>
+          </div>
+          <div class="form-row d-flex">
+            <div class="col-md-6 mb-6 pe-2">
+              <label for="validationCustomUsername">Localidad</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
+                </div>
+                <input type="text" name ="town" class="form-control" id="txtUpdateTown" aria-describedby="inputGroupPrepend2" required>
+              </div>      
+            </div>
+            <div class="col-md-6 mb-6">
+              <label for="validationCustomUsername">Provincia</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
+                </div>
+                <input type="text" name ="state" class="form-control" id="txtUpdateState" aria-describedby="inputGroupPrepend2" required>
               </div>      
             </div>
           </div>

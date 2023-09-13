@@ -32,7 +32,7 @@ def update_retention(request, number):
             return redirect('retentions_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('retentions_details')
+        return render('retentions_details')
 
 
 def add_retention(request):
@@ -62,7 +62,7 @@ def add_retention(request):
 
 def get_all_retention(request):
     try:
-        retentions = Retention.objects.all()
+        retentions = Retention.objects.filter(status=True)
         context = {
             'retentions': retentions
         }
@@ -79,10 +79,11 @@ def next_retention():
 def remove_retention(request, number):
     try:
         retention = Retention.objects.get(number = number)
-        print(retention.tax)
-        retention.delete()
+        #retention.delete()
+        retention.status = False
+        retention.save()
         messages.success(request,'Se ha eliminado con exito la retencion %s' % number)
-        return redirect('retention_details')
+        return redirect('retentions_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('retentions_details')

@@ -1,7 +1,7 @@
 #ignorar migrations
 */migrations/*
 !*/migrations/__init__.py
-
+migrations/*
 # Django #
 *.log
 *.pot

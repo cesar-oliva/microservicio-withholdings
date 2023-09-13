@@ -8,14 +8,15 @@ const dataTableOptions = {
      ],
      pageLength: 10,
      destroy: true,
-     order: [[0,"asc"]]
+
  };
  
  /*Datatable initialization*/
  $('#datatable-retentions').DataTable({dataTableOptions,
      "language": {
          "url": "//cdn.datatables.net/plug-ins/1.10.15/i18n/Spanish.json"
-       }
+       },
+     "order": [[0,"desc"]],
  });
  
 /*Get the value of a datatable*/
@@ -24,25 +25,31 @@ $('#tableBody_Retentions').on( 'click', '#btn-modal-update', function () {
     var date = $(this).closest('tr').find('td:eq(1)').text();
     var cuit = $(this).closest('tr').find('td:eq(2)').text();
     var name= $(this).closest('tr').find('td:eq(3)').text();
-    var address = $(this).closest('tr').find('td:eq(4)').text();
-    var tax = $(this).closest('tr').find('td:eq(5)').text();
-    var receipt = $(this).closest('tr').find('td:eq(6)').text();
-    var amount = $(this).closest('tr').find('td:eq(7)').text();
-    var base = $(this).closest('tr').find('td:eq(8)').text();
-    var total = $(this).closest('tr').find('td:eq(9)').text();
+    var tax = $(this).closest('tr').find('td:eq(4)').text();
+    var receipt = $(this).closest('tr').find('td:eq(5)').text();
+    var amount = $(this).closest('tr').find('td:eq(6)').text();
+    var base = $(this).closest('tr').find('td:eq(7)').text();
+    var total = $(this).closest('tr').find('td:eq(8)').text();
 
-    $('#txtUpdateDate').val(date);
-    $('#txtUpdateNumber').val(number);
-    $('#txtUpdateCuit').val(cuit);
-    $('#txtUpdateCompany').val(name);
-    $('#txtUpdateAddress').val(address);
-    $('#txtUpdateTax').val(tax);
-    $('#txtUpdateReceipt').val(receipt);
-    $('#txtUpdateAmount').val(amount);
-    $('#txtUpdateBase').val(base);
-    $('#txtUpdateTotal').val(total);
+    $('#txtDate').val(date);
+    $('#txtNumber').val(number);
+    $('#txtCuit').val(cuit);
+    $('#txtCompany').val(name);
+    $('#txtTax').val(tax);
+    $('#txtReceipt').val(receipt);
+    $('#txtAmount').val(amount);
+    $('#txtBase').val(base);
+    $('#txtTotal').val(total);
 
 })
+
+/*Calculate the tax when adding the base*/
+$("#txtBase").change(function(){
+    var totalTaxontrol = document.querySelector('#txtTotal');
+    var base =  parseFloat(document.getElementById("txtBase").value);
+    var tax =  parseFloat(document.getElementById("txtTax").value);
+    totalTaxontrol.value = base * (tax/100);
+}); 
 
 $ ('close').click();$('#exampleModal.close');
 

@@ -16,3 +16,4 @@ urlpatterns = [
     path('empresa/upload', company_upload_file, name='company_upload'),
     path('empresa/add',company_add, name='company_add'),
 ]
+ 
