@@ -3,7 +3,12 @@ from decimal import Decimal
 from adm.models.company import Company
 from tablib import Dataset
 from django.shortcuts import redirect, render
+import pandas as pd
+from django.conf import settings
+from pandas import ExcelWriter
 from django.contrib import messages
+
+
 
 def get_companies():
     companies = Company.objects.all();
@@ -78,22 +83,42 @@ def add_company(request):
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('companies_details')
 
+def file_find(request, cuit):
+    #cargar archivo de excel desde ruta
+    df = pd.read_excel('../../../media/archivo.xlsx')
+    # Manipular los datos como desees
+
+    # Guardar los datos en un nuevo archivo de Excel
+    df.to_excel('ruta/al/nuevo_archivo.xlsx', index=False)
+
+    return
+
+
 def file_upload(request):
     try:
         if request.method == "POST":    
-            dataset =  Dataset()
             new_company = request.FILES['companyFile']
-
+            
             if not new_company.name.endswith('xlsx'):
                 messages.error(request,'wrong format')    
                 return redirect('companies_details')
             
-            imported_data = dataset.load(new_company.read(),format='xlsx')
+            #cargar archivo de excel desde ruta
+            df = pd.read_excel(new_company)
+            # asignar nombre al nuevo archivo de Excel
+            date_dt = datetime.today().strftime('%m-%Y')
+            writer = pd.ExcelWriter(settings.MEDIA_ROOT+'archivo_'+date_dt+'.xlsx',engine='xlsxwriter')
+            # Guardar los datos en un nuevo archivo de Excel
+            df.to_excel(writer,sheet_name='Register',index=False)
+               
+            imported_data = df.values
+        
+            
             company = Company.objects.all()
             find = False
             for item in company:
                 find = False
-                for data in imported_data:
+                for data in df:
                     if item.cuit == str(data[0]):
                         item.cuit = data[0]
                         item.name = data[2]

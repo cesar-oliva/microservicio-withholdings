@@ -15,8 +15,10 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, re_path, include
 from config.views import greeting
+from django.views.static import serve
+from config import settings
 from . import views
 
 urlpatterns = [
@@ -24,6 +26,7 @@ urlpatterns = [
     path('accounts/', include('django.contrib.auth.urls')),
     path('logout/', views.farewell, name="logout"),
     path('',greeting),
-    path('adm/', include('apps.adm.urls'))
+    path('adm/', include('apps.adm.urls')),
+    re_path(r'media/(?P<path>.*)$',serve,{'document_root':settings.MEDIA_ROOT})
     
 ]
