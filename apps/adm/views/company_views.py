@@ -14,6 +14,8 @@ def company_add(request):
 @login_required               
 def company_update(request, cuit):
     return update_company(request, cuit)
+@login_required               
+def company_find_file(request, cuit):
+    return file_find(request, cuit)
 
- 
 

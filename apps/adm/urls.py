@@ -15,5 +15,6 @@ urlpatterns = [
     path('empresa/update/<str:cuit>', company_update, name='company_update'),
     path('empresa/upload', company_upload_file, name='company_upload'),
     path('empresa/add',company_add, name='company_add'),
+    path('empresa/find',company_find_file, name='company_find'),
 ]
  

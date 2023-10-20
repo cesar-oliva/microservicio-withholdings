@@ -84,14 +84,19 @@ def add_company(request):
         return redirect('companies_details')
 
 def file_find(request, cuit):
+    print(cuit)
+    date_dt = datetime.today().strftime('%m-%Y')
     #cargar archivo de excel desde ruta
-    df = pd.read_excel('../../../media/archivo.xlsx')
+    df = pd.read_excel(settings.MEDIA_ROOT+'archivo_'+date_dt+'.xlsx')
     # Manipular los datos como desees
-
-    # Guardar los datos en un nuevo archivo de Excel
-    df.to_excel('ruta/al/nuevo_archivo.xlsx', index=False)
-
-    return
+    imported_data = df.values
+    for data in df:
+        if cuit == str(data[0]):
+            return print('lo encontre')
+            break
+        else:
+            pass
+    return print('no lo encontre')
 
 
 def file_upload(request):
