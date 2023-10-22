@@ -364,6 +364,21 @@
         <h5 class="modal-title" id="addCompanyLabel">Agregar Empresa</h5>
       </div>
       <div class="modal-body">
+        <form action="{% url 'company_find' %}" id="form_company" method="GET">{% csrf_token %}
+          <div class="form-row d-flex">
+            <div class="col-md-6 mb- pe-2">
+              <label for="validationCustomUsername">Cuit</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="inputGroupPrepend2">#</span>
+                </div>
+                <input type="text" name ="cuit" class="form-control" id="txtCuit" aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required>
+                <button type="submit" class="btn btn-primary col-4">Guardar</button>
+              </div>      
+            </div>
+          </div>  
+        </form>
+        <hr>
         <form action="{% url 'company_add' %}" id="form_company" method="POST">{% csrf_token %}
           <div class="form-row d-flex">
             <div class="col-md-4 mb-4 pe-2">
@@ -372,8 +387,7 @@
                 <div class="input-group-prepend">
                   <span class="input-group-text" id="inputGroupPrepend2">#</span>
                 </div>
-                <input type="text" name ="cuit" class="form-control" id="txtCuit" aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required>
-                <a href="{% url 'company_find'%}" class="btn btn-primary col-4">Buscar</a>
+                <input type="text" name ="cuit" class="form-control" id="txtCuit" values={{ context.cuit}} aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required>
               </div>      
             </div>
             <div class="col-md-8 mb-8">

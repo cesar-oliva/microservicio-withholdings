@@ -83,21 +83,25 @@ def add_company(request):
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('companies_details')
 
-def file_find(request, cuit):
-    print(cuit)
-    date_dt = datetime.today().strftime('%m-%Y')
-    #cargar archivo de excel desde ruta
-    df = pd.read_excel(settings.MEDIA_ROOT+'archivo_'+date_dt+'.xlsx')
-    # Manipular los datos como desees
-    imported_data = df.values
-    for data in df:
-        if cuit == str(data[0]):
-            return print('lo encontre')
-            break
-        else:
-            pass
-    return print('no lo encontre')
-
+def file_find(request):
+    try:
+        if request.method == "GET":    
+            cuit =  request.GET.get('cuit')
+            date_dt = datetime.today().strftime('%m-%Y')
+            df = pd.read_excel(settings.MEDIA_ROOT+'/documents/archivo_'+date_dt+'.xlsx')    
+            values = df.values
+            for data in values:
+                if cuit == str(data[0]):
+                    context = {
+                        'cuit': str(data[0])
+                    }
+                    messages.success(request,'Lo he encontrado..!!')
+                    return(request,context) 
+                else:
+                    pass
+    except Exception as e:
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return redirect('companies_details')
 
 def file_upload(request):
     try:
@@ -109,16 +113,15 @@ def file_upload(request):
                 return redirect('companies_details')
             
             #cargar archivo de excel desde ruta
-            df = pd.read_excel(new_company)
+            df = pd.read_excel(new_company,'TXT')
             # asignar nombre al nuevo archivo de Excel
             date_dt = datetime.today().strftime('%m-%Y')
-            writer = pd.ExcelWriter(settings.MEDIA_ROOT+'archivo_'+date_dt+'.xlsx',engine='xlsxwriter')
+            writer = pd.ExcelWriter(settings.MEDIA_ROOT+'/documents/archivo_'+date_dt+'.xlsx',engine='xlsxwriter')
             # Guardar los datos en un nuevo archivo de Excel
-            df.to_excel(writer,sheet_name='Register',index=False)
-               
+            df.to_excel(writer,sheet_name='TXT',index=False)
+            writer.close()   
             imported_data = df.values
         
-            
             company = Company.objects.all()
             find = False
             for item in company:
