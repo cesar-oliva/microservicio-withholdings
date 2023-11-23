@@ -1,3 +1,4 @@
+import datetime
 from django.db import models
 from datetime import date, timedelta
 from django.utils import timezone
@@ -17,20 +18,22 @@ class Employee(Person):
     def get_age(self):
         return self._age
 
-    def set_age(self, value):
-        self._age = value
-    # fin de la definimos no persistente
+    def set_age(start_date):
+        now = datetime.now()
+        years = date.today()-start_date
+        return years
+
         
     def __str__(self):
         return '{}, {}'.format(self.last_name, self.first_name)
 
-    cuil= models.CharField(blank=True, null=True, max_length=11)
+    cuil = models.CharField(max_length=13, blank=True, null=True)
     start_date = models.DateField('start date', blank=True, null=True)
     end_date = models.DateField('end date',blank=True, null=True)
     image = models.ImageField(verbose_name="Image", upload_to='rrhh/employee')
     task = models.ForeignKey(Task, on_delete=models.CASCADE, blank=True, null=True)
     user = models.OneToOneField(User, on_delete=models.CASCADE, blank=True, null=True)
-    age = property(get_age, set_age)
+    age = set_age(start_date)
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
     status = models.BooleanField(default=True)

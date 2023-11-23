@@ -43,7 +43,7 @@ class Vacation(models.Model):
     @property
     def vacations(self):
         x = date(self.get_anio(), 12, 31)
-        total_day = 0
+        total_day = 00
         business_day = 0
         approved_day = 0
         pending_day = 0

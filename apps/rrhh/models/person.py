@@ -17,6 +17,5 @@ class Person(models.Model):
     dni = models.CharField(primary_key=True, editable=True, max_length=8)
     last_name = models.CharField(max_length=30, blank=False, null=False)
     first_name = models.CharField(max_length=60, blank=False, null=False)
-    cuil = models.CharField(max_length=13, blank=True, null=True)
     sex = models.CharField(max_length=1, choices=SEX, default='M')
     birthday = models.DateField(blank=True, null=True)
