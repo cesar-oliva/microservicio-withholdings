@@ -113,50 +113,12 @@ def file_upload(request):
             if not new_company.name.endswith('TXT'):
                 messages.error(request,'wrong format')    
                 return redirect('companies_details')
-
-            #df = new_company.read().decode("utf-8")
+            #abrir el archivo, inciiar en la 4 fila
             df = pd.read_csv(new_company, header=4,delimiter=";", encoding='ISO-8859-1')
+            # asignar nombre al nuevo archivo de Excel
+            date_dt = datetime.today().strftime('%m-%Y')
+            df.to_csv(settings.MEDIA_ROOT+'/documents/ACREDITAN_'+date_dt+".TXT", sep='\t', encoding='ISO-8859-1')
             """
-            #Creamos el dataframe con los datos
-            #df1 = pd.DataFrame(df)
-            #print(tabulate(df, headers="keys", tablefmt="pretty"))
-            diccionary= {
-                "cuit":"",
-                "Exento":"",
-                "Condition":"",
-                "desde":"",
-                "hasta":"",
-                "Denominacion":"",
-                "porcentaje":0,
-
-            }
-            for index, item in df.iterrows():
-                print(item[0][192:198])
-                if str(item[0][192:198]) == "-----":
-                    diccionary={
-                    "cuit":str(item[0][0:11]),
-                    "Exento":str(item[0][13:14]),
-                    "Condition":str(item[0][16:18]),
-                    "desde":str(item[0][20:28]),
-                    "hasta":str(item[0][30:38]),
-                    "Denominacion":str(item[0][40:191]),
-                    "porcentaje":float(0),
-                    }
-                else:
-                    diccionary={
-                        "cuit":str(item[0][0:11]),
-                        "Exento":str(item[0][13:14]),
-                        "Condition":str(item[0][16:18]),
-                        "desde":str(item[0][20:28]),
-                        "hasta":str(item[0][30:38]),
-                        "Denominacion":str(item[0][40:191]),
-                        "porcentaje":float(item[0][192:198]),
-                        }
-            print(diccionary)
-                
-   
-
-            
             #cargar archivo de excel desde ruta
             df = pd.read_excel(new_company,'TXT')
             # asignar nombre al nuevo archivo de Excel
@@ -166,8 +128,7 @@ def file_upload(request):
             df.to_excel(writer,sheet_name='TXT',index=False)
             writer.close()   
             imported_data = df.values
-          
-          """
+            """
             company = Company.objects.all()
             find = False
             for item in company:
@@ -187,8 +148,7 @@ def file_upload(request):
                             item.cuit = str(row[0][0:11])
                             item.name = str(row[0][40:191])
                             item.condition = str(row[0][16:18])
-                            print(len(str(row[0][192:198]).strip()))
-                            item.tax = Decimal(str(row[0][192:198]).strip()),
+                            item.tax = Decimal(str(row[0][192:198]).strip())
                             item.date_updated = datetime.now()
                             item.save()
                             find = True
