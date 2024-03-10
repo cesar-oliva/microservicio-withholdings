@@ -1,5 +1,6 @@
 from datetime import date, datetime
 from decimal import Decimal
+import decimal
 from adm.models.company import Company
 from tablib import Dataset
 from django.shortcuts import redirect, render
@@ -7,7 +8,8 @@ import pandas as pd
 from django.conf import settings
 from pandas import ExcelWriter
 from django.contrib import messages
-
+from IPython.display import display
+from tabulate import tabulate
 
 
 def get_companies():
@@ -58,7 +60,7 @@ def add_company(request):
             name =  request.POST.get('company')
             street = request.POST.get('street')
             number = request.POST.get('number')
-            zipe = request.POST.get('zipe')
+            zip = request.POST.get('zip')
             town = request.POST.get('town')
             state = request.POST.get('state')
             tax = request.POST.get('tax')
@@ -69,7 +71,7 @@ def add_company(request):
                 name = name,
                 street = street,
                 number = number,
-                zipe = zipe,
+                zip = zip,
                 town = town,
                 state = state,
                 condition = condition,
@@ -108,9 +110,52 @@ def file_upload(request):
         if request.method == "POST":    
             new_company = request.FILES['companyFile']
             
-            if not new_company.name.endswith('xlsx'):
+            if not new_company.name.endswith('TXT'):
                 messages.error(request,'wrong format')    
                 return redirect('companies_details')
+
+            #df = new_company.read().decode("utf-8")
+            df = pd.read_csv(new_company, header=4,delimiter=";", encoding='ISO-8859-1')
+            """
+            #Creamos el dataframe con los datos
+            #df1 = pd.DataFrame(df)
+            #print(tabulate(df, headers="keys", tablefmt="pretty"))
+            diccionary= {
+                "cuit":"",
+                "Exento":"",
+                "Condition":"",
+                "desde":"",
+                "hasta":"",
+                "Denominacion":"",
+                "porcentaje":0,
+
+            }
+            for index, item in df.iterrows():
+                print(item[0][192:198])
+                if str(item[0][192:198]) == "-----":
+                    diccionary={
+                    "cuit":str(item[0][0:11]),
+                    "Exento":str(item[0][13:14]),
+                    "Condition":str(item[0][16:18]),
+                    "desde":str(item[0][20:28]),
+                    "hasta":str(item[0][30:38]),
+                    "Denominacion":str(item[0][40:191]),
+                    "porcentaje":float(0),
+                    }
+                else:
+                    diccionary={
+                        "cuit":str(item[0][0:11]),
+                        "Exento":str(item[0][13:14]),
+                        "Condition":str(item[0][16:18]),
+                        "desde":str(item[0][20:28]),
+                        "hasta":str(item[0][30:38]),
+                        "Denominacion":str(item[0][40:191]),
+                        "porcentaje":float(item[0][192:198]),
+                        }
+            print(diccionary)
+                
+   
+
             
             #cargar archivo de excel desde ruta
             df = pd.read_excel(new_company,'TXT')
@@ -121,21 +166,33 @@ def file_upload(request):
             df.to_excel(writer,sheet_name='TXT',index=False)
             writer.close()   
             imported_data = df.values
-        
+          
+          """
             company = Company.objects.all()
             find = False
             for item in company:
                 find = False
-                for data in df:
-                    if item.cuit == str(data[0]):
-                        item.cuit = data[0]
-                        item.name = data[2]
-                        item.condition = data[1]
-                        item.tax = data[3]
-                        item.date_updated = datetime.now()
-                        item.save()
-                        find = True
-                        break
+                for index, row in df.iterrows():
+                    if item.cuit == str(row[0][0:11]):
+                        if str(row[0][192:198]) == "-----":
+                            item.cuit = str(row[0][0:11])
+                            item.name = str(row[0][40:191]).strip()
+                            item.condition = str(row[0][16:18])
+                            item.tax = Decimal(0.00),
+                            item.date_updated = datetime.now()
+                            item.save()
+                            find = True
+                            break
+                        else:
+                            item.cuit = str(row[0][0:11])
+                            item.name = str(row[0][40:191])
+                            item.condition = str(row[0][16:18])
+                            print(len(str(row[0][192:198]).strip()))
+                            item.tax = Decimal(str(row[0][192:198]).strip()),
+                            item.date_updated = datetime.now()
+                            item.save()
+                            find = True
+                            break
                     else:
                         pass
                 if find:
@@ -145,6 +202,7 @@ def file_upload(request):
                     item.tax = 7
                     item.date_updated = datetime.now()
                     item.save()
+        
         messages.success(request,'Data update was successfull')
         return redirect('companies_details')
     except Exception as e:

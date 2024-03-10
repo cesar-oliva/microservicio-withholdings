@@ -15,13 +15,13 @@ class Employee(Person):
         verbose_name_plural = 'Employees'
         ordering = ['dni', 'start_date']
 
-    def get_age(self):
-        return self._age
+    #def get_age(self):
+    #    return self._age
 
-    def set_age(start_date):
-        now = datetime.now()
-        years = date.today()-start_date
-        return years
+    #def set_age(start_date):
+    #    now = datetime.now()
+    #    years = date.today()-start_date
+    #    return years
 
         
     def __str__(self):
@@ -33,7 +33,7 @@ class Employee(Person):
     image = models.ImageField(verbose_name="Image", upload_to='rrhh/employee')
     task = models.ForeignKey(Task, on_delete=models.CASCADE, blank=True, null=True)
     user = models.OneToOneField(User, on_delete=models.CASCADE, blank=True, null=True)
-    age = set_age(start_date)
+    #age = set_age(start_date)
     date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
     status = models.BooleanField(default=True)

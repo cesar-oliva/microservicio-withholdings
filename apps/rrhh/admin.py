@@ -10,7 +10,7 @@ admin.site.register(address.Address)
 
 @admin.register(employee.Employee)
 class EmployeeAdmin(ImportExportModelAdmin): 
-    list_display = ('cuil','last_name','first_name','start_date','age','date_creation','date_updated','status') # campos que se 
+    list_display = ('cuil','last_name','first_name','start_date','date_creation','date_updated','status') # campos que se 
 
 
 @admin.register(details_vacation.Details_Vacation)
