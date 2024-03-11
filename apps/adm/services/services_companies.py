@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from django.utils import timezone
 from decimal import Decimal
 import decimal
 from adm.models.company import Company
@@ -77,7 +78,7 @@ def add_company(request):
                 condition = condition,
                 tax = tax,
                 status = True,
-                date_updated = datetime.now(),)
+                date_updated = timezone.now())
             company.save() 
             messages.success(request,'Se ha creado con exito el compania %s' % cuit)
             return redirect('companies_details')
@@ -129,6 +130,10 @@ def file_upload(request):
             writer.close()   
             imported_data = df.values
             """
+            imported_data = df.values
+            print(imported_data)
+
+            print('init: '+str(timezone.now()))
             company = Company.objects.all()
             find = False
             for item in company:
@@ -139,8 +144,8 @@ def file_upload(request):
                             item.cuit = str(row[0][0:11])
                             item.name = str(row[0][40:191]).strip()
                             item.condition = str(row[0][16:18])
-                            item.tax = Decimal(0.00),
-                            item.date_updated = datetime.now()
+                            item.tax = Decimal('0.00')
+                            item.date_updated = timezone.now()
                             item.save()
                             find = True
                             break
@@ -149,7 +154,7 @@ def file_upload(request):
                             item.name = str(row[0][40:191])
                             item.condition = str(row[0][16:18])
                             item.tax = Decimal(str(row[0][192:198]).strip())
-                            item.date_updated = datetime.now()
+                            item.date_updated = timezone.now()
                             item.save()
                             find = True
                             break
@@ -160,9 +165,9 @@ def file_upload(request):
                 else:
                     item.condition = "SP"
                     item.tax = 7
-                    item.date_updated = datetime.now()
+                    item.date_updated = timezone.now()
                     item.save()
-        
+            print('finish: '+str(timezone.now()))
         messages.success(request,'Data update was successfull')
         return redirect('companies_details')
     except Exception as e:
