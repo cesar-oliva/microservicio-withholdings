@@ -2,6 +2,8 @@ from datetime import date, datetime
 from django.utils import timezone
 from decimal import Decimal
 import decimal
+
+from requests import request
 from adm.models.company import Company
 from tablib import Dataset
 from django.shortcuts import redirect, render
@@ -108,9 +110,9 @@ def file_find(request):
 
 def file_upload(request):
     try:
+        print('init: '+str(timezone.now()))
         if request.method == "POST":    
-            new_company = request.FILES['companyFile']
-            
+            new_company = request.FILES['companyFile']      
             if not new_company.name.endswith('TXT'):
                 messages.error(request,'wrong format')    
                 return redirect('companies_details')
@@ -119,59 +121,103 @@ def file_upload(request):
             # asignar nombre al nuevo archivo de Excel
             date_dt = datetime.today().strftime('%m-%Y')
             df.to_csv(settings.MEDIA_ROOT+'/documents/ACREDITAN_'+date_dt+".TXT", sep='\t', encoding='ISO-8859-1')
-            """
-            #cargar archivo de excel desde ruta
-            df = pd.read_excel(new_company,'TXT')
-            # asignar nombre al nuevo archivo de Excel
-            date_dt = datetime.today().strftime('%m-%Y')
-            writer = pd.ExcelWriter(settings.MEDIA_ROOT+'/documents/archivo_'+date_dt+'.xlsx',engine='xlsxwriter')
-            # Guardar los datos en un nuevo archivo de Excel
-            df.to_excel(writer,sheet_name='TXT',index=False)
-            writer.close()   
-            imported_data = df.values
-            """
-            imported_data = df.values
-            print(imported_data)
-
-            print('init: '+str(timezone.now()))
-            company = Company.objects.all()
-            find = False
-            for item in company:
-                find = False
-                for index, row in df.iterrows():
-                    if item.cuit == str(row[0][0:11]):
-                        if str(row[0][192:198]) == "-----":
-                            item.cuit = str(row[0][0:11])
-                            item.name = str(row[0][40:191]).strip()
-                            item.condition = str(row[0][16:18])
-                            item.tax = Decimal('0.00')
-                            item.date_updated = timezone.now()
-                            item.save()
-                            find = True
-                            break
-                        else:
-                            item.cuit = str(row[0][0:11])
-                            item.name = str(row[0][40:191])
-                            item.condition = str(row[0][16:18])
-                            item.tax = Decimal(str(row[0][192:198]).strip())
-                            item.date_updated = timezone.now()
-                            item.save()
-                            find = True
-                            break
-                    else:
-                        pass
-                if find:
-                    pass
-                else:
-                    item.condition = "SP"
-                    item.tax = 7
-                    item.date_updated = timezone.now()
-                    item.save()
+            list = create_list(df)
+            msj = update_company_best(list)
+            messages.success(request,msj)
             print('finish: '+str(timezone.now()))
-        messages.success(request,'Data update was successfull')
-        return redirect('companies_details')
+            return redirect('companies_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('companies_details')
-
+    
                 
+def create_list(df):
+    #guardar los datos en un array
+    list = []
+    for index, row in df.iterrows():
+        list.append((str(row[0][0:11]),str(row[0][40:191]).strip(),str(row[0][16:18]),str(row[0][192:198]).strip()))
+    #ordeno la lista    
+    return sorted(list, key=lambda lis:lis[0]) 
+
+def search_element(list, cuit):
+    size = len(list)
+    init = 0
+    finish = size-1
+    while init <= finish:
+        flat = (init+finish)//2
+        if list[flat][0]== cuit:
+            return flat
+        elif list[flat][0]< cuit:
+            init = flat+1
+        elif list[flat][0]> cuit:
+            finish = flat-1
+    return -1
+
+def update_company_best(list):
+    try:
+        company = Company.objects.all()
+        for item in company:
+            pos = search_element(list, item.cuit)
+            if pos == 0 or pos >0:
+                if str(list[pos][3]) == "-----":
+                    item.cuit = str(list[pos][0])
+                    item.name = str(list[pos][1])
+                    item.condition = str(list[pos][2])
+                    item.tax = Decimal('0.00')
+                    item.date_updated = timezone.now()
+                    item.save()
+                else:
+                    item.cuit = str(list[pos][0])
+                    item.name = str(list[pos][1])
+                    item.condition = str(list[pos][2])
+                    item.tax = Decimal(str(list[pos][3]))
+                    item.date_updated = timezone.now()
+                    item.save()
+            else:
+                item.condition = "SP"
+                item.tax = 7
+                item.date_updated = timezone.now()
+                item.save()  
+        return 'Data update was successfull'
+    except Exception as e:
+        print('finish: '+str(timezone.now()))
+        return 'An error occurred: %s' % e
+        
+    
+
+def update_company(df):
+    company = Company.objects.all()
+    find = False
+    for item in company:
+        find = False
+        for index, row in df.iterrows():
+            if item.cuit == str(row[0][0:11]):
+                if str(row[0][192:198]) == "-----":
+                    item.cuit = str(row[0][0:11])
+                    item.name = str(row[0][40:191]).strip()
+                    item.condition = str(row[0][16:18])
+                    item.tax = Decimal('0.00')
+                    item.date_updated = timezone.now()
+                    item.save()
+                    find = True
+                    break
+                else:
+                    item.cuit = str(row[0][0:11])
+                    item.name = str(row[0][40:191])
+                    item.condition = str(row[0][16:18])
+                    item.tax = Decimal(str(row[0][192:198]).strip())
+                    item.date_updated = timezone.now()
+                    item.save()
+                    find = True
+                    break
+            else:
+                pass
+        if find:
+            pass
+        else:
+            item.condition = "SP"
+            item.tax = 7
+            item.date_updated = timezone.now()
+            item.save()
+    messages.success(request,'Data update was successfull')
+    return redirect('companies_details')
