@@ -3,8 +3,8 @@ from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 @login_required
-def companies_details(request):
-    return details_companies(request)
+def company_details(request):
+    return details_company(request)
 @login_required
 def company_upload_file(request):
     return file_upload(request)
@@ -12,8 +12,8 @@ def company_upload_file(request):
 def company_add(request):
     return add_company(request)
 @login_required               
-def company_update(request, cuit):
-    return update_company(request, cuit)
+def company_update(request):
+    return update_company(request)
 @login_required               
 def company_find_file(request):
     return file_find(request)

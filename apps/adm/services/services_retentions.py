@@ -11,17 +11,20 @@ from decimal import Decimal
 
 
 def update_retention(request, number):
+    print('hola')
     try:
         if request.method == "POST":    
-            cuit = request.POST.get('cuit')
-            tax = request.POST.get('tax')
+            cuit = Company.objects.get(cuit = request.POST.get('cuit'))
+            print(request.POST.get('tax'))
+            tax = Decimal(request.POST.get('tax'))
+            
             number_receipt = request.POST.get('receipt')
             amount = request.POST.get('amount')
             base_calculation = request.POST.get('base')
             total_tax = request.POST.get('total')
  
-            retention = Retention.objects.filter(number=number)
-            retention.cuit_company = cuit
+            retention = Retention.objects.get(number=number)
+            retention.cuit = cuit
             retention.tax = tax
             retention.number_receipt = number_receipt 
             retention.amount =  amount
@@ -29,10 +32,10 @@ def update_retention(request, number):
             retention.total_tax = total_tax               
             retention.save()
             messages.success(request,'Se ha actualizado con exito la retencion %s' % cuit)
-            return redirect('retentions_details')
+            return redirect('retention_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
-        return render('retentions_details')
+        return render('retention_details')
 
 
 def add_retention(request):
@@ -40,7 +43,7 @@ def add_retention(request):
         if request.method == "POST":
             if request.POST.get('tax') == '0.000':
                 messages.warning(request,'No se ha generado la retencion, tiene una tasa nula')
-                return redirect('companies_details')
+                return redirect('company_details')
     
             date =  request.POST.get('date')
             number = next_retention()
@@ -58,7 +61,7 @@ def add_retention(request):
             return redirect('retention_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('retentions_details')
+        return redirect('retention_details')
 
 def get_all_retention(request):
     try:
@@ -69,24 +72,24 @@ def get_all_retention(request):
         return render(request, 'retention/retention_details.html',context)
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('retentions_details')
+        return redirect('retention_details')
 
 def next_retention():
     next = Retention.objects.all().first()
     return next.number+1
  
 
-def remove_retention(request, number):
+def delete_retention(request, number):
     try:
         retention = Retention.objects.get(number = number)
         #retention.delete()
         retention.status = False
         retention.save()
-        messages.success(request,'Se ha eliminado con exito la retencion %s' % number)
-        return redirect('retentions_details')
+        messages.error(request,'Se ha eliminado con exito la retencion %s' % number)
+        return redirect('retention_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('retentions_details')
+        return redirect('retention_details')
     
 def render_to_pdf(request, number):
     try:
@@ -109,5 +112,5 @@ def render_to_pdf(request, number):
             return HttpResponse(result.getvalue(), content_type='application/pdf')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('retentions_details')
+        return redirect('retention_details')
     

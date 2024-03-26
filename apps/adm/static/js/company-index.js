@@ -61,7 +61,6 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-create', function () {
     $('#txtCompany').val(company);
     $('#txtAddress').val(address);
     $('#txtNumber').val(number);
-    console.log(condition);
     if(condition == 'CM')
         $('#txtTax').val(tax/2);
     else
@@ -79,6 +78,7 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-update', function () {
     var town = $(this).closest('tr').find('td:eq(5)').text();
     var zip = $(this).closest('tr').find('td:eq(6)').text();
     var condition = $(this).closest('tr').find('td:eq(8)').text();
+
     $('#txtUpdateCuit').val(cuit);
     $('#txtUpdateCompany').val(company);
     $('#txtUpdateTax').val(tax);
@@ -91,7 +91,7 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-update', function () {
 })
 
 
-$ ('close').click();$('#exampleModal.close');
+
 
 /*Temporizador para alert*/
 $('#alert').fadeIn();     

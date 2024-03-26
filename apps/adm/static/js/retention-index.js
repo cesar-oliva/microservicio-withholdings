@@ -19,7 +19,7 @@ const dataTableOptions = {
      "order": [[0,"desc"]],
  });
  
-/*Get the value of a datatable*/
+/*Get the value of a datatable for update*/
 $('#tableBody_Retentions').on( 'click', '#btn-modal-update', function () {
     var number = $(this).closest('tr').find('td:eq(0)').text();
     var date = $(this).closest('tr').find('td:eq(1)').text();
@@ -41,6 +41,17 @@ $('#tableBody_Retentions').on( 'click', '#btn-modal-update', function () {
     $('#txtBase').val(base);
     $('#txtTotal').val(total);
 
+    var url = './update/'+number
+    $('#form_retention').attr('action',url);
+    $('#updateRetention').modal('show');
+})
+
+/*Get the value of a datatable for delete*/
+$('#tableBody_Retentions').on( 'click', '#btn-modal-delete', function () {
+    var number = $(this).closest('tr').find('td:eq(0)').text();
+    var url = './delete/'+number
+    $('#btn-delete').attr('href',url);
+    $('#deleteRetention').modal('show');
 })
 
 /*Calculate the tax when adding the base*/
@@ -57,3 +68,6 @@ $('#alert').fadeIn();
   setTimeout(function() {
        $("#alert").fadeOut();           
   },6000);
+
+
+

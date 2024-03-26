@@ -6,15 +6,15 @@ from adm.views.home_views import *
 
 urlpatterns = [
 	path('', home, name='home'),
-    path('retencion/pdf/<int:number>', retention_pdf, name='retention_pdf'),
-    path('retenciones/', retention_details, name='retentions_details'),
-    path('retencion/remove/<int:number>', retention_remove, name='retention_remove'),
-    path('retencion/add', retention_add, name='retention_add'),
-    path('retencion/update/<int:number>', retention_update, name='retention_update'),
-    path('empresas/', companies_details, name='companies_details'),
-    path('empresa/update/<str:cuit>', company_update, name='company_update'),
-    path('empresa/upload', company_upload_file, name='company_upload'),
-    path('empresa/add',company_add, name='company_add'),
-    path('empresa/find',company_find_file, name='company_find'),
+    path('retention/pdf/<int:number>', retention_pdf, name='retention_pdf'),
+    path('retention/details', retention_details, name='retention_details'),
+    path('retention/delete/<int:number>', retention_delete, name='retention_delete'),
+    path('retention/add', retention_add, name='retention_add'),
+    path('retention/update/<int:number>', retention_update, name='retention_update'),
+    path('company/details', company_details, name='company_details'),
+    path('company/update/<int:cuit>/', company_update, name='company_update'),
+    path('company/upload', company_upload_file, name='company_upload'),
+    path('company/add',company_add, name='company_add'),
+    path('company/find',company_find_file, name='company_find'),
 ]
  

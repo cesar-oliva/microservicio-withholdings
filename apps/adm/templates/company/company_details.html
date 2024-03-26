@@ -1,0 +1,134 @@
+{% extends '../index.html' %}
+
+{% block title %} Retentions{% endblock %}
+
+{% load static %}
+
+<!-- Custom styles for this template -->
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/adm-company.css' %}">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+{% endblock %}
+
+ <!-- Custom js for this template -->
+{% block js %}
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script src="{% static 'js/company-index.js' %}"></script>
+{% endblock %} 
+
+
+{% block content%}
+
+{% block alert %}
+{% if messages %}
+  {% for message in messages %}
+  <div {% if message.tags %} id="alert" class="alert alert-{{message.tags}} {% endif %} alert-dismissible fade show" role="alert">
+    <strong>Message: </strong> {{message}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+{% endif %}
+
+
+{% for message in messages %}
+
+{% endfor %}
+{% endblock %} 
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'retention_details' %}">Retenciones</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Empresas</li>
+  </ol>
+</nav>
+
+<div class="d-flex flex-row justify-content-between">
+  <div class="title">
+    <h1>Empresas</h1>
+  </div>
+  <div class="button">
+    <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#addCompany"><i class="fa-solid fa-add"></i> Agregar Empresa</button>
+    <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#uploadCompany"><i class="fa-solid fa-cloud-arrow-up"></i> Actualizar Empresas</button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+    {% if companies %}
+    <div class="card">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table id="datatable-Companies" class="table table-striped">
+            <thead>
+              <tr>
+                <th class="centered">Cuit</th>
+                <th class="centered">Empresa</th>
+                <th class="centered">Calle</th>
+                <th class="centered">No.</th>
+                <th class="centered">Localidad</th>
+                <th class="centered">Provincia</th>
+                <th class="centered">Co.Po.</th>
+                <th class="centered">Tasa %</th>
+                <th class="centered">Condicion</th>
+                <th class="centered">Actualizado</th>
+                <th class="centered">Opciones</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody_Companies">
+            {% for item in companies %}
+              <tr>
+                  <td class="td-item">{{ item.cuit }}</td>
+                  <td class="td-item">{{ item.name }}</td>
+                  <td class="td-item">{{ item.street }}</td>
+                  <td class="td-item">{{ item.number }}</td>
+                  <td class="td-item">{{ item.state }}</td>
+                  <td class="td-item">{{ item.town }}</td>
+                  <td class="td-item">{{ item.zip }}</td>
+                  <td class="td-item">{{ item.tax }}</td>
+                  <td class="td-item">{{ item.condition }}</td>
+                  <td class="td-item">{{ item.date_updated }}</td>
+                  <td class="btn-icon">
+                    <button id="btn-modal-create" type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"  data-bs-target="#createRetention"><i class="fa-solid fa-file-invoice-dollar"></i></button>
+                    <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateCompany"><i class="fa-solid fa-pencil"></i></button>
+                    <a href="" class='btn btn-sm btn-outline-danger'><i class="fa-solid fa-trash"></i></a>
+                  </td>
+              </tr>     
+            {% endfor %}
+            </tbody>  
+          </table>
+        </div>
+      </div>
+      {% else %}
+      <h1>No existen Empresas para mostrar</h1>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+
+{% block modal %}
+
+<!-- Modal create retention-->
+<div class="modal fade" id="createRetention" tabindex="-1" aria-labelledby="createRetentionLabel" aria-hidden="true">
+  {% include "../retention/retention_create.html" %}
+</div> 
+<!-- Modal upload company-->
+<div class="modal fade" id="uploadCompany" tabindex="-1" aria-labelledby="uploadCompanyLabel" aria-hidden="true">
+  {% include "./company_upload.html" %}
+</div>
+
+<!-- Modal update company-->
+<div class="modal fade" id="updateCompany" tabindex="-1" aria-labelledby="updateCompanyLabel" aria-hidden="true">
+  {% include "./company_update.html" %}
+</div>
+
+<!-- Modal create company-->
+<div class="modal fade" id="addCompany" tabindex="-1" aria-labelledby="addCompanyLabel" aria-hidden="true">
+  {% include "./company_create.html" %}
+</div>
+{% endblock %}
+
+
+{% endblock %}

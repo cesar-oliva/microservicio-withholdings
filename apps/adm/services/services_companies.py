@@ -19,15 +19,15 @@ def get_companies():
     companies = Company.objects.all();
     return companies
 
-def details_companies(request):
+def details_company(request):
     try:
         companies = Company.objects.filter(status = True)
-        return render(request, 'company/companies_details.html',context ={'companies':companies,'date': date.today()}) 
+        return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today()}) 
     except Exception as e:
-        messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('companies_details')
+        messages.error(request,'Ha ocurrido un error en detalle %s' % e)
+        return redirect('company_details')
 
-def update_company(request, cuit):
+def update_company(request,**kwargs):
     try:
         if request.method == "POST":    
             cuit =  request.POST.get('cuit')
@@ -51,10 +51,10 @@ def update_company(request, cuit):
             company.condition = condition
             company.save()
             messages.success(request,'Se ha actualizado con exito el compania %s' % cuit)
-            return redirect('companies_details')
+            return redirect('company_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('companies_details')
+        return redirect('company_details')
 
 def add_company(request):
     try:
@@ -83,30 +83,42 @@ def add_company(request):
                 date_updated = timezone.now())
             company.save() 
             messages.success(request,'Se ha creado con exito el compania %s' % cuit)
-            return redirect('companies_details')
+            return redirect('company_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('companies_details')
+        return redirect('company_details')
 
 def file_find(request):
     try:
         if request.method == "GET":    
-            cuit =  request.GET.get('cuit')
-            date_dt = datetime.today().strftime('%m-%Y')
-            df = pd.read_excel(settings.MEDIA_ROOT+'/documents/archivo_'+date_dt+'.xlsx')    
-            values = df.values
-            for data in values:
-                if cuit == str(data[0]):
+            cuit =  request.GET.get('cuit',None)
+            list = create_list()
+            pos = search_element(list, cuit)
+            if pos == 0 or pos >0:
+                if str(list[pos][3]) == "-----":
                     context = {
-                        'cuit': str(data[0])
+                        'cuit': str(list[pos][0]),
+                        'name': str(list[pos][1]),
+                        'condition': str(list[pos][2]),
+                        'tax': Decimal('0.00')
                     }
-                    messages.success(request,'Lo he encontrado..!!')
-                    return(request,context) 
                 else:
-                    pass
+                    context = {
+                        'cuit': str(list[pos][0]),
+                        'name': str(list[pos][1]),
+                        'condition': str(list[pos][2]),
+                        'tax': Decimal(str(list[pos][3]))
+                    }
+            else:
+                context = {
+                        'condition': "SP",
+                        'tax': Decimal('7.00')
+                    }
+        messages.success(request,'Lo he encontrado..!!')
+        return(request,context) 
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('companies_details')
+        return redirect('company_details')
 
 def file_upload(request):
     try:
@@ -115,28 +127,30 @@ def file_upload(request):
             new_company = request.FILES['companyFile']      
             if not new_company.name.endswith('TXT'):
                 messages.error(request,'wrong format')    
-                return redirect('companies_details')
+                return redirect('company_details')
             #abrir el archivo, inciiar en la 4 fila
             df = pd.read_csv(new_company, header=4,delimiter=";", encoding='ISO-8859-1')
             # asignar nombre al nuevo archivo de Excel
             date_dt = datetime.today().strftime('%m-%Y')
-            df.to_csv(settings.MEDIA_ROOT+'/documents/ACREDITAN_'+date_dt+".TXT", sep='\t', encoding='ISO-8859-1')
-            list = create_list(df)
-            msj = update_company_best(list)
+            df.to_csv(settings.MEDIA_ROOT+'/documents/ACREDITAN_'+date_dt+".txt", sep='\t', encoding='ISO-8859-1')
+            list = create_list()
+            msj = update_company(list)
             messages.success(request,msj)
             print('finish: '+str(timezone.now()))
-            return redirect('companies_details')
+            return redirect('company_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('companies_details')
+        return redirect('company_details')
     
                 
-def create_list(df):
+def create_list():
+    date_dt = datetime.today().strftime('%m-%Y')
+    df = pd.read_csv(settings.MEDIA_ROOT+'/documents/ACREDITAN_'+date_dt+'.txt',header=4,delimiter=";", encoding='ISO-8859-1') 
     #guardar los datos en un array
     list = []
     for index, row in df.iterrows():
         list.append((str(row[0][0:11]),str(row[0][40:191]).strip(),str(row[0][16:18]),str(row[0][192:198]).strip()))
-    #ordeno la lista    
+    #ordeno la lista por el primer campo [0]   
     return sorted(list, key=lambda lis:lis[0]) 
 
 def search_element(list, cuit):
@@ -153,7 +167,7 @@ def search_element(list, cuit):
             finish = flat-1
     return -1
 
-def update_company_best(list):
+def update_company(list):
     try:
         company = Company.objects.all()
         for item in company:
@@ -180,44 +194,5 @@ def update_company_best(list):
                 item.save()  
         return 'Data update was successfull'
     except Exception as e:
-        print('finish: '+str(timezone.now()))
         return 'An error occurred: %s' % e
         
-    
-
-def update_company(df):
-    company = Company.objects.all()
-    find = False
-    for item in company:
-        find = False
-        for index, row in df.iterrows():
-            if item.cuit == str(row[0][0:11]):
-                if str(row[0][192:198]) == "-----":
-                    item.cuit = str(row[0][0:11])
-                    item.name = str(row[0][40:191]).strip()
-                    item.condition = str(row[0][16:18])
-                    item.tax = Decimal('0.00')
-                    item.date_updated = timezone.now()
-                    item.save()
-                    find = True
-                    break
-                else:
-                    item.cuit = str(row[0][0:11])
-                    item.name = str(row[0][40:191])
-                    item.condition = str(row[0][16:18])
-                    item.tax = Decimal(str(row[0][192:198]).strip())
-                    item.date_updated = timezone.now()
-                    item.save()
-                    find = True
-                    break
-            else:
-                pass
-        if find:
-            pass
-        else:
-            item.condition = "SP"
-            item.tax = 7
-            item.date_updated = timezone.now()
-            item.save()
-    messages.success(request,'Data update was successfull')
-    return redirect('companies_details')

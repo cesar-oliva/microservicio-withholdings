@@ -14,8 +14,8 @@ def retention_details(request):
 def retention_add(request):
     return add_retention(request)
 @login_required
-def retention_remove(request, number):
-    return remove_retention(request, number)
+def retention_delete(request, number):
+    return delete_retention(request, number)
 @login_required
 def retention_update(request, number):
     return update_retention(request, number)
