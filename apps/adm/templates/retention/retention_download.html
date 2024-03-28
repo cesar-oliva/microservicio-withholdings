@@ -8,8 +8,8 @@
         <form action="{% url 'retention_download' %}" method="POST" enctype="multipart/form-data">{% csrf_token %}
             <div class="form-row d-flex">
                 <div class="col-md-6 mb-6 pe-2 py-4">
-                    <select class="form-select"  aria-label="Default select example">
-                        <option selected>Mes</option>
+                    <select class="form-select" name="month" aria-label="Default select example">
+                        <option selected="selected" disabled>Mes</option>
                         <option value="1">Enero</option>
                         <option value="2">Febrero</option>
                         <option value="3">Marzo</option>
@@ -25,11 +25,11 @@
                     </select>  
                 </div>
                 <div class="col-md-6 mb-6 pe-2 py-4">
-                    <select class="form-select" aria-label="Default select example">
-                        <option selected>Año</option>
-                        <option value="1">2023</option>
-                        <option value="2">2024</option>
-                        <option value="3">2025</option>
+                    <select class="form-select" name="year" aria-label="Default select example">
+                        <option selected="selected" disabled>Año</option>
+                        <option value="2023">2023</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
                     </select>    
                 </div>
             </div>

@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from adm.services.services_retentions import *
+from apps.adm.controller.retention_controller import *
 from django.contrib.auth.decorators import login_required
 
 

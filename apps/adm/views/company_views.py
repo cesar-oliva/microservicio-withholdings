@@ -1,4 +1,4 @@
-from apps.adm.services.services_companies import *
+from apps.adm.controller.company_controller import *
 from django.contrib.auth.decorators import login_required
 
 # Create your views here.
