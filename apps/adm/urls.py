@@ -11,6 +11,7 @@ urlpatterns = [
     path('retention/delete/<int:number>', retention_delete, name='retention_delete'),
     path('retention/add', retention_add, name='retention_add'),
     path('retention/update/<int:number>', retention_update, name='retention_update'),
+    path('retention/download', retention_download, name='retention_download'),
     path('company/details', company_details, name='company_details'),
     path('company/update/<int:cuit>/', company_update, name='company_update'),
     path('company/upload', company_upload_file, name='company_upload'),

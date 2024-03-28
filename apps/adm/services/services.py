@@ -19,3 +19,25 @@ def import_FileFromExcel(file,sheet_name):
     df = pd.read_excel(file,sheet_name)
     values = df.values
     return values
+
+def get_record_value(value,long):
+        long_value = len(value)
+        if long_value == long:
+            return value
+        elif long_value < long:
+            return value.zfill(long)
+        else:
+            return "Ha ocurrido un error, la longitud del dato supera lo permitido"
+        
+def get_record_string(value,long):
+        text = ""
+        long_value = len(value)
+        if long_value == long:
+            return value
+        elif long_value < long:
+            cant = long-long_value
+            for i in range(cant):
+                text = text+" "
+            return value+text
+        else:
+            return "Ha ocurrido un error, la longitud del dato"+value+"supera lo permitido"

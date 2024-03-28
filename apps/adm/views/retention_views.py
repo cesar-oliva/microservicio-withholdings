@@ -23,6 +23,8 @@ def retention_update(request, number):
 def retention_pdf(request, number):
     print(number)
     return render_to_pdf(request, number)
-
+@login_required
+def retention_download(request):
+    return download_retention(request)
 
     

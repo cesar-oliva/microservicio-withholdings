@@ -38,6 +38,7 @@
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb">
     <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'company_details' %}">Proveedores</a></li>
     <li class="breadcrumb-item active" aria-current="page">Retenciones</li>
   </ol>
 </nav>
@@ -47,7 +48,8 @@
     <h1>Retenciones</h1>
   </div>
   <div class="button">
-    <a class="btn btn-outline-primary" href="{% url 'company_details' %}">Agregar Nueva Retencion</a> 
+    <a class="btn btn-outline-success" href="{% url 'company_details' %}">Agregar Nueva Retencion</a> 
+    <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#downloadRetention"><i class="fa-solid fa-download"></i> Descargar Retenciones</button>
   </div>
 </div>
 
@@ -108,6 +110,11 @@
 <!-- Modal delete retention-->
 <div class="modal fade" id="deleteRetention" tabindex="-1" aria-labelledby="deleteRetentionLabel" aria-hidden="true">
   {% include "./retention_delete.html" %}
+</div>
+
+<!-- Modal download retention-->
+<div class="modal fade" id="downloadRetention" tabindex="-1" aria-labelledby="downloadRetentionLabel" aria-hidden="true">
+  {% include "./retention_download.html" %}
 </div>
 
 {% endblock %}

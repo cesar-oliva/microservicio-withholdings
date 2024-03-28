@@ -7,6 +7,11 @@ from django.http import HttpResponse
 from django.template.loader import get_template
 from xhtml2pdf import pisa
 from decimal import Decimal
+import csv
+import os
+from tkinter import filedialog
+
+from apps.adm.services.services import get_record_string, get_record_value
 
 
 
@@ -114,3 +119,83 @@ def render_to_pdf(request, number):
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('retention_details')
     
+def download_retention(request):
+    try:
+        messages.success(request,'Se ha actualizado con exito el compania')
+        return redirect('retention_details')
+    except Exception as e:
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return redirect('retention_details')
+
+def xxx(request):
+    
+    #guardar en escritorio
+    desktop = os.path.expanduser("~/Desktop")
+    file = open(os.path.join(desktop, "DATOS.TXT"), "w")
+    #elegir Ruta de guardado
+    #ruta = filedialog.asksaveasfilename(initialdir = "/",filetypes=[('text file','*.txt')],defaultextension='.txt') # cuadro de dialogo salvar como
+    #file=open(ruta, 'w') 
+
+
+
+    for item in list_datos:
+        if len(item) == 72:
+            file.write(str(item)+"\n")
+        else:
+            print ("Unos de los campos no tiene la longitud esperada")
+            break
+    file.close()
+
+    print("RET PER")
+
+        # datos registrados en la BD para RETPER.TXT
+    ret = [[80,20383473102,"nombre","domicilio",251,"localidad","provincia",'',"codpos"],
+            [80,20282237203,"nombre","domicilio",12,"localidad","provincia",'',"codpos"],
+            [80,30717645800,"nombre","domicilio",1,"localidad","provincia",'',"codpos"],
+            [80,30702355601,"nombre","domicilio",1136,"localidad","provincia",'',"codpos"],
+            [80,30708796065,"nombre","domicilio",12,"localidad","provincia",'',"codpos"],
+            [80,30714450928,"nombre","domicilio",126,"localidad","provincia",'',"codpos"],
+            [80,30707964053,"nombre","domicilio",56,"localidad","provincia",'',"codpos"],
+            [80,30717027821,"nombre","domicilio",756,"localidad","provincia",'',"codpos"],
+            [80,30715422243,"nombre","domicilio",63,"localidad","provincia",'',"codpos"],
+    ]
+
+    # parametros de longitud RETPER.TXT
+
+    long_nombre = 40 
+    long_domic = 40
+    long_num = 5
+    long_local = 15
+    long_prov = 15
+    long_sinus= 11
+    long_codpos = 8
+
+    list_ret = []
+
+    for item in ret:
+        list_ret.append(
+                get_record_value(str(item[0]),long_tipodoc)+
+                get_record_value(str(item[1]),long_doc)+
+                get_record_string(str(item[2]),long_nombre)+
+                get_record_string(str(item[3]),long_domic)+
+                get_record_value(str(item[4]),long_num)+
+                get_record_string(str(item[5]),long_local)+
+                get_record_string(str(item[6]),long_prov)+
+                get_record_string(str(item[7]),long_sinus)+
+                get_record_string(str(item[8]),long_codpos)
+        )
+
+    #guardar en escritorio
+    desktop = os.path.expanduser("~/Desktop")
+    file = open(os.path.join(desktop, "RETPER.TXT"), "w")
+
+    for item in list_ret:
+        if len(item) == 147:
+            file.write(str(item)+"\n")
+        else:
+            print ("Unos de los campos no tiene la longitud esperada")
+            break
+    file.close()
+
+    print("The 'DATA.TXT' and 'RETPER.TXT' file were saved successfully. Look for it on your desktop.")
+
