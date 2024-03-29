@@ -16,12 +16,12 @@ class Retention(models.Model):
 
     number = models.IntegerField(blank=False, null=False, verbose_name='Number')
     date = models.DateField(default=datetime.now, verbose_name='Date')
-    document_type = models.IntegerField(max_length=2, blank=False, default=80)
+    document_type = models.IntegerField(blank=False, default=80)
     cuit = models.ForeignKey(Company,  db_column='cuit', on_delete=models.CASCADE)
-    receipt_type = models.IntegerField(max_length=2, blank=False, default=99)
+    receipt_type = models.IntegerField(blank=False, default=99)
     letter = models.CharField(max_length=1, blank=True, null=True, default='A')
-    place_of_issue = models.IntegerField(max_length=4, blank=False, default=0, verbose_name='Place Of Issue')
-    number_receipt = models.IntegerField(max_length=8, blank=False, default=0, null=False, verbose_name='Number Receipt')
+    place_of_issue = models.IntegerField(blank=False, default=0, verbose_name='Place Of Issue')
+    number_receipt = models.IntegerField(blank=False, default=0, null=False, verbose_name='Number Receipt')
     amount = models.DecimalField(default=0.00, max_digits=15, decimal_places=2, blank=False, null=False, verbose_name='Amount')
     base_calculation = models.DecimalField(default=0.00, max_digits=15, decimal_places=2, blank=False, null=False, verbose_name='Base Calculation')
     tax = models.DecimalField(default=0.00, max_digits=6, decimal_places=3, blank=False, null=False, verbose_name='Tax')
@@ -30,4 +30,8 @@ class Retention(models.Model):
     date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
     status = models.BooleanField(default=True)
     
+    def get_year(self):
+        return self.date.year
     
+    def get_month(self):
+        return self.date.month

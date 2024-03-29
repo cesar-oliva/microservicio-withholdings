@@ -1,4 +1,5 @@
 from io import BytesIO
+from django.conf import settings
 from django.contrib import messages
 from django.shortcuts import redirect, render
 from adm.models.retention import Retention
@@ -7,10 +8,10 @@ from django.http import HttpResponse
 from django.template.loader import get_template
 from xhtml2pdf import pisa
 from decimal import Decimal
-import csv
+import mimetypes
 import os
 from tkinter import filedialog
-
+from pathlib import Path
 from apps.adm.controller.global_controller import get_record_string, get_record_value
 
 
@@ -137,16 +138,8 @@ def download_retention(request):
         if request.method == "POST":
             year =  request.POST.get('year')
             month = request.POST.get('month')
-            list_datos = get_report_retention()
-           
-            #guardar en escritorio
-            #desktop = os.path.expanduser("~/Desktop")
-            desktop = os.path.join(os.path.join(os.environ['USERPROFILE']), 'Desktop')
-            print(desktop)
-            file = open(os.path.join(desktop, "DATOS.TXT"), "w")
-            #elegir Ruta de guardado
-            #ruta = filedialog.asksaveasfilename(initialdir = "/",filetypes=[('text file','*.txt')],defaultextension='.txt') # cuadro de dialogo salvar como
-            #file=open(ruta, 'w')
+            list_datos = get_report_retention(year,month)
+            file = open(os.path.join(settings.MEDIA_ROOT+'/documents/', "DATOS.TXT"), "w")
             for item in list_datos:
                 if len(item) == 72:
                     file.write(str(item)+"\n")
@@ -154,31 +147,38 @@ def download_retention(request):
                     print ("Unos de los campos no tiene la longitud esperada")
                     break
             file.close()
+            response = get_report_datos()
             messages.success(request,"The 'DATA.TXT' and 'RETPER.TXT' file were saved successfully. Look for it on your desktop.")
-            return redirect('retention_details')
+            return response
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('retention_details')
 
-def get_report_retention():
+def get_report_retention(year,month):
     list_datos = []
     #TODO: debo definir el cero a la derecha en los numeros   
     retentions = Retention.objects.filter(status=True)
 
     for item in retentions:
-        list_datos.append(
-                get_record_value(str(item.date),long_fecha)+
-                get_record_value(str(item.document_type),long_tipodoc)+
-                get_record_value(str(item.cuit),long_doc)+
-                get_record_value(str(item.receipt_type),long_tipo_comp)+
-                get_record_value(str(item.letter),long_letra)+
-                get_record_value(str(item.place_of_issue),long_cod_emis)+
-                get_record_value(str(item.number_receipt),long_numero)+
-                get_record_value(str(item.base_calculation),long_base_calc)+
-                get_record_value(str(item.tax),long_porc_alic)+
-                get_record_value(str(item.total_tax),long_mont_ret)
-        )
+        if str(item.date.year) == str(year) and str(item.date.month) ==str(month): 
+            list_datos.append(
+                    get_record_value(str(item.date).replace('-',''),long_fecha)+
+                    get_record_value(str(item.document_type),long_tipodoc)+
+                    get_record_value(str(item.cuit),long_doc)+
+                    get_record_value(str(item.receipt_type),long_tipo_comp)+
+                    get_record_string(str(item.letter),long_letra)+
+                    get_record_value(str(item.place_of_issue),long_cod_emis)+
+                    get_record_value(str(item.number_receipt),long_numero)+
+                    get_record_value(str(item.base_calculation),long_base_calc)+
+                    get_record_value(str(item.tax),long_porc_alic)+
+                    get_record_value(str(item.total_tax),long_mont_ret)     
+            )
     return list_datos
 
     
-
+def get_report_datos():
+    mime_type, _ = mimetypes.guess_type(os.path.join(settings.MEDIA_ROOT+'/documents/DATOS.TXT'))
+    path = open(os.path.join(settings.MEDIA_ROOT+'/documents/DATOS.TXT'), 'r') 
+    response = HttpResponse(path, content_type = mime_type)
+    response['Content-Disposition'] = f"attachment; filename={'DATOS.TXT'}"
+    return response

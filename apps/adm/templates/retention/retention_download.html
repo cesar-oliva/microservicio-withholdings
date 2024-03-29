@@ -6,6 +6,7 @@
       </div>
       <div class="modal-body">
         <form action="{% url 'retention_download' %}" method="POST" enctype="multipart/form-data">{% csrf_token %}
+            <label class="col-md-6">Periodo de Reporte</label>
             <div class="form-row d-flex">
                 <div class="col-md-6 mb-6 pe-2 py-4">
                     <select class="form-select" name="month" aria-label="Default select example">
@@ -35,7 +36,7 @@
             </div>
             <div class="row justify-content-around">
                 <a href="{% url 'retention_details' %}" class="btn btn-outline-danger col-4 ms-4">Cancelar</a>
-                <button type="submit" class="btn btn-outline-success col-4 ms-4">Subir</button>
+                <button type="submit" class="btn btn-outline-success col-4 ms-4">Descargar</button>
             </div>
         </form>
       </div>
