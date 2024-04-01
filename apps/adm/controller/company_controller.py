@@ -1,15 +1,11 @@
 from datetime import date, datetime
 from django.utils import timezone
 from decimal import Decimal
-import decimal
-
 from requests import request
 from adm.models.company import Company
-from tablib import Dataset
 from django.shortcuts import redirect, render
 import pandas as pd
 from django.conf import settings
-from pandas import ExcelWriter
 from django.contrib import messages
 from IPython.display import display
 from tabulate import tabulate
@@ -27,19 +23,18 @@ def details_company(request):
         messages.error(request,'Ha ocurrido un error en detalle %s' % e)
         return redirect('company_details')
 
-def update_company(request,**kwargs):
+def update_company(request, cuit):
     try:
         if request.method == "POST":    
-            cuit =  request.POST.get('cuit')
-            name =  request.POST.get('company')
+            name = request.POST.get('company')
             street = request.POST.get('street')
             number = request.POST.get('number')
-            zip = request.POST.get('zipe')
+            zip = request.POST.get('zip')
             town = request.POST.get('town')
             state = request.POST.get('state')
             condition = request.POST.get('condition')
             tax = Decimal(request.POST.get('tax'))
- 
+            
             company = Company.objects.get(cuit=cuit)
             company.name = name
             company.street = street
@@ -134,14 +129,24 @@ def file_upload(request):
             date_dt = datetime.today().strftime('%m-%Y')
             df.to_csv(settings.MEDIA_ROOT+'/documents/ACREDITAN_'+date_dt+".txt", sep='\t', encoding='ISO-8859-1')
             list = create_list()
-            msj = update_company(list)
+            msj = refresh_company(list)
             messages.success(request,msj)
             print('finish: '+str(timezone.now()))
             return redirect('company_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('company_details')
-    
+
+def delete_company(request, cuit):
+    try:
+        company= Company.objects.get(cuit= cuit)
+        company.status = False
+        company.save()
+        messages.error(request,'Se ha eliminado con exito la empresa %s' % cuit)
+        return redirect('company_details')
+    except Exception as e:
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return redirect('comapny_details') 
                 
 def create_list():
     date_dt = datetime.today().strftime('%m-%Y')
@@ -167,7 +172,7 @@ def search_element(list, cuit):
             finish = flat-1
     return -1
 
-def update_company(list):
+def refresh_company(list):
     try:
         company = Company.objects.all()
         for item in company:
@@ -195,4 +200,3 @@ def update_company(list):
         return 'Data update was successfull'
     except Exception as e:
         return 'An error occurred: %s' % e
-        

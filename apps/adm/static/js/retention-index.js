@@ -40,7 +40,7 @@ $('#tableBody_Retentions').on( 'click', '#btn-modal-update', function () {
     $('#txtAmount').val(amount);
     $('#txtBase').val(base);
     $('#txtTotal').val(total);
-
+    
     var url = './update/'+number
     $('#form_retention').attr('action',url);
     $('#updateRetention').modal('show');
@@ -62,7 +62,10 @@ $("#txtBase").change(function(){
     totalTaxontrol.value = base * (tax/100);
 }); 
 
-$ ('close').click();$('#exampleModal.close');
+$("#btn-dowload").on("click", function(){
+    $("#downloadRetention").modal("hide");
+    $location.reload();
+    });
 
 $('#alert').fadeIn();     
   setTimeout(function() {

@@ -6,7 +6,7 @@
     <div class="modal-body">
       <form action="{% url 'retention_add' %}" id="form_retention" method="POST">{% csrf_token %}
         <div class="form-row py-2 d-flex">
-          <div class="col-md-6 mb-6 pe-2">
+          <div class="col-md-4 mb-4 pe-2">
             <label for="validationCustomUsername">Fecha</label>
             <div class="input-group">
               <div class="input-group-prepend">
@@ -15,7 +15,16 @@
               <input type="date" name ="date" class="form-control" id="txtDate" aria-describedby="inputGroupPrepend2">
             </div>      
           </div>
-          <div class="col-md-6 mb-6 pe-2">
+          <div class="col-md-4 mb-4 pe-2 py-4">
+            <label for="validationCustomUsername">Tipo de Documento</label>
+            <select class="form-select" name="tipodoc" aria-label="Default select example">
+                <option selected="selected" disabled>Tipo</option>
+                <option value="80">Cuit</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+            </select>    
+        </div>
+          <div class="col-md-4 mb-4 pe-2">
             <label for="validationCustomUsername">Cuit</label>
             <div class="input-group">
               <div class="input-group-prepend">
@@ -37,14 +46,23 @@
             </div>      
           </div>
         </div>
-        <div class="form-row d-flex">
-          <div class="col-md-12 mb-6">
+        <div class="form-row py-2 d-flex">
+          <div class="col-md-8 mb-3 pe-2">
             <label for="validationCustomUsername">Domicilio</label>
             <div class="input-group">
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">calle</span>
               </div>
               <input type="text" name ="address" class="form-control" id="txtAddress" aria-describedby="inputGroupPrepend2" required>
+            </div>      
+          </div>
+          <div class="col-md-3 mb-2">
+            <label for="validationCustomUsername">Numero</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="inputGroupPrepend2">#</span>
+              </div>
+              <input type="text" name ="number" class="form-control" id="txtNumber" aria-describedby="inputGroupPrepend2" required>
             </div>      
           </div>
         </div>

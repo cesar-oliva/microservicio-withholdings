@@ -1,5 +1,6 @@
 from django.shortcuts import render
-from apps.adm.controller.retention_controller import *
+from adm.controller.retention_controller import *
+from adm.controller.global_controller import *
 from django.contrib.auth.decorators import login_required
 
 
@@ -25,6 +26,6 @@ def retention_pdf(request, number):
     return render_to_pdf(request, number)
 @login_required
 def retention_download(request):
-    return download_retention(request)
+    return download_reports(request)
 
     

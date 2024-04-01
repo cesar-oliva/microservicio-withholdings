@@ -9,7 +9,7 @@ class Company(models.Model):
         ordering = ['cuit',]
 
     def __str__(self):
-        cadena = str(self.cuit)
+        cadena = (self.cuit)
         return cadena
 
     cuit = models.CharField(primary_key=True, editable=True, max_length=11)

@@ -62,7 +62,7 @@
       <div class="col-6">
       </div>
       <div class="col-6">
-         <h4 align="right">CERTIFICADO No.: <span>0000-0000-{{ item.number }}</span></h4>
+         <h4 align="right">CERTIFICADO No.: <span>0001-{{item.date.year}}-{{ item.number }}</span></h4>
          <h4 align="right">FECHA: <span>{{ item.date }}</span></h4>
       </div>
    </div> 
@@ -85,7 +85,7 @@
    <div class="row">
       <div class="col-9">
          <h5>Impuesto : <span>IMPUESTO A LOS INGRESOS BRUTOS</span></h5>
-         <h5>Comprobante que origina la Retencion : <span al>{{ item.number_receipt }}</span></h5>
+         <h5>Comprobante que origina la Retencion : <span>{{ item.number_receipt }}</span></h5>
          <h5>Monto del comprobante que origina la retencion : $ <span>{{ item.amount }}</span></h5>
          <h5>Base de calculo para la retencion : $ <span>{{ item.base_calculation }}</span></h5>
          <h5>Monto de la retencion : $ <span>{{ item.total_tax }}</span></h5>

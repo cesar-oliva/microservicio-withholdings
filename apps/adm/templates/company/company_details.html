@@ -92,7 +92,7 @@
                   <td class="btn-icon">
                     <button id="btn-modal-create" type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"  data-bs-target="#createRetention"><i class="fa-solid fa-file-invoice-dollar"></i></button>
                     <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateCompany"><i class="fa-solid fa-pencil"></i></button>
-                    <a href="" class='btn btn-sm btn-outline-danger'><i class="fa-solid fa-trash"></i></a>
+                    <a id="btn-modal-delete" class='btn btn-sm btn-outline-danger' data-bs-toggle="modal" data-bs-target="#deleteCompany"><i class="fa-solid fa-trash"></i></a>
                   </td>
               </tr>     
             {% endfor %}
@@ -122,6 +122,11 @@
 <!-- Modal update company-->
 <div class="modal fade" id="updateCompany" tabindex="-1" aria-labelledby="updateCompanyLabel" aria-hidden="true">
   {% include "./company_update.html" %}
+</div>
+
+<!-- Modal delete company-->
+<div class="modal fade" id="deleteCompany" tabindex="-1" aria-labelledby="deleteCompanyLabel" aria-hidden="true">
+  {% include "./company_delete.html" %}
 </div>
 
 <!-- Modal create company-->

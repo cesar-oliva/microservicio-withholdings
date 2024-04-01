@@ -82,15 +82,26 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-update', function () {
     $('#txtUpdateCuit').val(cuit);
     $('#txtUpdateCompany').val(company);
     $('#txtUpdateTax').val(tax);
-    $('#txtUpdateStreet').val(street);
+    $('#txtUpdateStreet').val(street)
     $('#txtUpdateNumber').val(number);
     $('#txtUpdateState').val(state);
     $('#txtUpdateTown').val(town);
     $('#txtUpdateZip').val(zip);
     $('#txtUpdateCondition').val(condition);
+
+    var url = './update/'+`${cuit}`;
+    $('#form_company').attr('action',url);
+    $('#updateCompany').modal('show');
 })
 
-
+/*Get the value of a datatable for delete*/
+$('#tableBody_Companies').on( 'click', '#btn-modal-delete', function () {
+  var cuit= $(this).closest('tr').find('td:eq(0)').text();
+  console.log(cuit)
+  var url = './delete/'+`${cuit}`;
+  $('#btn-delete').attr('href',url);
+  $('#deleteCompany').modal('show');
+})
 
 
 /*Temporizador para alert*/

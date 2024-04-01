@@ -1,5 +1,13 @@
-import requests
+import mimetypes
+import os
+from django.contrib import messages
+import zipfile
+from django.conf import settings
+from django.http import HttpResponse
+from django.shortcuts import redirect, render
 import pandas as pd
+from adm.models.company import Company
+from adm.models.retention import Retention
 
 def generate_request(url, params={}):
     response = requests.get(url, params=params)
@@ -21,7 +29,6 @@ def import_FileFromExcel(file,sheet_name):
     return values
 
 def get_record_value(value,long):
-    print(value)
     long_value = len(value)
     if long_value == long:
         return value
@@ -31,7 +38,6 @@ def get_record_value(value,long):
         return "Ha ocurrido un error, la longitud del dato supera lo permitido"
         
 def get_record_string(value,long):
-    print(value)
     text = ""
     long_value = len(value)
     if long_value == long:
@@ -43,3 +49,125 @@ def get_record_string(value,long):
         return value+text
     else:
         return "Ha ocurrido un error, la longitud del dato"+value+"supera lo permitido"
+     
+def download_reports(request):
+    try:
+        if request.method == "POST":
+            year =  request.POST.get('year')
+            month = request.POST.get('month')
+            get_report_retention(request,year,month)
+            get_report_company(request,year,month)
+            response = get_report_datos()
+            return response
+    except Exception as e:
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return redirect('retention_details')
+    
+    
+def get_report_datos1():
+    mime_type, _ = mimetypes.guess_type(os.path.join(settings.MEDIA_ROOT+'/documents/DATOS.TXT'))
+    path = open(os.path.join(settings.MEDIA_ROOT+'/documents/DATOS.TXT'), 'r') 
+    response = HttpResponse(path, content_type = mime_type)
+    response['Content-Disposition'] = f"attachment; filename={'DATOS.TXT'}"
+    return response
+
+def get_report_datos():
+    README_NAME = os.path.join(settings.MEDIA_ROOT+'/documents/', "DATOS.TXT")
+    ZIPFILE_PATH = os.path.join(settings.MEDIA_ROOT+'/documents/', "report.zip")
+    
+    with zipfile.ZipFile(ZIPFILE_PATH, 'w') as myzip:
+        myzip.write(README_NAME, compress_type=zipfile.ZIP_DEFLATED )
+        
+    response = HttpResponse(content_type='application/zip')
+    response['Content-Disposition'] = 'attachment; filename=report.zip'
+    return response
+
+# parametros de longitud DATOS.TXT
+long_fecha = 8
+long_tipodoc = 2
+long_doc = 11
+long_tipo_comp = 2
+long_letra = 1 
+long_cod_emis = 4
+long_numero = 8
+long_base_calc = 15
+long_porc_alic = 6
+long_mont_ret = 15
+long_total = 72
+###############################
+   
+#construye archivo DATOS.XT
+def get_report_retention(request,year,month):
+    list_retention = []
+    retentions = Retention.objects.filter(status=True)
+    try:
+        #crea DATOS TXT
+        for item in retentions:
+            if str(item.date.year) == str(year) and str(item.date.month)==str(month): 
+                list_retention.append(
+                        get_record_value(str(item.date).replace('-',''),long_fecha)+
+                        get_record_value(str(item.document_type),long_tipodoc)+
+                        get_record_value(str(item.cuit),long_doc)+
+                        get_record_value(str(item.receipt_type),long_tipo_comp)+
+                        get_record_string(str(item.letter),long_letra)+
+                        get_record_value(str(item.place_of_issue),long_cod_emis)+
+                        get_record_value(str(item.number_receipt),long_numero)+
+                        get_record_value(str(item.base_calculation),long_base_calc)+
+                        get_record_value(str(item.tax),long_porc_alic)+
+                        get_record_value(str(item.total_tax),long_mont_ret)     
+                )
+        file = open(os.path.join(settings.MEDIA_ROOT+'/documents/', "DATOS.TXT"), "w")
+        for item in list_retention:
+            if len(item) == 72:
+                file.write(str(item)+"\n")
+            else:
+                messages.error(request,"Unos de los campos no tiene la longitud esperada: [%s]" % item)
+                break
+        file.close()
+    except Exception as e:
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return render('retention_details')
+
+# parametros de longitud RETPER.TXT
+long_nombre = 40 
+long_domic = 40
+long_num = 5
+long_local = 15
+long_prov = 15
+long_sinus= 11
+long_codpos = 8
+########################
+
+#construye archivo RETPER.TXT
+def get_report_company(request,year,month):
+    list_companies = []
+    retentions = Retention.objects.filter(status=True)
+    try:
+        #crea RETPER TXT
+        for item in retentions:
+            if str(item.date.year) == str(year) and str(item.date.month) ==str(month): 
+                company = Company.objects.filter(cuit=item.cuit).values()
+                for diccionary in company:
+                    value = list(diccionary.values())     
+                    list_companies.append(
+                        get_record_value(str(item.document_type),long_tipodoc)+
+                        get_record_value(str(item.cuit),long_doc)+
+                        get_record_string(value[1],long_nombre)+
+                        get_record_string(value[2],long_domic)+
+                        get_record_value(str(value[3]),long_num)+
+                        get_record_string(value[4],long_local)+
+                        get_record_string(value[5],long_prov)+
+                        get_record_string(str("           "),long_sinus)+
+                        get_record_string(str(value[6]),long_codpos)    
+                    )
+        file = open(os.path.join(settings.MEDIA_ROOT+'/documents/', "RETPER.TXT"), "w")
+        for item in list_companies:
+            if len(item) == 147:
+                file.write(str(item)+"\n")
+            else:
+                messages.error(request,"Unos de los campos no tiene la longitud esperada: [%s]" % item)
+                break
+        file.close()
+    except Exception as e:
+        messages.error(request,'Ha ocurrido un error en report company %s' % e)
+        #return render('retention_details')
