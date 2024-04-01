@@ -1,3 +1,4 @@
+import io
 import mimetypes
 import os
 from django.contrib import messages
@@ -6,6 +7,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
 import pandas as pd
+import requests
 from adm.models.company import Company
 from adm.models.retention import Retention
 
@@ -66,20 +68,26 @@ def download_reports(request):
     
 def get_report_datos1():
     mime_type, _ = mimetypes.guess_type(os.path.join(settings.MEDIA_ROOT+'/documents/DATOS.TXT'))
-    path = open(os.path.join(settings.MEDIA_ROOT+'/documents/DATOS.TXT'), 'r') 
+    path = open(os.path.join(settings.MEDIA_ROOT+'/documents/DATOS.txt'), 'r') 
     response = HttpResponse(path, content_type = mime_type)
     response['Content-Disposition'] = f"attachment; filename={'DATOS.TXT'}"
     return response
 
 def get_report_datos():
-    README_NAME = os.path.join(settings.MEDIA_ROOT+'/documents/', "DATOS.TXT")
-    ZIPFILE_PATH = os.path.join(settings.MEDIA_ROOT+'/documents/', "report.zip")
-    
-    with zipfile.ZipFile(ZIPFILE_PATH, 'w') as myzip:
-        myzip.write(README_NAME, compress_type=zipfile.ZIP_DEFLATED )
+    NAME_ZIP = 'report.zip'
+    PATH_DATOS = os.path.join(settings.MEDIA_ROOT+'/documents/', "DATOS.TXT")
+    PATH_RETPER = os.path.join(settings.MEDIA_ROOT+'/documents/', "RETPER.TXT")
+    PATH_ZIP = os.path.join(settings.MEDIA_ROOT+'/documents/',NAME_ZIP)
+    zip_io = io.BytesIO()
+    print(zip_io)
+
+    with zipfile.ZipFile(zip_io, mode='w') as myzip:
+        myzip.write(PATH_DATOS, arcname='DATOS.TXT')
+        myzip.write(PATH_RETPER, arcname='RETPER.TXT') 
         
-    response = HttpResponse(content_type='application/zip')
-    response['Content-Disposition'] = 'attachment; filename=report.zip'
+    response = HttpResponse(zip_io.getvalue(), content_type='application/x-zip-compressed')    
+    response['Content-Disposition'] = 'attachment; filename={}'.format(NAME_ZIP)
+    response['Content-Length'] = zip_io.tell()
     return response
 
 # parametros de longitud DATOS.TXT
