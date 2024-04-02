@@ -18,7 +18,11 @@ def get_companies():
 def details_company(request):
     try:
         companies = Company.objects.filter(status = True)
-        return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today()}) 
+        if companies[0].date_updated.month == datetime.now().month+1:
+            return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today()}) 
+        else:
+            messages.error(request,'Debe actualizar las alicuotas para el mes: %s' % str(datetime.now().month))
+            return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today()})
     except Exception as e:
         messages.error(request,'Ha ocurrido un error en detalle %s' % e)
         return redirect('company_details')
