@@ -39,7 +39,7 @@ def get_record_value(value,long):
     else:
         return "Ha ocurrido un error, la longitud del dato supera lo permitido"
         
-def get_record_string(value,long):
+def get_record_string_after(value,long):
     text = ""
     long_value = len(value)
     if long_value == long:
@@ -49,6 +49,19 @@ def get_record_string(value,long):
         for i in range(cant):
             text = text+" "
         return value+text
+    else:
+        return "Ha ocurrido un error, la longitud del dato"+value+"supera lo permitido"
+    
+def get_record_string_before(value,long):
+    text = ""
+    long_value = len(value)
+    if long_value == long:
+        return value
+    elif long_value < long:
+        cant = long-long_value
+        for i in range(cant):
+            text = " "+text
+        return text+value
     else:
         return "Ha ocurrido un error, la longitud del dato"+value+"supera lo permitido"
      
@@ -64,14 +77,6 @@ def download_reports(request):
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('retention_details')
-    
-    
-def get_report_datos1():
-    mime_type, _ = mimetypes.guess_type(os.path.join(settings.MEDIA_ROOT+'/documents/DATOS.TXT'))
-    path = open(os.path.join(settings.MEDIA_ROOT+'/documents/DATOS.txt'), 'r') 
-    response = HttpResponse(path, content_type = mime_type)
-    response['Content-Disposition'] = f"attachment; filename={'DATOS.TXT'}"
-    return response
 
 def get_report_datos():
     NAME_ZIP = 'report.zip'
@@ -79,7 +84,6 @@ def get_report_datos():
     PATH_RETPER = os.path.join(settings.MEDIA_ROOT+'/documents/', "RETPER.TXT")
     PATH_ZIP = os.path.join(settings.MEDIA_ROOT+'/documents/',NAME_ZIP)
     zip_io = io.BytesIO()
-    print(zip_io)
 
     with zipfile.ZipFile(zip_io, mode='w') as myzip:
         myzip.write(PATH_DATOS, arcname='DATOS.TXT')
@@ -117,7 +121,7 @@ def get_report_retention(request,year,month):
                         get_record_value(str(item.document_type),long_tipodoc)+
                         get_record_value(str(item.cuit),long_doc)+
                         get_record_value(str(item.receipt_type),long_tipo_comp)+
-                        get_record_string(str(item.letter),long_letra)+
+                        get_record_string_after(str(item.letter),long_letra)+
                         get_record_value(str(item.place_of_issue),long_cod_emis)+
                         get_record_value(str(item.number_receipt),long_numero)+
                         get_record_value(str(item.base_calculation),long_base_calc)+
@@ -160,13 +164,13 @@ def get_report_company(request,year,month):
                     list_companies.append(
                         get_record_value(str(item.document_type),long_tipodoc)+
                         get_record_value(str(item.cuit),long_doc)+
-                        get_record_string(value[1],long_nombre)+
-                        get_record_string(value[2],long_domic)+
+                        get_record_string_after(value[1],long_nombre)+
+                        get_record_string_after(value[2],long_domic)+
                         get_record_value(str(value[3]),long_num)+
-                        get_record_string(value[4],long_local)+
-                        get_record_string(value[5],long_prov)+
-                        get_record_string(str("           "),long_sinus)+
-                        get_record_string(str(value[6]),long_codpos)    
+                        get_record_string_after(value[4],long_local)+
+                        get_record_string_after(value[5],long_prov)+
+                        get_record_string_after(str("           "),long_sinus)+
+                        get_record_string_before(str(value[6]),long_codpos)    
                     )
         file = open(os.path.join(settings.MEDIA_ROOT+'/documents/', "RETPER.TXT"), "w")
         for item in list_companies:
