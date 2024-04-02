@@ -62,24 +62,21 @@ def add_company(request):
             town = request.POST.get('town')
             state = request.POST.get('state')
             
-            value = file_find (request,cuit, name)
-            
-            for diccionary in value:
-                item = list(diccionary.values()) 
-              
-                company = Company.objects.create(
-                    cuit = cuit,
-                    name = value[2],
-                    street = street,
-                    number = number,
-                    zip = zip,
-                    town = town,
-                    state = state,
-                    condition = value[3],
-                    tax = value[4],
-                    status = True,
-                    date_updated = timezone.now())
-                company.save() 
+            value = file_find(request,cuit, name)
+
+            company = Company.objects.create(
+                cuit = cuit,
+                name = value['name'],
+                street = street,
+                number = number,
+                zip = zip,
+                town = town,
+                state = state,
+                condition = value['condition'],
+                tax = value['tax'],
+                status = True,
+                date_updated = timezone.now())
+            company.save() 
         messages.success(request,'Se ha creado con exito el compania %s' % cuit)
         return redirect('company_details')
     except Exception as e:
@@ -92,24 +89,28 @@ def file_find(request,cuit, name):
         pos = search_element(list, cuit)
         if pos == 0 or pos >0:
             if str(list[pos][3]) == "-----":
+                tax = Decimal('0.00')
                 context = {
                     'cuit': str(list[pos][0]),
                     'name': str(list[pos][1]),
                     'condition': str(list[pos][2]),
-                    'tax': Decimal('0.00')
+                    'tax': tax
                 }
             else:
+                tax = Decimal(str(list[pos][3]))
                 context = {
                     'cuit': str(list[pos][0]),
                     'name': str(list[pos][1]),
                     'condition': str(list[pos][2]),
-                    'tax': Decimal(str(list[pos][3]))
+                    'tax': tax
                 }
         else:
+            tax = Decimal('7.00')
             context = {
+                    'cuit':cuit,
                     'name':name,
                     'condition': "SP",
-                    'tax': Decimal('7.00')
+                    'tax': tax
                 }
         return(context) 
     except Exception as e:
