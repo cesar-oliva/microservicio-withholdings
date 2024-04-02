@@ -61,59 +61,59 @@ def add_company(request):
             zip = request.POST.get('zip')
             town = request.POST.get('town')
             state = request.POST.get('state')
-            tax = request.POST.get('tax')
-            condition = request.POST.get('condition')
-
-            company = Company.objects.create(
-                cuit = cuit,
-                name = name,
-                street = street,
-                number = number,
-                zip = zip,
-                town = town,
-                state = state,
-                condition = condition,
-                tax = tax,
-                status = True,
-                date_updated = timezone.now())
-            company.save() 
-            messages.success(request,'Se ha creado con exito el compania %s' % cuit)
-            return redirect('company_details')
+            
+            value = file_find (request,cuit, name)
+            
+            for diccionary in value:
+                item = list(diccionary.values()) 
+              
+                company = Company.objects.create(
+                    cuit = cuit,
+                    name = value[2],
+                    street = street,
+                    number = number,
+                    zip = zip,
+                    town = town,
+                    state = state,
+                    condition = value[3],
+                    tax = value[4],
+                    status = True,
+                    date_updated = timezone.now())
+                company.save() 
+        messages.success(request,'Se ha creado con exito el compania %s' % cuit)
+        return redirect('company_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('company_details')
 
-def file_find(request):
-    try:
-        if request.method == "GET":    
-            cuit =  request.GET.get('cuit',None)
-            list = create_list()
-            pos = search_element(list, cuit)
-            if pos == 0 or pos >0:
-                if str(list[pos][3]) == "-----":
-                    context = {
-                        'cuit': str(list[pos][0]),
-                        'name': str(list[pos][1]),
-                        'condition': str(list[pos][2]),
-                        'tax': Decimal('0.00')
-                    }
-                else:
-                    context = {
-                        'cuit': str(list[pos][0]),
-                        'name': str(list[pos][1]),
-                        'condition': str(list[pos][2]),
-                        'tax': Decimal(str(list[pos][3]))
-                    }
+def file_find(request,cuit, name):
+    try: 
+        list = create_list()
+        pos = search_element(list, cuit)
+        if pos == 0 or pos >0:
+            if str(list[pos][3]) == "-----":
+                context = {
+                    'cuit': str(list[pos][0]),
+                    'name': str(list[pos][1]),
+                    'condition': str(list[pos][2]),
+                    'tax': Decimal('0.00')
+                }
             else:
                 context = {
-                        'condition': "SP",
-                        'tax': Decimal('7.00')
-                    }
-        messages.success(request,'Lo he encontrado..!!')
-        return(request,context) 
+                    'cuit': str(list[pos][0]),
+                    'name': str(list[pos][1]),
+                    'condition': str(list[pos][2]),
+                    'tax': Decimal(str(list[pos][3]))
+                }
+        else:
+            context = {
+                    'name':name,
+                    'condition': "SP",
+                    'tax': Decimal('7.00')
+                }
+        return(context) 
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('company_details')
 
 def file_upload(request):
     try:
@@ -124,10 +124,12 @@ def file_upload(request):
                 messages.error(request,'wrong format')    
                 return redirect('company_details')
             #abrir el archivo, inciiar en la 4 fila
-            df = pd.read_csv(new_company, header=4,delimiter=";", encoding='ISO-8859-1')
+            df = pd.read_csv(new_company, header=4,delimiter='\t', encoding='ISO-8859-1',index_col=None)
+
+            print(df)
             # asignar nombre al nuevo archivo de Excel
             date_dt = datetime.today().strftime('%m-%Y')
-            df.to_csv(settings.MEDIA_ROOT+'/documents/ACREDITAN_'+date_dt+".txt", sep='\t', encoding='ISO-8859-1')
+            df.to_csv(settings.MEDIA_ROOT+'/documents/ACREDITAN_'+date_dt+".txt", sep='\t', encoding='ISO-8859-1', index=False)
             list = create_list()
             msj = refresh_company(list)
             messages.success(request,msj)
@@ -155,7 +157,10 @@ def create_list():
     list = []
     for index, row in df.iterrows():
         list.append((str(row[0][0:11]),str(row[0][40:191]).strip(),str(row[0][16:18]),str(row[0][192:198]).strip()))
-    #ordeno la lista por el primer campo [0]   
+    #ordeno la lista por el primer campo [0] 
+    
+    
+      
     return sorted(list, key=lambda lis:lis[0]) 
 
 def search_element(list, cuit):
@@ -176,7 +181,9 @@ def refresh_company(list):
     try:
         company = Company.objects.all()
         for item in company:
+
             pos = search_element(list, item.cuit)
+            print('post'+ str(pos))
             if pos == 0 or pos >0:
                 if str(list[pos][3]) == "-----":
                     item.cuit = str(list[pos][0])
