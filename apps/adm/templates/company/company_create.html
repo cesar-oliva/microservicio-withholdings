@@ -6,7 +6,19 @@
     <div class="modal-body">
       <form action="{% url 'company_add' %}" id="form_company" method="POST">{% csrf_token %}
         <div class="form-row d-flex">
-          <div class="col-md-4 mb-4 pe-2">
+          <div class="col-md-3 mb-3 pe-2">
+            <label for="validationCustomUsername">Tipo de Documento</label>
+            <select class="form-select" name="document_type" aria-label="Default select example">
+                <option disabled>Tipo</option>
+                <option value="80" selected="selected">CUIT</option>
+                <option value="87">CDI</option>
+                <option value="91">CI EXTRANJERA</option>
+                <option value="94">PASAPORTE</option>
+                <option value="96">DNI</option>
+                <option value="99">OTRO</option>
+            </select>     
+          </div>
+          <div class="col-md-3 mb-3 pe-2">
             <label for="validationCustomUsername">Cuit</label>
             <div class="input-group">
               <div class="input-group-prepend">
@@ -15,7 +27,7 @@
               <input type="text" name ="cuit" class="form-control" id="txtCuit" values={{ context.cuit}} aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required>
             </div>      
           </div>
-          <div class="col-md-8 mb-8">
+          <div class="col-md-6 mb-6">
             <label for="validationCustomUsername">Razon Social</label>
             <div class="input-group">
               <div class="input-group-prepend">

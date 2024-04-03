@@ -11,7 +11,7 @@ class Company(models.Model):
     def __str__(self):
         cadena = (self.cuit)
         return cadena
-
+    
     cuit = models.CharField(primary_key=True, editable=True, max_length=11)
     name = models.CharField(max_length=190,blank=False, null=False, verbose_name='Name Company')
     street = models.CharField(max_length=40,blank=False, null=False, verbose_name='Street')

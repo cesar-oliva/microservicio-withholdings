@@ -46,14 +46,29 @@ def add_retention(request):
             date =  request.POST.get('date')
             number = next_retention()
             cuit = Company.objects.get(cuit = request.POST.get('cuit'))
+            document_type = request.POST.get('document_type')
+            receipt_type = request.POST.get('receipt_type')
+            letter = request.POST.get('letter')
+            place_of_issue = request.POST.get('place_of_issue')
             tax = Decimal(request.POST.get('tax'))
-            number_receipt = request.POST.get('receipt')
+            number_receipt = request.POST.get('number_receipt')
             amount = request.POST.get('amount')
             base_calculation = request.POST.get('base')
             total_tax = request.POST.get('total')
-
+            
             retention =  Retention.objects.create(
-                date=date, number=number, cuit=cuit, tax=tax, number_receipt=number_receipt, amount=amount,base_calculation=base_calculation , total_tax=total_tax)
+                date=date, 
+                number=number, 
+                cuit=cuit, 
+                document_type = document_type, 
+                receipt_type = receipt_type, 
+                letter = letter,
+                place_of_issue = place_of_issue,
+                tax=tax, 
+                number_receipt=number_receipt, 
+                amount=amount,
+                base_calculation=base_calculation, 
+                total_tax=total_tax)
             retention.save()
             messages.success(request,'Se ha generado con exito la retencion %s' % number)
             return redirect('retention_details')
