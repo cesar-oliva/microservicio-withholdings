@@ -22,5 +22,16 @@ class RetentionAdmin(ImportExportModelAdmin):
     list_filter = ('cuit',) # filtro de muestra1
     list_per_page = 10 # numero de item por pagina
     exclude = ('date_creation','date_updated') #excluye los campos en el formulario admin
+class UserAdmin(admin.ModelAdmin):
+    list_display = (
+        'id', 'first_name', 'last_name', 'email',
+        'is_staff', 'role', 'user_in_charge'
+    )
 
+    @admin.display(ordering='last_name', description='Role')
+    def role(self, obj):
+        return obj.profile.role
 
+    @admin.display(ordering='last_name', description='Ejecutivo a Cargo')
+    def user_in_charge(self, obj):
+        return obj.profile.user_in_charge
