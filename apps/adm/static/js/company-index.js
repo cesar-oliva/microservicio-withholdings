@@ -12,11 +12,10 @@ const dataTableOptions = {
 };
 
 /*Datatable initialization*/
-$('#datatable-Companies').DataTable({
+$('#datatable_Companies').DataTable({
     dataTableOptions,
-    "language": {
-        "url": "//cdn.datatables.net/plug-ins/1.10.15/i18n/Spanish.json"
-      },
+    responsive: true,
+ 
 });
 
 /*var dt = $('#datatable-Companies').DataTable()

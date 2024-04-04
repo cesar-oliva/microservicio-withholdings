@@ -7,13 +7,18 @@
 <!-- Custom styles for this template -->
 {% block css %}
 <link rel="stylesheet" type="text/css" href="{% static 'css/adm-company.css' %}">
-<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.3/css/dataTables.bootstrap5.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/3.0.1/css/responsive.bootstrap5.css">
 {% endblock %}
 
  <!-- Custom js for this template -->
 {% block js %}
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.3/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/2.0.3/js/dataTables.bootstrap5.js"></script>
+<script src="https://cdn.datatables.net/responsive/3.0.1/js/dataTables.responsive.js"></script>
+<script src="https://cdn.datatables.net/responsive/3.0.1/js/responsive.bootstrap5.js"></script>
 <script src="{% static 'js/company-index.js' %}"></script>
 {% endblock %} 
 
@@ -46,7 +51,7 @@
 
 <div class="d-flex flex-row justify-content-between">
   <div class="title">
-    <h1>Empresas</h1>
+    <h1>Proveedores</h1>
   </div>
   <div class="button">
     <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#addCompany"><i class="fa-solid fa-add"></i> Agregar Proveedor</button>
@@ -60,7 +65,7 @@
     <div class="card">
       <div class="card-body">
         <div class="table-responsive">
-          <table id="datatable-Companies" class="table table-striped">
+          <table id="datatable_Companies" class="table table-striped nowrap" style="width:100%">
             <thead>
               <tr>
                 <th class="centered">Cuit</th>
@@ -83,8 +88,8 @@
                   <td class="td-item">{{ item.name }}</td>
                   <td class="td-item">{{ item.street }}</td>
                   <td class="td-item">{{ item.number }}</td>
-                  <td class="td-item">{{ item.state }}</td>
                   <td class="td-item">{{ item.town }}</td>
+                  <td class="td-item">{{ item.state }}</td>
                   <td class="td-item">{{ item.zip }}</td>
                   <td class="td-item">{{ item.tax }}</td>
                   <td class="td-item">{{ item.condition }}</td>
