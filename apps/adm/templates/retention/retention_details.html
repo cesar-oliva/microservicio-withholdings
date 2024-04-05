@@ -5,14 +5,23 @@
 
 <!-- Custom styles for this template -->
 {% block css %}
-<link rel="stylesheet" type="text/css" href="{% static 'css/adm-retention.css' %}">
-<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+<link rel="stylesheet" type="text/css" href="{% static 'css/adm-company.css' %}">
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.3/css/dataTables.bootstrap5.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/3.0.1/css/responsive.bootstrap5.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/3.0.1/css/buttons.bootstrap5.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/select/2.0.0/css/select.bootstrap5.css">
 {% endblock %}
 
  <!-- Custom js for this template -->
 {% block js %}
-<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.3/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/2.0.3/js/dataTables.bootstrap5.js"></script>
+<script src="https://cdn.datatables.net/responsive/3.0.1/js/dataTables.responsive.js"></script>
+<script src="https://cdn.datatables.net/responsive/3.0.1/js/responsive.bootstrap5.js"></script>
+<script src="https://cdn.datatables.net/select/2.0.0/js/dataTables.select.js"></script>
+<script src="https://cdn.datatables.net/select/2.0.0/js/select.bootstrap5.js"></script>
 <script src="{% static 'js/retention-index.js' %}"></script>
 {% endblock %} 
 
@@ -58,7 +67,7 @@
     <div class="card col py-2">
         <div class="card-body">
           <div class="table-responsive">
-            <table id="datatable-retentions" class="table table-striped">
+            <table id="datatable_retentions" class="table table-striped nowrap" style="width:100%">
               <thead>
                 <tr>
                   <th class="centered">#</th>
@@ -86,8 +95,8 @@
                     <td class="td-item">{{ item.base_calculation}}</td>
                     <td class="td-item">{{ item.total_tax}}</td>
                     <td class="btn-icon">
+                        <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" class='btn btn-sm btn-outline-info'><i class="fa-solid fa-file-pdf"></i></a>
                         <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateRetention"><i class="fa-solid fa-pencil"></i></button>
-                        <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" class='btn btn-sm btn-outline-secondary'><i class="fa-solid fa-file-pdf"></i></a>
                         <a id="btn-modal-delete" class='btn btn-sm btn-outline-danger' data-bs-toggle="modal" data-bs-target="#deleteRetention"><i class="fa-solid fa-trash"></i></a>
                     </td>
                 </tr>

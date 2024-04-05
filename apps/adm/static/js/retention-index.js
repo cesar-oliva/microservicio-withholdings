@@ -5,6 +5,7 @@ const dataTableOptions = {
          {className: "centered", targets: [0,1,2,3,4,5]},
          {orderable: false, targets: [0]},
          {searchable: false, targets: [0,1]},
+         {visible: false, targets: [2]},
      ],
      pageLength: 10,
      destroy: true,
@@ -12,11 +13,35 @@ const dataTableOptions = {
  };
  
  /*Datatable initialization*/
- $('#datatable-retentions').DataTable({dataTableOptions,
-     "language": {
-         "url": "//cdn.datatables.net/plug-ins/1.10.15/i18n/Spanish.json"
-       },
-     "order": [[0,"desc"]],
+ $('#datatable_retentions').DataTable({
+    dataTableOptions,
+    select: true,
+    responsive: true,
+    columnDefs: [
+        { responsivePriority: 1, targets: 0 },
+        { responsivePriority: 2, targets: -1 }
+    ],
+    order: [[0,"desc"]],
+    language: {
+        "decimal": "",
+        "emptyTable": "No hay información",
+        "info": "Mostrando _START_ a _END_ de _TOTAL_ Entradas",
+        "infoEmpty": "Mostrando 0 to 0 of 0 Entradas",
+        "infoFiltered": "(Filtrado de _MAX_ total entradas)",
+        "infoPostFix": "",
+        "thousands": ",",
+        "lengthMenu": "Mostrar _MENU_ Entradas",
+        "loadingRecords": "Cargando...",
+        "processing": "Procesando...",
+        "search": "Buscar:",
+        "zeroRecords": "Sin resultados encontrados",
+        "paginate": {
+            "first": "Primero",
+            "last": "Ultimo",
+            "next": "Siguiente",
+            "previous": "Anterior"
+        }
+      },
  });
  
 /*Get the value of a datatable for update*/
