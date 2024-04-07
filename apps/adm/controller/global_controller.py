@@ -167,8 +167,8 @@ def get_report_company(request,year,month):
                         get_record_string_after(value[1],long_nombre)+
                         get_record_string_after(value[2],long_domic)+
                         get_record_value(str(value[3]),long_num)+
-                        get_record_string_after(value[4],long_local)+
-                        get_record_string_after(value[5],long_prov)+
+                        get_record_string_after(value[5],long_local)+
+                        get_record_string_after(value[4],long_prov)+
                         get_record_string_after(str("           "),long_sinus)+
                         get_record_string_before(str(value[6]),long_codpos)    
                     )

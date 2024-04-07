@@ -43,25 +43,18 @@ $('#datatable_Companies').DataTable({
     },
 });
 
-/*var dt = $('#datatable-Companies').DataTable()
-  dt.columns([2,3,4,5,6]).visible(false);*/
-
-/*Place the date on imput date*/
-var dateControl = document.querySelector('#txtDate');
-fecha = new Date();
-dateControl.value = fecha.getFullYear() + "-" + ("0" + (fecha.getMonth() + 1)).slice(-2) + "-" + fecha.getDate();
 
 /*Calculate the tax when adding the base*/
 $("#txtBase").change(function(){
-    var totalTaxontrol = document.querySelector('#txtTotal');
-    var base =  parseFloat(document.getElementById("txtBase").value);
+    var totalTaxcontrol = document.querySelector('#txtTotal');
+    var base =  parseFloat(document.getElementById("txtBase").value.replace(",","").replace(",","").replace(",",""));
     var tax =  parseFloat(document.getElementById("txtTax").value);
-    totalTaxontrol.value = base * (tax/100);
+    totalTaxcontrol.value = (base * (tax/100)).toFixed(2).toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
 }); 
 
 /* colocar la fecha en imput date*/
 window.onload = function(){
-    var fecha = new Date(); //Fecha actual
+    var fecha = new Date(); //Fecha actu
     var mes = fecha.getMonth()+1; //obteniendo mes
     var dia = fecha.getDate(); //obteniendo dia
     var ano = fecha.getFullYear(); //obteniendo año
@@ -98,8 +91,8 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-update', function () {
     var tax = $(this).closest('tr').find('td:eq(7)').text();
     var street = $(this).closest('tr').find('td:eq(2)').text();
     var number = $(this).closest('tr').find('td:eq(3)').text();
-    var state = $(this).closest('tr').find('td:eq(4)').text();
-    var town = $(this).closest('tr').find('td:eq(5)').text();
+    var town = $(this).closest('tr').find('td:eq(4)').text();
+    var state = $(this).closest('tr').find('td:eq(5)').text();
     var zip = $(this).closest('tr').find('td:eq(6)').text();
     var condition = $(this).closest('tr').find('td:eq(8)').text();
 
@@ -134,4 +127,24 @@ $('#alert').fadeIn();
        $("#alert").fadeOut();           
   },6000);
 
+$("#txtAmount").on({
+  "focus": function(event) {
+      $(event.target).select();
+  },
+  "keyup": function(event) {
+      $(event.target).val(function(index, value) {
+      return value.toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
+      });
+  }
+  });
 
+$("#txtBase").on({
+  "focus": function(event) {
+      $(event.target).select();
+  },
+  "keyup": function(event) {
+      $(event.target).val(function(index, value) {
+      return value.toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
+      });
+  }
+  });

@@ -17,9 +17,9 @@ def update_retention(request, number):
             tax = Decimal(request.POST.get('tax'))
             
             number_receipt = request.POST.get('receipt')
-            amount = request.POST.get('amount')
-            base_calculation = request.POST.get('base')
-            total_tax = request.POST.get('total')
+            amount = Decimal(float(request.POST.get('amount').replace(",","").replace(",","").replace(",","")));           
+            base_calculation = Decimal(float(request.POST.get('base').replace(",","").replace(",","").replace(",","")))
+            total_tax = Decimal(float(request.POST.get('total').replace(",","").replace(",","").replace(",","")))
  
             retention = Retention.objects.get(number=number)
             retention.cuit = cuit
@@ -52,9 +52,9 @@ def add_retention(request):
             place_of_issue = request.POST.get('place_of_issue')
             tax = Decimal(request.POST.get('tax'))
             number_receipt = request.POST.get('number_receipt')
-            amount = request.POST.get('amount')
-            base_calculation = request.POST.get('base')
-            total_tax = request.POST.get('total')
+            amount = Decimal(float(request.POST.get('amount').replace(",","").replace(",","").replace(",","")));           
+            base_calculation = Decimal(float(request.POST.get('base').replace(",","").replace(",","").replace(",","")))
+            total_tax = Decimal(float(request.POST.get('total').replace(",","").replace(",","").replace(",","")))
             
             retention =  Retention.objects.create(
                 date=date, 

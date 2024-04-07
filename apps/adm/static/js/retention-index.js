@@ -56,18 +56,18 @@ $('#tableBody_Retentions').on( 'click', '#btn-modal-update', function () {
     var base = $(this).closest('tr').find('td:eq(7)').text();
     var total = $(this).closest('tr').find('td:eq(8)').text();
 
-    $('#txtDate').val(date);
-    $('#txtNumber').val(number);
-    $('#txtCuit').val(cuit);
-    $('#txtCompany').val(name);
-    $('#txtTax').val(tax);
-    $('#txtReceipt').val(receipt);
-    $('#txtAmount').val(amount);
-    $('#txtBase').val(base);
-    $('#txtTotal').val(total);
+    $('#txtUpdateDate').val(date);
+    $('#txtUpdateNumber').val(number);
+    $('#txtUpdateCuit').val(cuit);
+    $('#txtUpdateCompany').val(name);
+    $('#txtUpdateTax').val(tax);
+    $('#txtUpdateReceipt').val(receipt);
+    $('#txtUpdateAmount').val(amount);
+    $('#txtUpdateBase').val(base);
+    $('#txtUpdateTotal').val(total);
     
     var url = './update/'+number
-    $('#form_retention').attr('action',url);
+    $('#form_retention_update').attr('action',url);
     $('#updateRetention').modal('show');
 })
 
@@ -80,22 +80,36 @@ $('#tableBody_Retentions').on( 'click', '#btn-modal-delete', function () {
 })
 
 /*Calculate the tax when adding the base*/
-$("#txtBase").change(function(){
-    var totalTaxontrol = document.querySelector('#txtTotal');
-    var base =  parseFloat(document.getElementById("txtBase").value);
-    var tax =  parseFloat(document.getElementById("txtTax").value);
-    totalTaxontrol.value = base * (tax/100);
+$("#txtUpdateBase").change(function(){
+    var totalTaxcontrol = document.querySelector('#txtUpdateTotal');
+    var base =  parseFloat(document.getElementById("txtUpdateBase").value.replace(",","").replace(",","").replace(",",""));
+    var tax =  parseFloat(document.getElementById("txtUpdateTax").value);
+    totalTaxcontrol.value = (base * (tax/100)).toFixed(2).toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
 }); 
-
-$("#btn-dowload").on("click", function(){
-    $("#downloadRetention").modal("hide");
-    $location.reload();
-    });
 
 $('#alert').fadeIn();     
   setTimeout(function() {
        $("#alert").fadeOut();           
   },6000);
 
-
-
+  $("#txtUpdateAmount").on({
+    "focus": function(event) {
+        $(event.target).select();
+    },
+    "keyup": function(event) {
+        $(event.target).val(function(index, value) {
+        return value.toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
+        });
+    }
+    });
+  
+  $("#txtUpdateBase").on({
+    "focus": function(event) {
+        $(event.target).select();
+    },
+    "keyup": function(event) {
+        $(event.target).val(function(index, value) {
+        return value.toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
+        });
+    }
+    });
