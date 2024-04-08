@@ -92,24 +92,24 @@ $('#alert').fadeIn();
        $("#alert").fadeOut();           
   },6000);
 
-  $("#txtUpdateAmount").on({
-    "focus": function(event) {
-        $(event.target).select();
-    },
-    "keyup": function(event) {
-        $(event.target).val(function(index, value) {
-        return value.toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
-        });
-    }
+$("#txtUpdateAmount").on({
+"focus": function(event) {
+    $(event.target).select();
+},
+"keyup": function(event) {
+    $(event.target).val(function(index, value) {
+    return value.toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
     });
-  
-  $("#txtUpdateBase").on({
-    "focus": function(event) {
-        $(event.target).select();
-    },
-    "keyup": function(event) {
-        $(event.target).val(function(index, value) {
-        return value.toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
-        });
-    }
+}
+});
+
+$("#txtUpdateBase").on({
+"focus": function(event) {
+    $(event.target).select();
+},
+"keyup": function(event) {
+    $(event.target).val(function(index, value) {
+    return value.toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
     });
+}
+});
