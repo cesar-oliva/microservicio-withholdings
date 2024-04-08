@@ -12,12 +12,12 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">dd/mm/aa</span>
               </div>
-              <input type="date" name ="date" class="form-control" id="txtDate" aria-describedby="inputGroupPrepend2">
+              <input type="date" name ="date" class="form-control" id="txtDate" aria-describedby="inputGroupPrepend2" disabled >
             </div>      
           </div>
           <div class="col-md-4 mb-4 pe-2">
             <label for="validationCustomUsername">Tipo de Documento</label>
-            <select class="form-select" name="document_type" aria-label="Default select example">
+            <select class="form-select" name="document_type" aria-label="Default select example" disabled>
                 <option disabled>Tipo</option>
                 <option value="80" selected="selected">CUIT</option>
                 <option value="87">CDI</option>
@@ -33,7 +33,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">#</span>
               </div>
-              <input type="text" name ="cuit" class="form-control" id="txtCuit" aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required>
+              <input type="text" name ="cuit" class="form-control" id="txtCuit" aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required disabled>
             </div>      
           </div>
         </div>
@@ -56,7 +56,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">calle</span>
               </div>
-              <input type="text" name ="address" class="form-control" id="txtAddress" aria-describedby="inputGroupPrepend2" required>
+              <input type="text" name ="address" class="form-control" id="txtAddress" aria-describedby="inputGroupPrepend2" required disabled>
             </div>      
           </div>
           <div class="col-md-3 mb-3 pe-2">
@@ -65,7 +65,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">#</span>
               </div>
-              <input type="text" name ="number" class="form-control" id="txtNumber" aria-describedby="inputGroupPrepend2" required>
+              <input type="text" name ="number" class="form-control" id="txtNumber" aria-describedby="inputGroupPrepend2" required disabled>
             </div>      
           </div>
           <div class="col-md-3 mb-3 pe-2">
@@ -74,7 +74,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">%</span>
               </div>
-              <input type="text" name ="tax" maxlength="6" class="form-control" id="txtTax" aria-describedby="inputGroupPrepend2">
+              <input type="text" name ="tax" maxlength="6" class="form-control" id="txtTax" aria-describedby="inputGroupPrepend2" disabled>
             </div>  
           </div>
         </div>
@@ -82,7 +82,7 @@
         <div class="form-row d-flex">
           <div class="col-md-4 mb-4 pe-2">
             <label for="validationCustomUsername">Tipo de Comprobante</label>
-            <select class="form-select" name="receipt_type" aria-label="Default select example">
+            <select class="form-select" name="receipt_type" aria-label="Default select example" disabled>
                 <option disabled>Tipo</option>
                 <option value="99" selected="selected">OTROS COMPROBANTES</option>
                 <option value="01">FACTURA A</option>
@@ -92,7 +92,7 @@
           </div>
           <div class="col-md-4 mb-4 pe-2">
             <label for="validationCustomUsername">Letra</label>
-            <select class="form-select" name="letter" aria-label="Default select example">
+            <select class="form-select" name="letter" aria-label="Default select example" disabled>
                 <option disabled>Tipo</option>
                 <option value="A" selected="selected">A</option>
                 <option value="B">B</option>
@@ -106,7 +106,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">#</span>
               </div>
-              <input type="number" name ="place_of_issue" value="0001",minlength="4" maxlength="4" class="form-control" id="txtPlace" aria-describedby="inputGroupPrepend2" required>
+              <input type="number" name ="place_of_issue" value="0001",minlength="4" maxlength="4" class="form-control" id="txtPlace" aria-describedby="inputGroupPrepend2" required  disabled>
             </div>      
           </div>
         </div>
