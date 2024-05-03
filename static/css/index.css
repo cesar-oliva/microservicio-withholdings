@@ -7,10 +7,8 @@
 }
     
 .navbar{
-    background-color: #00AF41;
-}
-.navbar-brand{
-    margin-left: 10px;
+    background-color: var(--bg-color-green);
+    height: 84px;
 }
 
 .column {
@@ -22,3 +20,14 @@
       width: 50%;
     }
   }
+
+.navbar img{
+  width: 75px;
+  height: 75px;
+}
+
+.navbar span{
+  font-size: 18px;
+  color: white;
+  font-weight: bold;
+}

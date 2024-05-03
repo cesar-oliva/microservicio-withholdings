@@ -1,15 +1,14 @@
 
 /*Datatable parameters*/
 const dataTableOptions = {
-     columnDefs: [
+    columnDefs: [
          {className: "centered", targets: [0,1,2,3,4,5]},
          {orderable: false, targets: [0]},
          {searchable: false, targets: [0,1]},
          {visible: false, targets: [2]},
-     ],
-     pageLength: 10,
-     destroy: true,
-
+    ],
+    pageLength: 10,
+    destroy: true,
  };
  
  /*Datatable initialization*/

@@ -1,6 +1,10 @@
 <nav class="navbar">
+  {% load static  %}
   <div class="container-fluid">
-    <a class="navbar-brand">LUBRE SRL</a>
-    <a href="{% url 'logout' %}"> Cerrar Sesion</a>
+    <div>
+      <img alt="company logo"src="{% static './assets/image/ypfAgro.png' %}"/>
+       <a class="navbar-brand"><span>LUBRE SRL</span></a>
+    </div>
+    <a href="{% url 'logout' %}"> <i class="fa-regular fa-right-from-bracket fa-xl style="color: #74C0FC;"></i></a>
   </div>
 </nav>
