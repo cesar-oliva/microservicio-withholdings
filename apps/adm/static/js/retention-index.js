@@ -73,6 +73,7 @@ $('#tableBody_Retentions').on( 'click', '#btn-modal-update', function () {
 /*Get the value of a datatable for delete*/
 $('#tableBody_Retentions').on( 'click', '#btn-modal-delete', function () {
     var number = $(this).closest('tr').find('td:eq(0)').text();
+    document.querySelector('#modal-message').innerHTML = `Estas seguro que quiere eliminar la retencion: ${number} ?`
     var url = './delete/'+number
     $('#btn-delete').attr('href',url);
     $('#deleteRetention').modal('show');

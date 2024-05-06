@@ -2,6 +2,8 @@ from django.urls import path
 from adm.views.company_views import *
 from adm.views.retention_views import *
 from adm.views.home_views import *
+from adm.views.handler404_views import *
+
 
 
 urlpatterns = [
@@ -19,4 +21,6 @@ urlpatterns = [
     path('company/add',company_add, name='company_add'),
     path('company/find',company_find_file, name='company_find'),
 ]
- 
+
+handler404 = handler404
+handler500 = handler500

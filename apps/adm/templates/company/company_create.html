@@ -8,14 +8,14 @@
         <div class="form-row d-flex">
           <div class="col-md-3 mb-3 pe-2">
             <label for="validationCustomUsername">Tipo de Documento</label>
-            <select class="form-select" name="document_type" aria-label="Default select example">
+            <select class="form-select" name="document_type" aria-label="Default select example" id="txtNewSelectDoc">
                 <option disabled>Tipo</option>
                 <option value="80" selected="selected">CUIT</option>
-                <option value="87">CDI</option>
-                <option value="91">CI EXTRANJERA</option>
-                <option value="94">PASAPORTE</option>
-                <option value="96">DNI</option>
-                <option value="99">OTRO</option>
+                <option value="87" disabled>CDI</option>
+                <option value="91" disabled>CI EXTRANJERA</option>
+                <option value="94" disabled>PASAPORTE</option>
+                <option value="96" disabled>DNI</option>
+                <option value="99" disabled>OTRO</option>
             </select>     
           </div>
           <div class="col-md-3 mb-3 pe-2">
@@ -24,7 +24,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">#</span>
               </div>
-              <input type="text" name ="cuit" maxlength="11" class="form-control" id="txtCuit" values={{ context.cuit}} aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required>
+              <input type="text" name ="cuit" maxlength="11" class="form-control" id="txtNewCuit" values={{ context.cuit}} aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required>
             </div>      
           </div>
           <div class="col-md-6 mb-6">
@@ -33,7 +33,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
               </div>
-              <input type="text" name ="company" maxlength="40" class="form-control" id="txtCompany" aria-describedby="inputGroupPrepend2">
+              <input type="text" name ="company" maxlength="40" class="form-control" id="txtNewCompany" aria-describedby="inputGroupPrepend2">
             </div>      
           </div>
         </div>
@@ -44,7 +44,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">calle</span>
               </div>
-              <input type="text" name ="street" maxlength="40" class="form-control" id="txtStreet" aria-describedby="inputGroupPrepend2" required>
+              <input type="text" name ="street" maxlength="40" class="form-control" id="txtNewStreet" aria-describedby="inputGroupPrepend2" required>
             </div>      
           </div>
           <div class="col-md-3 mb-3 pe-2">
@@ -53,7 +53,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">#</span>
               </div>
-              <input type="text" name ="number" maxlength="5" class="form-control" id="txtNumber" aria-describedby="inputGroupPrepend2" required>
+              <input type="text" name ="number" maxlength="5" class="form-control" id="txtNewNumber" aria-describedby="inputGroupPrepend2" required>
             </div>      
           </div>
           <div class="col-md-3 mb-3">
@@ -62,7 +62,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">#</span>
               </div>
-              <input type="text" name ="zip" maxlength="8" class="form-control" id="txtZip" aria-describedby="inputGroupPrepend2" required>
+              <input type="text" name ="zip" maxlength="8" class="form-control" id="txtNewZip" aria-describedby="inputGroupPrepend2" required>
             </div>      
           </div>
         </div>
@@ -73,7 +73,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
               </div>
-              <input type="text" name ="town" maxlength="15" class="form-control" id="txtTown" aria-describedby="inputGroupPrepend2" required>
+              <input type="text" name ="town" maxlength="15" class="form-control" id="txtNewTown" aria-describedby="inputGroupPrepend2" required>
             </div>      
           </div>
           <div class="col-md-6 mb-6">
@@ -82,7 +82,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
               </div>
-              <input type="text" name ="state" maxlength="15" class="form-control" id="txtState" aria-describedby="inputGroupPrepend2" required>
+              <input type="text" name ="state" maxlength="15" class="form-control" id="txtNewState" aria-describedby="inputGroupPrepend2" required>
             </div>      
           </div>
         </div>

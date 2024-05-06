@@ -21,3 +21,15 @@ td{
 #th.hide, #td.hide{
     display: none;
 }
+
+#txtCompany, #txtCuit, #txtTax, #txtAddress,#txtNumber, #txtDate,#txtSelectComp, #txtSelectLetr, #txtSelectDoc, #txtPlace,#txtNewSelectDoc{
+    background-color: rgb(234, 236, 235);
+}
+
+#txtTotal, #txtAmount, #txtBase, #txtReceipt,#txtUpdateStreet, #txtUpdateNumber,#txtUpdateZip,#txtUpdateTown,#txtUpdateState{
+    background-color: rgb(171, 243, 213);
+}
+
+#txtNewCuit, #txtNewCompany,#txtNewStreet, #txtNewNumber,#txtNewZip,#txtNewTown,#txtNewState{
+    background-color: rgb(171, 243, 213);
+}

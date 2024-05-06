@@ -18,3 +18,11 @@ td{
     font-size: 14px; 
     text-align: center !important;
 }
+
+#txtUpdateCompany, #txtUpdateCuit, #txtUpdateTax, #txtUpdateNumber{
+    background-color: rgb(234, 236, 235);
+}
+
+#txtUpdateTotal, #txtUpdateAmount, #txtUpdateBase, #txtUpdateReceipt{
+    background-color: rgb(171, 243, 213);
+}

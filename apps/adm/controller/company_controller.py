@@ -30,24 +30,24 @@ def details_company(request):
 def update_company(request, cuit):
     try:
         if request.method == "POST":    
-            name = request.POST.get('company')
+            #name = request.POST.get('company')
             street = request.POST.get('street')
             number = request.POST.get('number')
             zip = request.POST.get('zip')
             town = request.POST.get('town')
             state = request.POST.get('state')
-            condition = request.POST.get('condition')
-            tax = Decimal(request.POST.get('tax'))
+            #condition = request.POST.get('condition')
+            #tax = Decimal(request.POST.get('tax'))
             
             company = Company.objects.get(cuit=cuit)
-            company.name = name
+            #company.name = name
             company.street = street
             company.number = number
             company.zip = zip
             company.town = town
             company.state = state
-            company.tax = tax
-            company.condition = condition
+            #company.tax = tax
+            #company.condition = condition
             company.save()
             messages.success(request,'Se ha actualizado con exito el compania %s' % cuit)
             return redirect('company_details')

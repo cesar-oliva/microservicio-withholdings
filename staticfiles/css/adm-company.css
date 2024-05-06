@@ -1,0 +1,35 @@
+.collapse{
+    justify-content: space-between;
+    
+}
+
+.btn-icon{
+    text-align: center;
+}
+td{
+    width: 50px;
+}
+.centered{
+    text-align: center !important;
+    vertical-align: middle !important;
+    font-size: 14px;
+}
+.td-item { 
+    font-size: 14px; 
+    text-align: center !important;
+}
+#th.hide, #td.hide{
+    display: none;
+}
+
+#txtCompany, #txtCuit, #txtTax, #txtAddress,#txtNumber, #txtDate,#txtSelectComp, #txtSelectLetr, #txtSelectDoc, #txtPlace,#txtNewSelectDoc{
+    background-color: rgb(234, 236, 235);
+}
+
+#txtTotal, #txtAmount, #txtBase, #txtReceipt,#txtUpdateStreet, #txtUpdateNumber,#txtUpdateZip,#txtUpdateTown,#txtUpdateState{
+    background-color: rgb(171, 243, 213);
+}
+
+#txtNewCuit, #txtNewCompany,#txtNewStreet, #txtNewNumber,#txtNewZip,#txtNewTown,#txtNewState{
+    background-color: rgb(171, 243, 213);
+}

@@ -82,6 +82,7 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-create', function () {
         $('#txtTax').val(tax/2);
     else
         $('#txtTax').val(tax);
+    document.querySelector('#txtReceipt').focus();
 })
 
 /*Get the value of a datatable*/
@@ -114,7 +115,7 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-update', function () {
 /*Get the value of a datatable for delete*/
 $('#tableBody_Companies').on( 'click', '#btn-modal-delete', function () {
   var cuit= $(this).closest('tr').find('td:eq(0)').text();
-  console.log(cuit)
+  document.querySelector('#modal-message').innerHTML = `Estas seguro que quiere eliminar al proveedor: ${cuit} ?`
   var url = './delete/'+`${cuit}`;
   $('#btn-delete').attr('href',url);
   $('#deleteCompany').modal('show');

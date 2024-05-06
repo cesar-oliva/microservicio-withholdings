@@ -1,0 +1,66 @@
+
+:root {
+    --bg-color-green: #00AF41;
+    --bg-color-black: #000000;
+    --bg-color-blue: #0091D2;
+    --bg-color-brown: #B8876E;
+}
+    
+.navbar{
+    background-color: var(--bg-color-green);
+    height: 84px;
+}
+
+.column {
+    width: 100%;
+  }
+  
+  @media (min-width: 600px) {
+    .column {
+      width: 50%;
+    }
+  }
+
+.navbar img{
+  width: 75px;
+  height: 75px;
+}
+
+.navbar span{
+  font-size: 18px;
+  color: white;
+  font-weight: bold;
+}
+
+
+/*Page 404*/
+.page_404{ padding:40px 0; background:#fff; font-family: 'Arvo', serif;
+}
+
+.page_404  img{ width:100%;}
+
+.four_zero_four_bg{
+  background-image: url(https://cdn.dribbble.com/users/285475/screenshots/2083086/dribbble_1.gif);
+  height: 400px;
+  background-position: center;
+ }
+ 
+ 
+.four_zero_four_bg h1{
+  font-size:80px;
+ }
+ 
+.four_zero_four_bg h3{
+  font-size:80px;
+}
+
+.link_404{      
+  color: #fff!important;
+  padding: 10px 20px;
+  background: #39ac31;
+  margin: 20px 0;
+  display: inline-block;}
+
+.contant_box_404{ 
+  margin-top:-50px;
+}
