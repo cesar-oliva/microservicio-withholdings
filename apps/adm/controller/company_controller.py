@@ -8,7 +8,7 @@ import pandas as pd
 from django.conf import settings
 from django.contrib import messages
 from IPython.display import display
-from tabulate import tabulate
+
 
 
 def get_companies():

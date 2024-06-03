@@ -46,7 +46,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'fontawesomefree',
     'import_export',
-    'django_afip',
     # my apps
     'main',
     'rrhh',
