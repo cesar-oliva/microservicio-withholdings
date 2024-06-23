@@ -1,3 +1,4 @@
+from datetime import datetime
 import io
 import mimetypes
 import os
@@ -72,6 +73,7 @@ def download_reports(request):
             month = request.POST.get('month')
             get_report_retention(request,year,month)
             get_report_company(request,year,month)
+            get_export_retention_to_excel(request,year,month)
             response = get_report_datos()
             return response
     except Exception as e:
@@ -82,12 +84,14 @@ def get_report_datos():
     NAME_ZIP = 'report.zip'
     PATH_DATOS = os.path.join(settings.MEDIA_ROOT+'/documents/', "DATOS.TXT")
     PATH_RETPER = os.path.join(settings.MEDIA_ROOT+'/documents/', "RETPER.TXT")
+    PATH_RETENT = os.path.join(settings.MEDIA_ROOT+'/documents/', "RETENT.xlsx")
     PATH_ZIP = os.path.join(settings.MEDIA_ROOT+'/documents/',NAME_ZIP)
     zip_io = io.BytesIO()
 
     with zipfile.ZipFile(zip_io, mode='w') as myzip:
         myzip.write(PATH_DATOS, arcname='DATOS.TXT')
-        myzip.write(PATH_RETPER, arcname='RETPER.TXT') 
+        myzip.write(PATH_RETPER, arcname='RETPER.TXT')
+        myzip.write(PATH_RETENT, arcname='RETENT.xlsx')  
         
     response = HttpResponse(zip_io.getvalue(), content_type='application/x-zip-compressed')    
     response['Content-Disposition'] = 'attachment; filename={}'.format(NAME_ZIP)
@@ -136,6 +140,42 @@ def get_report_retention(request,year,month):
                 messages.error(request,"Unos de los campos no tiene la longitud esperada: [%s]" % item)
                 break
         file.close()
+    except Exception as e:
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return render('retention_details')
+
+
+#construye archivo RETENT.xls
+def get_export_retention_to_excel(request,year,month):
+    list_retention = []
+    retentions = Retention.objects.filter(status=True)
+    try:
+        #crea RETENT excel
+        for item in retentions:
+            if str(item.date.year) == str(year) and str(item.date.month)==str(month): 
+                list_retention.append([
+                    item.date,
+                    item.document_type,
+                    item.cuit,
+                    Company.objects.get(cuit = item.cuit).name,
+                    item.receipt_type,
+                    item.letter,
+                    item.place_of_issue,
+                    item.base_calculation,
+                    item.tax,
+                    item.total_tax
+                ])                
+        # Conviertes la lista en un dataframe
+        df = pd.DataFrame(list_retention,columns=['date','document_type','cuit','name','receipt_type','letter','place_of_issue','base_calculation','tax','total_tax'])
+        #df_order = df.sort_values(['date','cuit'])
+        print (df)
+        # Guardas el dataframe en formato de excel
+        PATH = str(settings.MEDIA_ROOT+'/documents/RETENT.xlsx')
+        writer = pd.ExcelWriter(PATH,engine='xlsxwriter')
+        df.to_excel(writer,sheet_name='Retentions',index=False)
+        writer.close() 
+        
+
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
         return render('retention_details')

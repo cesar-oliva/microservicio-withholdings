@@ -16,7 +16,7 @@ class CompanyAdmin(ImportExportModelAdmin):
 class RetentionAdmin(ImportExportModelAdmin): 
     list_display = ('number','date','cuit','tax','number_receipt','amount','base_calculation','total_tax','date_creation','date_updated','status') # campos que se muestran
     ordering = ('-number',) # ordenamiento
-    search_fields = ('number','cuit') # busqueda
+    search_fields = ('number','cuit__cuit') # busqueda
     #list_editable = ('number_receipt',) # campo editable
     list_display_links = ('number',) # link para edicion
     list_filter = ('cuit',) # filtro de muestra1

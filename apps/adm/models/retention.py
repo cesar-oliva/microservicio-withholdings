@@ -11,7 +11,7 @@ class Retention(models.Model):
         ordering = ['-number',]
 
     def __str__(self):
-        cadena = str(self.date)           
+        cadena = str(self.number)           
         return cadena
 
     number = models.IntegerField(blank=False, null=False, verbose_name='Number')
