@@ -27,6 +27,7 @@ urlpatterns = [
     path('logout/', views.farewell, name="logout"),
     path('',greeting),
     path('adm/', include('apps.adm.urls')),
+    path('rrhh/', include('apps.rrhh.urls')),
     re_path(r'media/(?P<path>.*)$',serve,{'document_root':settings.MEDIA_ROOT})    
 ]
 
