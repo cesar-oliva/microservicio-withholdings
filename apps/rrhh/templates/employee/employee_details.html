@@ -1,0 +1,65 @@
+{% extends '../layouts/base.html' %}
+
+{% block title %} Employees{% endblock %}
+
+{% load static %}
+
+<!-- Custom styles for this template -->
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/adm-company.css' %}">
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.3/css/dataTables.bootstrap5.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/3.0.1/css/responsive.bootstrap5.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/select/2.0.0/css/select.bootstrap5.css">
+{% endblock %}
+
+ <!-- Custom js for this template -->
+{% block js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.3/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/2.0.3/js/dataTables.bootstrap5.js"></script>
+<script src="https://cdn.datatables.net/responsive/3.0.1/js/dataTables.responsive.js"></script>
+<script src="https://cdn.datatables.net/responsive/3.0.1/js/responsive.bootstrap5.js"></script>
+<script src="https://cdn.datatables.net/select/2.0.0/js/dataTables.select.js"></script>
+<script src="https://cdn.datatables.net/select/2.0.0/js/select.bootstrap5.js"></script>
+<script src="{% static 'js/company-index.js' %}"></script>
+{% endblock %} 
+
+
+{% block content%}
+
+{% block alert %}
+{% if messages %}
+  {% for message in messages %}
+  <div {% if message.tags %} id="alert" class="alert alert-{{message.tags}} {% endif %} alert-dismissible fade show" role="alert">
+    <strong>Message: </strong> {{message}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+{% endif %}
+
+
+{% for message in messages %}
+
+{% endfor %}
+{% endblock %} 
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Employees</li>
+    <li class="breadcrumb-item"><a href="{% url 'retention_details' %}">Vacations</a></li>
+  </ol>
+</nav>
+
+<div class="d-flex flex-row justify-content-between">
+  <div class="title">
+    <h1>Employees</h1>
+  </div>
+  <div class="button">
+    <button type="button" class="btn btn-outline-success mb-3 flex-fill" data-bs-toggle="modal" data-bs-target="#addCompany"><i class="fa-solid fa-add"></i> Agregar Proveedor</button>
+    <button type="button" class="btn btn-outline-primary mb-3 flex-fill" data-bs-toggle="modal" data-bs-target="#uploadCompany"><i class="fa-solid fa-cloud-arrow-up"></i> Actualizar Alicuota</button>
+  </div>
+</div>
+
+{% endblock %} 

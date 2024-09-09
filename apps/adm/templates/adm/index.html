@@ -1,37 +1,36 @@
-{% extends '../index.html' %}
-{% block title %} Retentions {% endblock %}
+{% extends '../layouts/base.html' %}
 {% load static %}
 
-{% block css %}
-<link rel="stylesheet" type="text/css" href="{% static 'css/adm-index.css' %}">
-{% endblock %}
+{% block title %} Retentions {% endblock %}
 
+{% block css %}
+  <link rel="stylesheet" type="text/css" href="{% static 'css/adm-index.css' %}">
+{% endblock %}
 
 {% block content %}
-
- 
-<div class="container" style="display: flex;">
-    <div class="card" style="width: 18rem;">
-        <img src="{% static 'assets/icon/proveedor.jpg' %}" class="card-img-top p-4 mx-auto d-block" style="width:250px;height:250px;" alt="...">
+  <div class="container" style="display: flex;">
+      <div class="card" style="width: 18rem;">
+          <img src="{% static 'assets/icon/proveedor.jpg' %}" class="card-img-top p-4 mx-auto d-block" style="width:250px;height:250px;" alt="...">
+          <div class="card-body">
+            <a href="company/details" class="btn btn-primary mx-auto d-block">Ir a Retenciones</a>
+          </div>
+      </div>
+      <div class="card" style="width: 18rem; margin-left: 15px;">
+        <img src="{% static 'assets/icon/administrador.jpg' %}" class="card-img-top p-4 mx-auto d-block" style="width:250px;height:250px;" alt="...">
         <div class="card-body">
-          <a href="company/details" class="btn btn-primary mx-auto d-block">Ir a Retenciones</a>
+          <a href="/admin" class="btn btn-primary mx-auto d-block">Ir a Administrador</a>
         </div>
-    </div>
-    <div class="card" style="width: 18rem; margin-left: 15px;">
-      <img src="{% static 'assets/icon/administrador.jpg' %}" class="card-img-top p-4 mx-auto d-block" style="width:250px;height:250px;" alt="...">
-      <div class="card-body">
-        <a href="/admin" class="btn btn-primary mx-auto d-block">Ir a Administrador</a>
       </div>
-    </div>
-    <div class="card" style="width: 18rem; margin-left: 15px;">
-      <img src="{% static 'assets/icon/rrhh.jpg' %}" class="card-img-top p-4 mx-auto d-block" style="width:250px;height:250px;" alt="...">
-      <div class="card-body">
-        <a href="/rrhh" class="btn btn-primary mx-auto d-block">Ir a Recursos Humanos</a>
+      <div class="card" style="width: 18rem; margin-left: 15px;">
+        <img src="{% static 'assets/icon/rrhh.jpg' %}" class="card-img-top p-4 mx-auto d-block" style="width:250px;height:250px;" alt="...">
+        <div class="card-body">
+          <a href="/rrhh" class="btn btn-primary mx-auto d-block">Ir a Recursos Humanos</a>
+        </div>
       </div>
-    </div>
-</div>
-
-
+  </div>
 {% endblock %}
 
 
+{% block js %}
+
+{% endblock %}

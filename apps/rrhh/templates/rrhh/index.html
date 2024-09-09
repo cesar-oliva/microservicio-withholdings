@@ -1,0 +1,26 @@
+{% extends '../layouts/base.html' %}
+
+{% block title %} Retentions {% endblock %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/adm-index.css' %}">
+{% endblock %}
+
+
+{% block content %}
+
+ 
+<div class="container" style="display: flex;">
+    <div class="card" style="width: 18rem;">
+        <img src="{% static 'assets/icon/proveedor.jpg' %}" class="card-img-top p-4 mx-auto d-block" style="width:250px;height:250px;" alt="...">
+        <div class="card-body">
+          <a href="employee/details" class="btn btn-primary mx-auto d-block">Ir a Employees</a>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="author" content="Cesar Oliva">
+    <meta name="description" content="">
+
+    <title>{% block title %} {% endblock %}</title>
+
+    <!-- css -->
+    {% include './style.html' %}
+    {% block css %}
+      
+    {% endblock %}
+  </head>
+  <body>
+    <!-- navbar -->
+    {% include './navbar.html' %}
+    {% block header-navbar %}
+          
+    {% endblock %}
+
+    <!-- separador -->
+    {% block header-separate %}
+      <div style="padding-top: 10px;"></div>
+    {% endblock %}
+
+    <!-- main container -->
+    <div class="container-fluid">
+    {% block content %}
+      <!--alert-->
+      {% block alert %}
+      {% endblock %}
+
+
+    {% endblock %}
+    
+  </body>
+   <!-- footer -->
+   {% include "./footer.html" %}
+   {% block footer %}
+     
+   {% endblock %}
+
+   <!-- modal --> 
+   {% block modal %}
+
+   {% endblock %}
+   
+    <!-- js -->
+    {% include "./script.html" %}
+    {% block js %}
+      
+    {% endblock %} 
+    
+</html>
+
+
+
