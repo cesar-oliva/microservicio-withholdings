@@ -1,0 +1,58 @@
+{% extends '../layouts/base.html' %}
+{% block title %} Details {% endblock %}
+
+{% load static  %}
+
+{% block css %}
+
+{% endblock %} 
+
+
+{% block content%}
+
+{% block alert %}
+{% if messages %}
+  {% for message in messages %}
+  <div {% if message.tags %} id="alert" class="alert alert-{{message.tags}} {% endif %} alert-dismissible fade show" role="alert">
+    <strong>Message: </strong> {{message}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+{% endif %}
+
+
+{% for message in messages %}
+
+{% endfor %}
+{% endblock %} 
+
+
+{% block details%}
+
+{% endblock %} 
+{% block modal %}
+
+<!-- Modal update retention-->
+<div class="modal fade" id="updateRetention" tabindex="-1" aria-labelledby="updateRetentionLabel" aria-hidden="true">
+  {% include "./retention_update.html" %}
+</div>
+
+<!-- Modal delete retention-->
+<div class="modal fade" id="deleteRetention" tabindex="-1" aria-labelledby="deleteRetentionLabel" aria-hidden="true">
+  {% include "./retention_delete.html" %}
+</div>
+
+<!-- Modal download retention-->
+<div class="modal fade" id="downloadRetention" tabindex="-1" aria-labelledby="downloadRetentionLabel" aria-hidden="true">
+  {% include "./retention_download.html" %}
+</div>
+
+{% endblock %}
+
+<!-- js -->
+{% include "./dataTableScript.html" %}
+{% block js %}
+  
+{% endblock %} 
+
+{% endblock %}
