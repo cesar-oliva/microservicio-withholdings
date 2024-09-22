@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path, re_path, include
 from config.views import greeting
 from django.views.static import serve
+from django.views.generic import RedirectView
 from config import settings
 from . import views
 
@@ -28,6 +29,7 @@ urlpatterns = [
     path('',greeting),
     path('adm/', include('apps.adm.urls')),
     path('rrhh/', include('apps.rrhh.urls')),
-    re_path(r'media/(?P<path>.*)$',serve,{'document_root':settings.MEDIA_ROOT})    
+    re_path(r'media/(?P<path>.*)$',serve,{'document_root':settings.MEDIA_ROOT}),
+    re_path(r'^favicon\.ico$',RedirectView.as_view(url='/static/assets/icon/favicon.ico')),    
 ]
 

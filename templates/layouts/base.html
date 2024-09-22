@@ -1,3 +1,5 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="es">
   <head>
@@ -7,9 +9,9 @@
     <meta name="description" content="">
 
     <title>{% block title %} {% endblock %}</title>
-
+    
     <!-- css -->
-    {% include './baseStyle.html' %}
+    {% include './style.html' %}
     {% block css %}
       
     {% endblock %}
@@ -29,11 +31,12 @@
     <!-- main container -->
     <div class="container-fluid">
     {% block content %}
-      <!--alert-->
-      {% block alert %}
-      {% endblock %}
+    
+    <!--alert-->  
+    {% block alert %}
 
-
+    {% endblock %}
+   
     {% endblock %}
     
   </body>
@@ -49,7 +52,7 @@
    {% endblock %}
    
     <!-- js -->
-    {% include "./baseScript.html" %}
+    {% include "./script.html" %}
     {% block js %}
       
     {% endblock %} 
