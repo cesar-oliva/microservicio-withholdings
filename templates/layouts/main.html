@@ -1,0 +1,16 @@
+<main class="row overflow-auto">
+    <div class="col pt-2">
+        <nav aria-label="breadcrumb">
+            {% block breadcrumb %}
+      
+            {% endblock %}
+        </nav>
+        <hr />
+        {% block content %}
+            <!--alert-->  
+            {% block alert %}
+
+            {% endblock %}
+        {% endblock %}
+    </div>
+</main>

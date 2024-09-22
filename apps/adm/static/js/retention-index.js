@@ -14,6 +14,10 @@ const dataTableOptions = {
  /*Datatable initialization*/
  $('#datatable_retentions').DataTable({
     dataTableOptions,
+    /*serverSide:true,*/
+    processing: true,
+    deferRender: true,           
+    iDisplayLength: 10,
     select: true,
     responsive: true,
     columnDefs: [

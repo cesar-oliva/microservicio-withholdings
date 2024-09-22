@@ -7,8 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="author" content="Cesar Oliva">
     <meta name="description" content="">
-
+    
     <title>{% block title %} {% endblock %}</title>
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/icon/favicon.ico' %}">
     
     <!-- css -->
     {% include './style.html' %}
@@ -17,34 +18,41 @@
     {% endblock %}
   </head>
   <body>
-    <!-- navbar -->
-    {% include './navbar.html' %}
-    {% block header-navbar %}
-          
-    {% endblock %}
-
-    <!-- separador -->
-    {% block header-separate %}
-      <div style="padding-top: 10px;"></div>
-    {% endblock %}
-
-    <!-- main container -->
+    <header>
+      <!-- header -->
+      {% include './header.html' %}
+      {% block header%}   
+      {% endblock %}
+    </header>
+    <nav>
+      {% include './navbar.html' %}
+    </nav>
     <div class="container-fluid">
-    {% block content %}
+      <div class="aside col-sm-1 col-md-1 col-lg-1 col-xl-1">
+        <aside>
+         {% include "./sidebar.html" %}
+        </aside>
+      </div>
+      <div class="main col-sm-11 col-md-11 col-lg-11 col-xl-11">
+        <main>
+          {% block content %}
+            <!--alert-->  
+            {% block alert %}
     
-    <!--alert-->  
-    {% block alert %}
-
-    {% endblock %}
-   
-    {% endblock %}
-    
+            {% endblock %}
+          {% endblock %}
+        </main>
+    </div> 
+    </div>
+    <footer>
+      <!-- footer -->
+      {% include "./footer.html" %}
+        {% block footer %}
+      {% endblock %}
+    </footer>  
   </body>
-   <!-- footer -->
-   {% include "./footer.html" %}
-   {% block footer %}
-     
-   {% endblock %}
+   
+   
 
    <!-- modal --> 
    {% block modal %}
