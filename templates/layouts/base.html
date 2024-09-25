@@ -17,33 +17,26 @@
       
     {% endblock %}
   </head>
-  <body>
-    <header>
-      <!-- header -->
-      {% include './header.html' %}
-      {% block header%}   
-      {% endblock %}
-    </header>
-    <nav>
-      {% include './navbar.html' %}
-    </nav>
-    <div class="container-fluid">
-      <div class="aside col-sm-1 col-md-1 col-lg-1 col-xl-1">
-        <aside>
-         {% include "./sidebar.html" %}
-        </aside>
+  <body class="dark">
+    <nav class="sidebar close">
+      <header>     
+        {% include './header.html' %}
+      </header>
+      <div class="menu-bar">
+        <div class="menu">
+          {% include './menu.html' %}
+        </div>
       </div>
-      <div class="main col-sm-11 col-md-11 col-lg-11 col-xl-11">
-        <main>
-          {% block content %}
-            <!--alert-->  
-            {% block alert %}
-    
-            {% endblock %}
-          {% endblock %}
-        </main>
-    </div> 
-    </div>
+    </nav>
+    <main class="main">
+      {% block content %}
+       
+        {% block alert %}
+
+        {% endblock %}
+      {% endblock %}
+    </main>
+
     <footer>
       <!-- footer -->
       {% include "./footer.html" %}
