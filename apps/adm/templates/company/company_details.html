@@ -39,15 +39,6 @@
   {% endfor %}
 {% endif %}
 {% endblock %} 
-{% block breadcrumb %}
-<nav aria-label="breadcrumb">
-  <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
-    <li class="breadcrumb-item active" aria-current="page">Proveedores</li>
-    <li class="breadcrumb-item"><a href="{% url 'retention_details' %}">Retenciones</a></li>
-  </ol>
-</nav>
-{% endblock %}
 <div class="d-flex flex-row justify-content-between">
   <div class="title">
     <h1>Proveedores</h1>

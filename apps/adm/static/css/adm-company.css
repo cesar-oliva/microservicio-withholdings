@@ -33,3 +33,7 @@ td{
 #txtNewCuit, #txtNewCompany,#txtNewStreet, #txtNewNumber,#txtNewZip,#txtNewTown,#txtNewState{
     background-color: rgb(171, 243, 213);
 }
+
+.button{
+    margin: 10px;
+}

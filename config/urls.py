@@ -26,7 +26,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('django.contrib.auth.urls')),
     path('logout/', views.farewell, name="logout"),
-    path('',greeting),
+    path('',include('apps.adm.urls')),
     path('adm/', include('apps.adm.urls')),
     path('rrhh/', include('apps.rrhh.urls')),
     re_path(r'media/(?P<path>.*)$',serve,{'document_root':settings.MEDIA_ROOT}),

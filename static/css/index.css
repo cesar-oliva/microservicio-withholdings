@@ -68,7 +68,7 @@ body.dark{
 }
 
 .sidebar li{
-  height: 50px;
+  height: 40px;
   margin-top: 5px;
   list-style: none;
   display: flex;
@@ -258,10 +258,24 @@ body.dark .switch::before{
 }
 
 .main{
-
+  padding: 5px;
+  position: relative;
+  left: 250px;
   height: 100vh;
-  width: calc(100%-76px);
+  width: calc(100%-250px);
+  background: var(--bg-color-body);
   transition: var(--tran-05);
+}
+
+.main h1{
+  font-size: 30px;
+  font-weight: 500;
+  padding: 10px 40px;
+  color: #00AF41;
+}
+
+.main li.active{
+  color:var(--bg-color-brown);
 }
 
 .sidebar.close ~ .main{

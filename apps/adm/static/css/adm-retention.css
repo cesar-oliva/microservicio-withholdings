@@ -26,3 +26,7 @@ td{
 #txtUpdateTotal, #txtUpdateAmount, #txtUpdateBase, #txtUpdateReceipt{
     background-color: rgb(171, 243, 213);
 }
+
+.button{
+    margin: 10px;
+}
