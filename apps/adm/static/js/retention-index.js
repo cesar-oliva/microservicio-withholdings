@@ -14,6 +14,8 @@ const dataTableOptions = {
  /*Datatable initialization*/
  $('#datatable_retentions').DataTable({
     dataTableOptions,
+    columnDefs: [{ width: '20%', targets: 4 }],
+    columautoWidth: false,
     /*serverSide:true,*/
     processing: true,
     deferRender: true,           

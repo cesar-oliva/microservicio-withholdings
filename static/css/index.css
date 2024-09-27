@@ -27,7 +27,8 @@
     --tran-05: all 0.5s ease;
 }
 body{
-  height: 100vh;
+  min-height: 100vh;
+  max-width: 1920px;
   background: var(--bg-color-body);
   transition: var(--tran-04);
 }
@@ -258,11 +259,11 @@ body.dark .switch::before{
 }
 
 .main{
-  padding: 5px;
+  padding: 20px 30px 20px;
+  /*width: 1770px;*/
   position: relative;
   left: 250px;
-  height: 100vh;
-  width: calc(100%-250px);
+  /*height: 800px;*/
   background: var(--bg-color-body);
   transition: var(--tran-05);
 }
@@ -270,7 +271,7 @@ body.dark .switch::before{
 .main h1{
   font-size: 30px;
   font-weight: 500;
-  padding: 10px 40px;
+  padding: 10px 10px;
   color: #00AF41;
 }
 
@@ -283,8 +284,13 @@ body.dark .switch::before{
   width: calc(100%-76px);
 }
 
+table.dataTable.dataTable_width_auto {
+  width: auto;
+}
 
-
+footer{
+  color: #0091D2;
+}
 /*
 
 @import url(//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css);
