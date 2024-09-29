@@ -6,8 +6,8 @@
     <div class="modal-body">
       <form action="{% url 'company_add' %}" id="form_company" method="POST">{% csrf_token %}
         <div class="form-row d-flex">
-          <div class="col-md-3 mb-3 pe-2">
-            <label for="validationCustomUsername">Tipo de Documento</label>
+          <div class="col-md-2 mb-2 pe-2">
+            <label for="validationCustomUsername">Documento</label>
             <select class="form-select" name="document_type" aria-label="Default select example" id="txtNewSelectDoc">
                 <option disabled>Tipo</option>
                 <option value="80" selected="selected">CUIT</option>
@@ -27,8 +27,8 @@
               <input type="text" name ="cuit" maxlength="11" class="form-control" id="txtNewCuit" values={{ context.cuit}} aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required>
             </div>      
           </div>
-          <div class="col-md-6 mb-6">
-            <label for="validationCustomUsername">Razon Social</label>
+          <div class="col-md-7 mb-7">
+            <label for="validationCustomUsername">Razón Social</label>
             <div class="input-group">
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
@@ -38,7 +38,7 @@
           </div>
         </div>
         <div class="form-row d-flex">
-          <div class="col-md-6 mb-6 pe-2">
+          <div class="col-md-8 mb-8 pe-2">
             <label for="validationCustomUsername">Domicilio</label>
             <div class="input-group">
               <div class="input-group-prepend">
@@ -47,8 +47,8 @@
               <input type="text" name ="street" maxlength="40" class="form-control" id="txtNewStreet" aria-describedby="inputGroupPrepend2" required>
             </div>      
           </div>
-          <div class="col-md-3 mb-3 pe-2">
-            <label for="validationCustomUsername">numero</label>
+          <div class="col-md-4 mb-4 pe-2">
+            <label for="validationCustomUsername">Número</label>
             <div class="input-group">
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">#</span>
@@ -56,34 +56,38 @@
               <input type="text" name ="number" maxlength="5" class="form-control" id="txtNewNumber" aria-describedby="inputGroupPrepend2" required>
             </div>      
           </div>
-          <div class="col-md-3 mb-3">
-            <label for="validationCustomUsername">Codigo Postal</label>
-            <div class="input-group">
-              <div class="input-group-prepend">
-                <span class="input-group-text" id="inputGroupPrepend2">#</span>
-              </div>
-              <input type="text" name ="zip" maxlength="8" class="form-control" id="txtNewZip" aria-describedby="inputGroupPrepend2" required>
-            </div>      
+        </div>
+        <div class="form-row d-flex">
+          <div class="col-md-6 mb-6 pe-2">
+            <label for="validationCustomUsername">Provincia</label>
+            <select class="form-select" id="mark" name="mark">
+              <option value="">--</option>
+              {% for state in states %}
+                <option value={{state.id}}>{{state.description}}</option>
+          
+              {% endfor %}
+          </select>
           </div>
+          <div class="col-md-6 mb-6">
+          <label for="validationCustomUsername">Departamento</label>
+          <select class="form-select" id="series" name="series">
+              <option value="">--</option>
+              {% for city in cities %}
+                <option value={{city.id}} data-chained="{{city.state.id}}">{{city.description}}</option>
+              {% endfor %}
+          </select>     
+          </div>  
         </div>
         <div class="form-row d-flex">
           <div class="col-md-6 mb-6 pe-2">
             <label for="validationCustomUsername">Localidad</label>
-            <div class="input-group">
-              <div class="input-group-prepend">
-                <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
-              </div>
-              <input type="text" name ="town" maxlength="15" class="form-control" id="txtNewTown" aria-describedby="inputGroupPrepend2" required>
-            </div>      
-          </div>
-          <div class="col-md-6 mb-6">
-            <label for="validationCustomUsername">Provincia</label>
-            <div class="input-group">
-              <div class="input-group-prepend">
-                <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
-              </div>
-              <input type="text" name ="state" maxlength="15" class="form-control" id="txtNewState" aria-describedby="inputGroupPrepend2" required>
-            </div>      
+            <select class="form-select" id="engine" name="engine">
+              <option value="">--</option>
+              {% for town in towns %}
+                <option value={{town.id}} data-chained="{{city.state.id}}{{town.city.id}}">{{town.description}}</option>
+          
+              {% endfor %}
+            </select>
           </div>
         </div>
         <div class="row py-4 justify-content-around">
@@ -96,3 +100,4 @@
     </div>
   </div>
 </div>
+

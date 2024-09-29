@@ -46,7 +46,7 @@
           </div>
         </div>
         <div class="form-row d-flex">
-          <div class="col-md-6 mb-6 pe-2">
+          <div class="col-md-8 mb-8 pe-2">
             <label for="validationCustomUsername">Domicilio</label>
             <div class="input-group">
               <div class="input-group-prepend">
@@ -55,7 +55,7 @@
               <input type="text" name ="street" class="form-control" id="txtUpdateStreet" aria-describedby="inputGroupPrepend2" required>
             </div>      
           </div>
-          <div class="col-md-3 mb-3 pe-2">
+          <div class="col-md-4 mb-4 pe-2">
             <label for="validationCustomUsername">numero</label>
             <div class="input-group">
               <div class="input-group-prepend">
@@ -64,16 +64,8 @@
               <input type="text" name ="number" class="form-control" id="txtUpdateNumber" aria-describedby="inputGroupPrepend2" required>
             </div>      
           </div>
-          <div class="col-md-3 mb-3">
-            <label for="validationCustomUsername">Codigo Postal</label>
-            <div class="input-group">
-              <div class="input-group-prepend">
-                <span class="input-group-text" id="inputGroupPrepend2">#</span>
-              </div>
-              <input type="text" name ="zip" class="form-control" id="txtUpdateZip" aria-describedby="inputGroupPrepend2" required>
-            </div>      
-          </div>
         </div>
+
         <div class="form-row d-flex">
           <div class="col-md-6 mb-6 pe-2">
             <label for="validationCustomUsername">Localidad</label>
@@ -94,6 +86,41 @@
             </div>      
           </div>
         </div>
+
+        <div class="form-row d-flex">
+          <div class="col-md-6 mb-6 pe-2">
+            <label for="validationCustomUsername">Provincia</label>
+            <select class="form-select" id="mark" name="mark">
+              <option value="">--</option>
+              {% for state in states %}
+                <option value={{state.id}}>{{state.description}}</option>
+          
+              {% endfor %}
+          </select>
+          </div>
+          <div class="col-md-6 mb-6">
+          <label for="validationCustomUsername">Departamento</label>
+          <select class="form-select" id="series" name="series">
+              <option value="">--</option>
+              {% for city in cities %}
+                <option value={{city.id}} data-chained="{{city.state.id}}">{{city.description}}</option>
+              {% endfor %}
+          </select>     
+          </div>  
+        </div>
+        <div class="form-row d-flex">
+          <div class="col-md-6 mb-6 pe-2">
+            <label for="validationCustomUsername">Localidad</label>
+            <select class="form-select" id="engine" name="engine">
+              <option value="">--</option>
+              {% for town in towns %}
+                <option value={{town.id}} data-chained="{{city.state.id}}{{town.city.id}}">{{town.description}}</option>
+          
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        
         <div class="row py-4 justify-content-around">
           <a href="{% url 'company_details' %}" class="btn btn-danger col-4">Cancelar</a>
           <button type="submit" class="btn btn-success col-4 ms-4">Actualizar</button>

@@ -3,6 +3,9 @@ from django.utils import timezone
 from decimal import Decimal
 from requests import request
 from adm.models.company import Company
+from main.models.city import City
+from main.models.town import Town
+from main.models.state import State
 from django.shortcuts import redirect, render
 import pandas as pd
 from django.conf import settings
@@ -11,81 +14,72 @@ from IPython.display import display
 
 
 
-def get_companies():
-    companies = Company.objects.all();
-    return companies
+# def get_companies():
+#     companies = Company.objects.all();
+#     return companies
 
-def details_company(request):
-    try:
-        companies = Company.objects.filter(status = True)
-        if companies[0].date_updated.month == datetime.now().month:
-            return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today()}) 
-        else:
-            messages.error(request,'Debe actualizar las alicuotas para el mes: %s' % str(datetime.now().month))
-            return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today()})
-    except Exception as e:
-        messages.error(request,'Ha ocurrido un error en detalle %s' % e)
-        return redirect('company_details')
+# def details_company(request):
+#     try:
+#         companies = Company.objects.filter(status = True)
+#         towns = Town.objects.all();
+#         states = State.objects.all();
+#         cities = City.objects.all();
+#         if companies[0].date_updated.month == datetime.now().month:
+#             return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today(),'towns':towns,'cities':cities,'states':states}) 
+#         else:
+#             messages.error(request,'Debe actualizar las alicuotas para el mes: %s' % str(datetime.now().month))
+#             return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today(),'towns':towns,'cities':cities,'states':states})
+#     except Exception as e:
+#         messages.error(request,'Ha ocurrido un error en detalle %s' % e)
+#         return redirect('company_details')
 
-def update_company(request, cuit):
-    try:
-        if request.method == "POST":    
-            #name = request.POST.get('company')
-            street = request.POST.get('street')
-            number = request.POST.get('number')
-            zip = request.POST.get('zip')
-            town = request.POST.get('town')
-            state = request.POST.get('state')
-            #condition = request.POST.get('condition')
-            #tax = Decimal(request.POST.get('tax'))
+# def update_company(request, cuit):
+#     try:
+#         if request.method == "POST":    
+
+#             street = request.POST.get('street')
+#             number = request.POST.get('number')
+#             town = request.POST.get('town')
+
+#             company = Company.objects.get(cuit=cuit)
+#             company.street = street
+#             company.number = number
+#             company.town = town
+#             company.save()
+
+#             messages.success(request,'Se ha actualizado con exito el compania %s' % cuit)
+#             return redirect('company_details')
+#     except Exception as e:
+#         messages.error(request,'Ha ocurrido un error %s' % e)
+#         return redirect('company_details')
+
+# def add_company(request):
+#     try:
+#         if request.method == "POST":    
+#             cuit =  request.POST.get('cuit')
+#             name =  request.POST.get('company')
+#             street = request.POST.get('street')
+#             number = request.POST.get('number')
+#             town = request.POST.get('town')
             
-            company = Company.objects.get(cuit=cuit)
-            #company.name = name
-            company.street = street
-            company.number = number
-            company.zip = zip
-            company.town = town
-            company.state = state
-            #company.tax = tax
-            #company.condition = condition
-            company.save()
-            messages.success(request,'Se ha actualizado con exito el compania %s' % cuit)
-            return redirect('company_details')
-    except Exception as e:
-        messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('company_details')
+#             value = file_find(request,cuit, name)
 
-def add_company(request):
-    try:
-        if request.method == "POST":    
-            cuit =  request.POST.get('cuit')
-            name =  request.POST.get('company')
-            street = request.POST.get('street')
-            number = request.POST.get('number')
-            zip = request.POST.get('zip')
-            town = request.POST.get('town')
-            state = request.POST.get('state')
-            
-            value = file_find(request,cuit, name)
-
-            company = Company.objects.create(
-                cuit = cuit,
-                name = value['name'],
-                street = street,
-                number = number,
-                zip = zip,
-                town = town,
-                state = state,
-                condition = value['condition'],
-                tax = value['tax'],
-                status = True,
-                date_updated = timezone.now())
-            company.save() 
-        messages.success(request,'Se ha creado con exito el compania %s' % cuit)
-        return redirect('company_details')
-    except Exception as e:
-        messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('company_details')
+#             company = Company.objects.create(
+#                 cuit = cuit,
+#                 name = value['name'],
+#                 street = street,
+#                 number = number,
+#                 town = town,
+#                 condition = value['condition'],
+#                 tax = value['tax'],
+#                 status = True,
+#                 date_updated = timezone.now())
+#             company.save() 
+#         messages.success(request,'Se ha creado con exito el compania %s' % cuit)
+#         return redirect('company_details')
+#     except Exception as e:
+#         messages.error(request,'Ha ocurrido un error %s' % e)
+#         return redirect('company_details')
 
 def file_find(request,cuit, name):
     try: 
@@ -144,16 +138,16 @@ def file_upload(request):
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('company_details')
 
-def delete_company(request, cuit):
-    try:
-        company= Company.objects.get(cuit= cuit)
-        company.status = False
-        company.save()
-        messages.error(request,'Se ha eliminado con exito la empresa %s' % cuit)
-        return redirect('company_details')
-    except Exception as e:
-        messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('comapny_details') 
+# def delete_company(request, cuit):
+#     try:
+#         company= Company.objects.get(cuit= cuit)
+#         company.status = False
+#         company.save()
+#         messages.error(request,'Se ha eliminado con exito la empresa %s' % cuit)
+#         return redirect('company_details')
+#     except Exception as e:
+#         messages.error(request,'Ha ocurrido un error %s' % e)
+#         return redirect('comapny_details') 
                 
 def create_list():
     date_dt = datetime.today().strftime('%m-%Y')

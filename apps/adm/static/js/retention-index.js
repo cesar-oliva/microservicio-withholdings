@@ -1,53 +1,94 @@
+let dataTable;
+let dataTableIsInitialized = false;
 
 /*Datatable parameters*/
 const dataTableOptions = {
     columnDefs: [
-         {className: "centered", targets: [0,1,2,3,4,5]},
-         {orderable: false, targets: [0]},
-         {searchable: false, targets: [0,1]},
-         {visible: false, targets: [2]},
+        {className: "centered", targets: [0,1,2,3,4,5]},
+        {orderable: false, targets: [0]},
+        {searchable: false, targets: [0,1]},
+        {visible: false, targets: [2]},
     ],
     pageLength: 10,
     destroy: true,
- };
- 
- /*Datatable initialization*/
- $('#datatable_retentions').DataTable({
-    dataTableOptions,
-    columnDefs: [{ width: '20%', targets: 4 }],
-    columautoWidth: false,
-    /*serverSide:true,*/
     processing: true,
+    // serverSide: true,
     deferRender: true,           
     iDisplayLength: 10,
     select: true,
     responsive: true,
     columnDefs: [
-        { responsivePriority: 1, targets: 0 },
-        { responsivePriority: 2, targets: -1 }
+      { responsivePriority: 1, targets: 0 },
+      { responsivePriority: 2, targets: -1 }
     ],
     order: [[0,"desc"]],
     language: {
-        "decimal": "",
-        "emptyTable": "No hay información",
-        "info": "Mostrando _START_ a _END_ de _TOTAL_ Entradas",
-        "infoEmpty": "Mostrando 0 to 0 of 0 Entradas",
-        "infoFiltered": "(Filtrado de _MAX_ total entradas)",
-        "infoPostFix": "",
-        "thousands": ",",
-        "lengthMenu": "Mostrar _MENU_ Entradas",
-        "loadingRecords": "Cargando...",
-        "processing": "Procesando...",
-        "search": "Buscar:",
-        "zeroRecords": "Sin resultados encontrados",
-        "paginate": {
-            "first": "Primero",
-            "last": "Ultimo",
-            "next": "Siguiente",
-            "previous": "Anterior"
-        }
-      },
- });
+      "decimal": "",
+      "emptyTable": "No hay información",
+      "info": "Mostrando _START_ a _END_ de _TOTAL_ Entradas",
+      "infoEmpty": "Mostrando 0 to 0 of 0 Entradas",
+      "infoFiltered": "(Filtrado de _MAX_ total entradas)",
+      "infoPostFix": "",
+      "thousands": ",",
+      "lengthMenu": "Mostrar _MENU_ Entradas",
+      "loadingRecords": "Cargando...",
+      "processing": "Procesando...",
+      "search": "Buscar:",
+      "zeroRecords": "Sin resultados encontrados",
+      "paginate": {
+          "first": "Primero",
+          "last": "Ultimo",
+          "next": "Siguiente",
+          "previous": "Anterior"
+      }
+    }
+};
+
+const initDataTable = async() => {  
+  if(dataTableIsInitialized){
+    dataTable.destroy();
+  }  
+await list_retentions();
+dataTable = $('#datatable_retentions').DataTable(dataTableOptions);
+dataTableIsInitialized = true;
+};
+
+
+const list_retentions = async() => {
+  try{
+    const response = await fetch('http://192.168.81.135:8084/retentions/data/');
+    const data = await response.json();
+    let content=``;
+    data.retentions.forEach((retention,index) => {
+      content+=`
+        <tr>
+            <td class="td-item">${ retention.number }</td>
+            <td class="td-item">${ retention.date }</td>
+            <td class="td-item">${ retention.cuit_id }</td>
+            <td class="td-item">${ retention.cuit}</td>
+            <td class="td-item">${ retention.tax}</td>
+            <td class="td-item">${ retention.number_receipt}</td>
+            <td class="td-item">${ retention.amount}</td>
+            <td class="td-item">${ retention.base_calculation}</td>
+            <td class="td-item">${ retention.total_tax}</td>
+            <td class="btn-icon">
+                <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" class='btn btn-sm btn-outline-info'><i class="fa-solid fa-file-pdf"></i></a>
+                <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateRetention"><i class="fa-solid fa-pencil"></i></button>
+                <a id="btn-modal-delete" class='btn btn-sm btn-outline-danger' data-bs-toggle="modal" data-bs-target="#deleteRetention"><i class="fa-solid fa-trash"></i></a>
+            </td>
+        </tr>     
+      `;
+    });
+    tableBody_Retentions.innerHTML = content;
+  }catch (ex) {
+    alert(ex);
+  }
+};
+
+window.addEventListener('load', async () => {
+  await initDataTable();
+});
+
  
 /*Get the value of a datatable for update*/
 $('#tableBody_Retentions').on( 'click', '#btn-modal-update', function () {

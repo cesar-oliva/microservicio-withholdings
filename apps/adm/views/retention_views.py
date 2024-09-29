@@ -1,10 +1,21 @@
 from django.shortcuts import render
+from django.http import JsonResponse
 from adm.controller.retention_controller import *
 from adm.controller.global_controller import *
 from django.contrib.auth.decorators import login_required
 
 
 # Create your views here.
+
+# Create your views here.
+@login_required
+def list_retentions(_request):
+    retentions = list(Retention.objects.values())
+    data = {'retentions': retentions}
+    return JsonResponse(data)
+
+
+
 @login_required
 def home(request):
     return render(request, 'adm/index.html')

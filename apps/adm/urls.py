@@ -5,7 +5,6 @@ from adm.views.home_views import *
 from adm.views.handler404_views import *
 
 
-
 urlpatterns = [
 	path('', home, name='adm_home'),
     path('retention/pdf/<int:number>', retention_pdf, name='retention_pdf'),
@@ -20,6 +19,8 @@ urlpatterns = [
     path('company/delete/<int:cuit>', company_delete, name='company_delete'),
     path('company/add',company_add, name='company_add'),
     path('company/find',company_find_file, name='company_find'),
+    path('companies/data/',list_companies, name='list_companies'),
+    path('retentions/data/',list_retentions, name='list_retentions'),  
 ]
 
 handler404 = handler404

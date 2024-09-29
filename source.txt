@@ -1,0 +1,5 @@
+/*combos anidados*/
+https://github.com/tuupola/jquery_chained
+
+/*serverside en datatable*/
+https://pypi.org/project/django-serverside-datatable/

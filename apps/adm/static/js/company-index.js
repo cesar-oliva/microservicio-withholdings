@@ -1,3 +1,5 @@
+let dataTable;
+let dataTableIsInitialized = false;
 
 /*Datatable parameters*/
 const dataTableOptions = {
@@ -9,13 +11,8 @@ const dataTableOptions = {
     ],
     pageLength: 10,
     destroy: true,
-};
-
-/*Datatable initialization*/
-$('#datatable_Companies').DataTable({
-    dataTableOptions,
-    /*serverSide:true,*/
     processing: true,
+    // serverSide: true,
     deferRender: true,           
     iDisplayLength: 10,
     select: true,
@@ -44,7 +41,53 @@ $('#datatable_Companies').DataTable({
           "next": "Siguiente",
           "previous": "Anterior"
       }
-    },
+    }
+};
+
+const initDataTable = async() => {  
+  if(dataTableIsInitialized){
+    dataTable.destroy();
+  }  
+await list_companies();
+dataTable = $('#datatable_Companies').DataTable(dataTableOptions);
+dataTableIsInitialized = true;
+};
+
+
+const list_companies = async() => {
+  try{
+    const response = await fetch('http://192.168.81.135:8084/companies/data/');
+    const data = await response.json();
+    let content=``;
+    data.companies.forEach((company,index) => {
+      content+=`
+        <tr>
+            <td class="td-item">${ company.cuit }</td>
+            <td class="td-item">${ company.name }</td>
+            <td class="td-item">${ company.street }</td>
+            <td class="td-item">${ company.number }</td>
+            <td class="td-item">${ company.town_id }</td>
+            <td class="td-item">${ company.condition}</td>
+            <td class="td-item">${ company.number }</td>
+            <td class="td-item">${ company.tax }</td>
+            <td class="td-item">${ company.condition }</td>
+            <td class="td-item">${ company.date_updated }</td>
+            <td class="btn-icon">
+              <button id="btn-modal-create" type="button" class="btn btn-sm btn-outline-info" data-bs-toggle="modal"  data-bs-target="#createRetention"><i class="fa-solid fa-file-invoice-dollar"></i></button>
+              <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateCompany"><i class="fa-solid fa-pencil"></i></button>
+              <a id="btn-modal-delete" class='btn btn-sm btn-outline-danger' data-bs-toggle="modal" data-bs-target="#deleteCompany"><i class="fa-solid fa-trash"></i></a>
+            </td>
+        </tr>     
+      `;
+    });
+    tableBody_Companies.innerHTML = content;
+  }catch (ex) {
+    alert(ex);
+  }
+};
+
+window.addEventListener('load', async () => {
+  await initDataTable();
 });
 
 
@@ -97,8 +140,6 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-update', function () {
     var street = $(this).closest('tr').find('td:eq(2)').text();
     var number = $(this).closest('tr').find('td:eq(3)').text();
     var town = $(this).closest('tr').find('td:eq(4)').text();
-    var state = $(this).closest('tr').find('td:eq(5)').text();
-    var zip = $(this).closest('tr').find('td:eq(6)').text();
     var condition = $(this).closest('tr').find('td:eq(8)').text();
 
     $('#txtUpdateCuit').val(cuit);
@@ -106,9 +147,7 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-update', function () {
     $('#txtUpdateTax').val(tax);
     $('#txtUpdateStreet').val(street)
     $('#txtUpdateNumber').val(number);
-    $('#txtUpdateState').val(state);
     $('#txtUpdateTown').val(town);
-    $('#txtUpdateZip').val(zip);
     $('#txtUpdateCondition').val(condition);
 
     var url = './update/'+`${cuit}`;
@@ -180,3 +219,8 @@ function zfill(number, width) {
       }
   }
 }
+
+$("#series").chained("#mark");
+$("#model").chained("#series");
+$("#engine").chained("#series, #model");
+
