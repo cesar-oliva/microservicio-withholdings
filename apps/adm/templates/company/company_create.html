@@ -58,27 +58,27 @@
           </div>
         </div>
         <div class="form-row d-flex">
-          <div class="col-md-6 mb-6 pe-2">
-            <label for="validationCustomUsername">Provincia</label>
+          <div class="col-md-4 mb-4 pe-2">
+            <label for="validationCustomUsername">Codigo Postal</label>
             <select class="form-select" id="mark" name="mark">
               <option value="">--</option>
-              {% for state in states %}
-                <option value={{state.id}}>{{state.description}}</option>
+              {% for zip in zipes %}
+                <option value={{zip.code}}>{{zip.code}}</option>
           
               {% endfor %}
           </select>
           </div>
-          <div class="col-md-6 mb-6">
-          <label for="validationCustomUsername">Departamento</label>
+          <div class="col-md-8 mb-8">
+          <label for="validationCustomUsername">Localidad</label>
           <select class="form-select" id="series" name="series">
               <option value="">--</option>
-              {% for city in cities %}
-                <option value={{city.id}} data-chained="{{city.state.id}}">{{city.description}}</option>
+              {% for town in towns %}
+                <option value={{town.id}} data-chained="{{town.code}}">{{town.description}}</option>
               {% endfor %}
           </select>     
           </div>  
         </div>
-        <div class="form-row d-flex">
+        <!-- <div class="form-row d-flex">
           <div class="col-md-6 mb-6 pe-2">
             <label for="validationCustomUsername">Localidad</label>
             <select class="form-select" id="engine" name="engine">
@@ -89,7 +89,7 @@
               {% endfor %}
             </select>
           </div>
-        </div>
+        </div> -->
         <div class="row py-4 justify-content-around">
           <a href="{% url 'company_details' %}" class="btn btn-outline-danger col-4 ms-4">Cancelar</a>
           <button type="submit" class="btn btn-outline-success col-4 ms-4">Guardar</button>

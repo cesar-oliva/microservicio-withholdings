@@ -221,6 +221,5 @@ function zfill(number, width) {
 }
 
 $("#series").chained("#mark");
-$("#model").chained("#series");
-$("#engine").chained("#series, #model");
+
 

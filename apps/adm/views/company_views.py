@@ -2,7 +2,7 @@ from django.http import JsonResponse # type: ignore
 from django.core import serializers # type: ignore
 from adm.controller.company_controller import *
 from django.contrib.auth.decorators import login_required # type: ignore
-from django_serverside_datatable.views import ServerSideDatatableView # type: ignore
+from main.models.zipCode import ZipCode
 from rest_framework.views import APIView # type: ignore
 from rest_framework.permissions import AllowAny # type: ignore
 
@@ -19,13 +19,13 @@ def company_details(request):
     try:
         companies = Company.objects.filter(status = True)
         towns = Town.objects.all();
-        states = State.objects.all();
-        cities = City.objects.all();
+        zipes = ZipCode.objects.all();
+
         if companies[0].date_updated.month == datetime.now().month:
-            return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today(),'towns':towns,'cities':cities,'states':states}) 
+            return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today(),'towns':towns,'zipes':zipes}) 
         else:
             messages.error(request,'Debe actualizar las alicuotas para el mes: %s' % str(datetime.now().month))
-            return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today(),'towns':towns,'cities':cities,'states':states})
+            return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today(),'towns':towns,'zipes':zipes})
     except Exception as e:
         messages.error(request,'Ha ocurrido un error en detalle %s' % e)
         return redirect('company_details')
