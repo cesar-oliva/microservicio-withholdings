@@ -4,7 +4,7 @@ const body = document.querySelector("body"),
     modeSwitch = body.querySelector(".toggle-switch"),
     modeText = body.querySelector(".mode-text");
     
-    loadDarkModeLocalStorage()
+    // loadDarkModeLocalStorage()
 
     toggle.addEventListener("click", () =>{
         sidebar.classList.toggle("close");
@@ -23,9 +23,9 @@ const body = document.querySelector("body"),
 
     });
 
-    function loadDarkModeLocalStorage(){
-        const darkModeSave = localStorage.getItem("darkMode")==="true"
-        if(darkModeSave){
-            body.classList.add("dark");
-        }
-    }
+    // function loadDarkModeLocalStorage(){
+    //     const darkModeSave = localStorage.getItem("darkMode")==="true"
+    //     if(darkModeSave){
+    //         body.classList.add("dark");
+    //     }
+    // }

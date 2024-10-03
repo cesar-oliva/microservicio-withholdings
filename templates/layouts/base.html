@@ -7,17 +7,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="author" content="Cesar Oliva">
     <meta name="description" content="">
-    
+
     <title>{% block title %} {% endblock %}</title>
     <link rel="shortcut icon" type="image/x-icon" href="{% static 'assets/icon/favicon.ico' %}">
-    
-    <!-- css -->
+     <!-- css -->
     {% include './style.html' %}
     {% block css %}
       
     {% endblock %}
   </head>
-  <body class="dark">
+  <body>
+    <script>
+      const selectedTheme = localStorage.getItem('darkMode')
+      document.body.classList.add([selectedTheme === 'false' ? 'ligth' : 'dark'])
+      // const body = document.querySelector("body")
+      // console.log(selectedTheme)
+      // if(selectedTheme){
+      //     body.classList.add("dark");
+      //     console.log("iupi")
+      // }
+          
+    </script>
     <nav class="sidebar close">
       <header>     
         {% include './header.html' %}
