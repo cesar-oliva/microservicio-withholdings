@@ -1,0 +1,108 @@
+{% extends '../layouts/base.html' %}
+{% block title %} Retentions{% endblock %}
+
+{% load static %}
+
+<!-- Custom styles for this template -->
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/adm-business.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static './datatables/css/dataTables.bootstrap5.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static './datatables/css/responsive.bootstrap5.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static './datatables/css/buttons.bootstrap5.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static './datatables/css/select.bootstrap5.css' %}">
+{% endblock %}
+
+ <!-- Custom js for this template -->
+{% block js %}
+<script src="{% static './datatables/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static './datatables/js/dataTables.js' %}"></script>
+<script src="{% static './datatables/js/dataTables.bootstrap5.js' %}"></script>
+<script src="{% static './datatables/js/dataTables.responsive.js' %}"></script>
+<script src="{% static './datatables/js/responsive.bootstrap5.js' %}"></script>
+<script src="{% static './datatables/js/dataTables.select.js' %}"></script>
+<script src="{% static './datatables/js/select.bootstrap5.js' %}"></script>
+<script src="{% static 'js/business-index.js' %}"></script>
+{% endblock %} 
+
+
+{% block content%}
+{% block alert %}
+{% if messages %}
+  {% for message in messages %}
+  <div {% if message.tags %} id="alert" class="alert alert-{{message.tags}} {% endif %} alert-dismissible fade show" role="alert">
+    <strong>Message: </strong> {{message}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+{% endif %}
+{% endblock %} 
+<div class="d-flex flex-row justify-content-between">
+  <div class="title">
+    <h1>Proveedores</h1>
+  </div>
+  <div class="button">
+    <button type="button" class="btn btn-outline-success mb-3 flex-fill" data-bs-toggle="modal" data-bs-target="#addBusiness"><i class="fa-solid fa-add"></i> Agregar Proveedor</button>
+    <button type="button" class="btn btn-outline-primary mb-3 flex-fill" data-bs-toggle="modal" data-bs-target="#uploadBusiness"><i class="fa-solid fa-cloud-arrow-up"></i> Actualizar Alicuota</button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
+    <div class="card">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table id="datatable_Business" class="table table-striped nowrap" style="width:100%">
+            <caption>
+              DataTable Suppliers
+            </caption>
+            <thead>
+              <tr>
+                <th class="centered">Cuit</th>
+                <th class="centered">Empresa</th>
+                <th class="centered">Calle</th>
+                <th class="centered">No.</th>
+                <th class="centered">Localidad</th>
+                <th class="centered">Provincia</th>
+                <th class="centered">Co.Po.</th>
+                <th class="centered">Tasa %</th>
+                <th class="centered">Condicion</th>
+                <th class="centered">Actualizado</th>
+                <th class="centered">Opciones</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody_Business">
+            </tbody>  
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% block modal %}
+<!-- Modal create document-->
+<div class="modal fade" id="createRetention" tabindex="-1" aria-labelledby="createRetentionLabel" aria-hidden="true">
+  {% include "../document/document_create.html" %}
+</div> 
+<!-- Modal upload business-->
+<div class="modal fade" id="uploadBusiness" tabindex="-1" aria-labelledby="uploadBusinessLabel" aria-hidden="true">
+  {% include "./business_upload.html" %}
+</div>
+
+<!-- Modal update business-->
+<div class="modal fade" id="updateBusiness" tabindex="-1" aria-labelledby="updateBusinessLabel" aria-hidden="true">
+  {% include "./business_update.html" %}
+</div>
+
+<!-- Modal delete business-->
+<div class="modal fade" id="deleteBusiness" tabindex="-1" aria-labelledby="deleteBusinessLabel" aria-hidden="true">
+  {% include "./business_delete.html" %}
+</div>
+
+<!-- Modal create business-->
+<div class="modal fade" id="addBusiness" tabindex="-1" aria-labelledby="addBusinessLabel" aria-hidden="true">
+  {% include "./business_create.html" %}
+</div>
+{% endblock %}
+{% endblock %}

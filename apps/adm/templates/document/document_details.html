@@ -1,0 +1,98 @@
+{% extends '../layouts/base.html' %}
+{% block title %} Details {% endblock %}
+
+{% load static %}
+
+<!-- Custom styles for this template -->
+{% block css %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/adm-retention.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static './datatables/css/dataTables.bootstrap5.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static './datatables/css/responsive.bootstrap5.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static './datatables/css/buttons.bootstrap5.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static './datatables/css/select.bootstrap5.css' %}">
+{% endblock %}
+
+ <!-- Custom js for this template -->
+{% block js %}
+<script src="{% static './datatables/js/dataTables.js' %}"></script>
+<script src="{% static './datatables/js/dataTables.bootstrap5.js' %}"></script>
+<script src="{% static './datatables/js/dataTables.responsive.js' %}"></script>
+<script src="{% static './datatables/js/responsive.bootstrap5.js' %}"></script>
+<script src="{% static './datatables/js/dataTables.select.js' %}"></script>
+<script src="{% static './datatables/js/select.bootstrap5.js' %}"></script>
+<script src="{% static 'js/retention-index.js' %}"></script>
+{% endblock %} 
+
+
+{% block content%}
+{% block alert %}
+{% if messages %}
+  {% for message in messages %}
+  <div {% if message.tags %} id="alert" class="alert alert-{{message.tags}} {% endif %} alert-dismissible fade show" role="alert">
+    <strong>Message: </strong> {{message}}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+{% endif %}
+{% endblock %} 
+<div class="d-flex flex-row justify-content-between">
+  <div class="title">
+    <h1>Retenciones</h1>
+  </div>
+  <div class="button">
+    <a class="btn btn-outline-success mb-3 flex-fill" href="{% url 'company_details' %}">Agregar Nueva Retencion</a> 
+    <button type="button" class="btn btn-outline-primary mb-3 flex-fill" data-bs-toggle="modal" data-bs-target="#downloadRetention"><i class="fa-solid fa-download"></i> Descargar Retenciones</button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col">
+    <div class="card col py-2">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table id="datatable_retentions" class="table table-striped nowrap" style="width:100%">
+              <caption>
+                DataTable Retenciones
+              </caption>
+              <thead>
+                <tr>
+                  <th class="centered">#</th>
+                  <th class="centered">Fecha</th>
+                  <th class="centered">Cuit</th>
+		              <th class="centered">Empresa</th>
+                  <th class="centered">Tasa %</th>
+                  <th class="centered">No. Comp.</th>
+                  <th class="centered">Monto $</th>
+                  <th class="centered">Base $</th>
+                  <th class="centered">Total $</th>
+                  <th class="centered">Opciones</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody_Retentions">
+
+              </tbody>  
+            </table>
+          </div>
+        </div>
+      </div>
+  </div>
+</div>
+
+{% block modal %}
+<!-- Modal update retention-->
+<div class="modal fade" id="updateRetention" tabindex="-1" aria-labelledby="updateRetentionLabel" aria-hidden="true">
+  {% include "./retention_update.html" %}
+</div>
+
+<!-- Modal delete retention-->
+<div class="modal fade" id="deleteRetention" tabindex="-1" aria-labelledby="deleteRetentionLabel" aria-hidden="true">
+  {% include "./retention_delete.html" %}
+</div>
+
+<!-- Modal download retention-->
+<div class="modal fade" id="downloadRetention" tabindex="-1" aria-labelledby="downloadRetentionLabel" aria-hidden="true">
+  {% include "./retention_download.html" %}
+</div>
+
+{% endblock %}
+{% endblock %}

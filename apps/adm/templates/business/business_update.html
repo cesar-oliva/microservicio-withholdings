@@ -1,0 +1,133 @@
+<div class="modal-dialog modal-lg">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title" id="updateCompanyLabel">Actualizar Empresa</h5>
+    </div>
+    <div class="modal-body">
+      <form action="" id="form_company" method="POST">{% csrf_token %}
+        <div class="form-row d-flex">
+          <div class="col-md-4 mb-4 pe-2">
+            <label for="validationCustomUsername">Cuit</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="inputGroupPrepend2">#</span>
+              </div>
+              <input type="text" name ="cuit" class="form-control" id="txtUpdateCuit" aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required disabled>
+            </div>      
+          </div>
+          <div class="col-md-4 mb-4 pe-2">
+            <label for="validationCustomUsername">Condicion</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="inputGroupPrepend2">#</span>
+              </div>
+              <input type="text" name ="condition" class="form-control" id="txtUpdateCondition" aria-describedby="inputGroupPrepend2"required disabled>
+            </div>      
+          </div>
+          <div class="col-md-4 mb-4">
+            <label for="validationCustomUsername">Alicuota</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="inputGroupPrepend2">%</span>
+              </div>
+              <input type="text" name ="tax" maxlength="6" class="form-control" id="txtUpdateTax" aria-describedby="inputGroupPrepend2" disabled>
+            </div>  
+          </div>
+        </div>
+        <div class="form-row d-flex">
+          <div class="col-md-12 mb-6">
+            <label for="validationCustomUsername">Razon Social</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
+              </div>
+              <input type="text" name ="company" class="form-control" id="txtUpdateCompany" aria-describedby="inputGroupPrepend2" disabled>
+            </div>      
+          </div>
+        </div>
+        <div class="form-row d-flex">
+          <div class="col-md-8 mb-8 pe-2">
+            <label for="validationCustomUsername">Domicilio</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="inputGroupPrepend2">calle</span>
+              </div>
+              <input type="text" name ="street" class="form-control" id="txtUpdateStreet" aria-describedby="inputGroupPrepend2" required>
+            </div>      
+          </div>
+          <div class="col-md-4 mb-4 pe-2">
+            <label for="validationCustomUsername">numero</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="inputGroupPrepend2">#</span>
+              </div>
+              <input type="text" name ="number" class="form-control" id="txtUpdateNumber" aria-describedby="inputGroupPrepend2" required>
+            </div>      
+          </div>
+        </div>
+
+        <div class="form-row d-flex">
+          <div class="col-md-6 mb-6 pe-2">
+            <label for="validationCustomUsername">Localidad</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
+              </div>
+              <input type="text" name ="town" class="form-control" id="txtUpdateTown" aria-describedby="inputGroupPrepend2" required>
+            </div>      
+          </div>
+          <div class="col-md-6 mb-6">
+            <label for="validationCustomUsername">Provincia</label>
+            <div class="input-group">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
+              </div>
+              <input type="text" name ="state" class="form-control" id="txtUpdateState" aria-describedby="inputGroupPrepend2" required>
+            </div>      
+          </div>
+        </div>
+
+        <div class="form-row d-flex">
+          <div class="col-md-6 mb-6 pe-2">
+            <label for="validationCustomUsername">Provincia</label>
+            <select class="form-select" id="mark" name="mark">
+              <option value="">--</option>
+              {% for state in states %}
+                <option value={{state.id}}>{{state.description}}</option>
+          
+              {% endfor %}
+          </select>
+          </div>
+          <div class="col-md-6 mb-6">
+          <label for="validationCustomUsername">Departamento</label>
+          <select class="form-select" id="series" name="series">
+              <option value="">--</option>
+              {% for city in cities %}
+                <option value={{city.id}} data-chained="{{city.state.id}}">{{city.description}}</option>
+              {% endfor %}
+          </select>     
+          </div>  
+        </div>
+        <div class="form-row d-flex">
+          <div class="col-md-6 mb-6 pe-2">
+            <label for="validationCustomUsername">Localidad</label>
+            <select class="form-select" id="engine" name="engine">
+              <option value="">--</option>
+              {% for town in towns %}
+                <option value={{town.id}} data-chained="{{city.state.id}}{{town.city.id}}">{{town.description}}</option>
+          
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        
+        <div class="row py-4 justify-content-around">
+          <a href="{% url 'company_details' %}" class="btn btn-danger col-4">Cancelar</a>
+          <button type="submit" class="btn btn-success col-4 ms-4">Actualizar</button>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+    </div>
+  </div>
+</div>
