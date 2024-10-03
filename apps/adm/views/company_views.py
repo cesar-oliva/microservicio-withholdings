@@ -18,14 +18,12 @@ def list_companies(_request):
 def company_details(request):
     try:
         companies = Company.objects.filter(status = True)
-        towns = Town.objects.all();
-        zipes = ZipCode.objects.all();
 
-        if companies[0].date_updated.month == datetime.now().month:
-            return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today(),'towns':towns,'zipes':zipes}) 
-        else:
-            messages.error(request,'Debe actualizar las alicuotas para el mes: %s' % str(datetime.now().month))
-            return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today(),'towns':towns,'zipes':zipes})
+        # if companies[0].date_updated.month == datetime.now().month:
+        #     return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today()}) 
+        # else:
+        #     messages.error(request,'Debe actualizar las alicuotas para el mes: %s' % str(datetime.now().month))
+        return render(request, 'company/company_details.html',context ={'companies':companies,'date': date.today()})
     except Exception as e:
         messages.error(request,'Ha ocurrido un error en detalle %s' % e)
         return redirect('company_details')
