@@ -68,6 +68,7 @@ def get_record_string_before(value,long):
      
 def download_reports(request):
     try:
+        print("aqui estoy")
         if request.method == "POST":
             year =  request.POST.get('year')
             month = request.POST.get('month')
