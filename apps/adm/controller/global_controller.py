@@ -37,6 +37,9 @@ def get_record_value(value,long):
         return value
     elif long_value < long:
         return value.zfill(long)
+    elif long_value > long:
+        cant = long_value - long
+        return value[:cant]
     else:
         return "Ha ocurrido un error, la longitud del dato supera lo permitido"
         
@@ -50,6 +53,8 @@ def get_record_string_after(value,long):
         for i in range(cant):
             text = text+" "
         return value+text
+    elif long_value > long:
+        return value[:long]
     else:
         return "Ha ocurrido un error, la longitud del dato"+value+"supera lo permitido"
     
@@ -63,12 +68,14 @@ def get_record_string_before(value,long):
         for i in range(cant):
             text = " "+text
         return text+value
+    elif long_value > long:
+        cant = long_value - long
+        return value[:cant]
     else:
         return "Ha ocurrido un error, la longitud del dato"+value+"supera lo permitido"
      
 def download_reports(request):
     try:
-        print("aqui estoy")
         if request.method == "POST":
             year =  request.POST.get('year')
             month = request.POST.get('month')
@@ -169,7 +176,6 @@ def get_export_retention_to_excel(request,year,month):
         # Conviertes la lista en un dataframe
         df = pd.DataFrame(list_retention,columns=['date','document_type','cuit','name','receipt_type','letter','place_of_issue','base_calculation','tax','total_tax'])
         #df_order = df.sort_values(['date','cuit'])
-        print (df)
         # Guardas el dataframe en formato de excel
         PATH = str(settings.MEDIA_ROOT+'/documents/RETENT.xlsx')
         writer = pd.ExcelWriter(PATH,engine='xlsxwriter')
