@@ -8,7 +8,9 @@ import pandas as pd
 from django.conf import settings
 from django.contrib import messages
 from IPython.display import display
-
+import os
+import chardet
+from io import StringIO
 
 
 def get_companies():
@@ -120,6 +122,53 @@ def file_find(request,cuit, name):
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
 
+def detect_encoding(file):
+    raw_data = file.read(10000)  # Leer una muestra de 10,000 bytes
+    result = chardet.detect(raw_data)
+    return result['encoding']
+
+def file_upload(request):
+    try:
+        print('init: ' + str(timezone.now()))
+        if request.method == "POST":    
+            new_company = request.FILES['companyFile']      
+            
+            # Verificar si el archivo tiene la extensión .txt
+            if not new_company.name.lower().endswith('txt'):
+                messages.error(request, 'Formato incorrecto, se esperaba un archivo .txt')    
+                return redirect('company_details')
+            
+            # Detectar la codificación del archivo
+            encoding = detect_encoding(new_company)
+            print(f"Detected encoding: {encoding}")
+            
+            # Leer el archivo como binario y decodificarlo con la codificación detectada
+            file_content = new_company.read().decode(encoding, errors='replace')
+            file_buffer = StringIO(file_content)  # Usar StringIO para tratar el contenido como archivo
+
+            # Abrir el archivo con la codificación detectada en la fila 4
+            df = pd.read_csv(file_buffer, header=4, delimiter='\t', encoding=encoding, index_col=None)
+
+            print(df)
+            
+            # Asignar nombre al nuevo archivo de texto con la fecha actual
+            date_dt = timezone.now().strftime('%m-%Y')
+            file_path = os.path.join(settings.MEDIA_ROOT, 'documents', f'ACREDITAN_{date_dt}.txt')
+
+            # Guardar el DataFrame como archivo .txt
+            df.to_csv(file_path, sep='\t', encoding='ISO-8859-1', index=False)
+
+            list = create_list()  
+            msj = refresh_company(list)
+            messages.success(request, msj)
+            print('finish: ' + str(timezone.now()))
+            return redirect('company_details')
+
+    except Exception as e:
+        messages.error(request, f'Ha ocurrido un error: {str(e)}')
+        return redirect('company_details')
+""" 
+LINUX
 def file_upload(request):
     try:
         print('init: '+str(timezone.now()))
@@ -143,7 +192,7 @@ def file_upload(request):
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('company_details')
-
+ """
 def delete_company(request, cuit):
     try:
         company= Company.objects.get(cuit= cuit)
