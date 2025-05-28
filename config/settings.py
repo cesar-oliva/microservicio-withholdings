@@ -33,7 +33,7 @@ DEBUG = True
 DATE_INPUT_FORMATS = ["%Y%m%d"]
 USE_L10N = False
 
-ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1']
+ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1','192.168.20.253']
 
 # Application definition
 
@@ -98,7 +98,15 @@ DATABASES = {
         'PORT': os.getenv('DB_PORT')
     }
 }
-
+# DATABASES = {
+    # "default": {
+        # "ENGINE": "django.db.backends.sqlite3",
+        # # ...
+        # "OPTIONS": {
+            # "init_command": "PRAGMA synchronous=3; PRAGMA cache_size=2000;",
+        # },
+    # }
+# }
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators

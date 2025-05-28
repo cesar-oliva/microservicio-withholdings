@@ -4,7 +4,7 @@
       <h5 class="modal-title" id="createRetentionLabel">Nueva Retencion</h5>
     </div>
     <div class="modal-body">
-      <form action="{% url 'retention_add' %}" id="form_retention" method="POST">{% csrf_token %}
+      <form action="{% url 'retention_add' %}" id="form_retention" method="POST" onsubmit="handleSubmit(event)">{% csrf_token %}
         <div class="form-row py-2 d-flex">
           <div class="col-md-4 mb-4 pe-2">
             <label for="validationCustomUsername">Fecha</label>
@@ -152,7 +152,7 @@
         </div>
         <div class="row py-2 justify-content-around">
           <a href="{% url 'company_details' %}" class="btn btn-outline-danger col-4 ms-4">Cancelar</a>
-          <button type="submit" class="btn btn-outline-success col-4 ms-4">Generar</button>
+          <button type="submit" class="btn btn-outline-success col-4 ms-4" id="submitButton">Generar</button>
         </div>
       </form>
     </div>
@@ -160,4 +160,30 @@
     </div>
   </div>
 </div>
-  
+
+<script>
+  function handleSubmit(event) {
+    // Prevenir el comportamiento por defecto para que podamos deshabilitar el formulario
+    event.preventDefault();
+
+    const form = document.getElementById('form_retention');
+    const submitButton = document.getElementById('submitButton');
+    
+   
+
+    // Cambiar el texto del botón y mostrar mensaje de carga
+    submitButton.innerHTML = 'Enviando...';
+    submitButton.disabled = true;
+
+    // Finalmente, enviar el formulario de manera tradicional
+    form.submit();
+     // Deshabilitar todos los campos excepto el token CSRF
+     const inputs = form.querySelectorAll('input, select, button');
+    inputs.forEach(input => {
+      if (input.name !== 'csrfmiddlewaretoken') {
+        input.disabled = true;
+      }
+    });
+  }
+</script>
+ 
