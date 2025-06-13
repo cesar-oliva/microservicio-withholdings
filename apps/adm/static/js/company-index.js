@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
         columnDefs: [
             { className: "centered", targets: [0, 1, 2, 3, 4, 5] },
             { orderable: false, targets: [0] },
-            { searchable: false, targets: [0, 1] },
+            { searchable: true, targets: [0, 1] },
             { visible: false, targets: [6, 7] },
             { responsivePriority: 1, targets: 0 },
             { responsivePriority: 2, targets: -1 },
