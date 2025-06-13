@@ -33,7 +33,7 @@ DEBUG = True
 DATE_INPUT_FORMATS = ["%Y%m%d"]
 USE_L10N = False
 
-ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1','192.168.20.253']
+ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1']
 
 # Application definition
 
