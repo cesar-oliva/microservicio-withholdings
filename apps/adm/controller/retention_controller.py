@@ -79,7 +79,7 @@ def add_retention(request):
 
 def get_all_retention(request):
     try:
-        retentions = Retention.objects.filter(status=True)
+        retentions = Retention.objects.all().order_by('-number')[:100]
         context = {
             'retentions': retentions
         }

@@ -14,6 +14,12 @@ const dataTableOptions = {
  /*Datatable initialization*/
  $('#datatable_retentions').DataTable({
     dataTableOptions,
+    columnDefs: [{ width: '20%', targets: 4 }],
+    columautoWidth: false,
+    /*serverSide:true,*/
+    processing: true,
+    /*deferRender: true, */          
+    iDisplayLength: 10,
     select: true,
     responsive: true,
     columnDefs: [
@@ -41,6 +47,9 @@ const dataTableOptions = {
             "previous": "Anterior"
         }
       },
+      initComplete: function() {
+        document.getElementById("retention-table-wrapper").style.opacity = 1;
+    }
  });
  
 /*Get the value of a datatable for update*/

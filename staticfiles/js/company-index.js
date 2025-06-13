@@ -1,4 +1,6 @@
 
+
+alert("Hola, esto es una prueba de alerta.");
 /*Datatable parameters*/
 const dataTableOptions = {
     columnDefs: [
@@ -41,6 +43,7 @@ $('#datatable_Companies').DataTable({
           "previous": "Anterior"
       }
     },
+    
 });
 
 

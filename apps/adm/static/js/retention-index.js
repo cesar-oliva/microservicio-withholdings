@@ -18,7 +18,7 @@ const dataTableOptions = {
     columautoWidth: false,
     /*serverSide:true,*/
     processing: true,
-    deferRender: true,           
+    /*deferRender: true, */          
     iDisplayLength: 10,
     select: true,
     responsive: true,
@@ -47,6 +47,9 @@ const dataTableOptions = {
             "previous": "Anterior"
         }
       },
+      initComplete: function() {
+        document.getElementById("retention-table-wrapper").style.opacity = 1;
+    }
  });
  
 /*Get the value of a datatable for update*/
