@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
             { className: "centered", targets: [0, 1, 2, 3, 4, 5] },
             { orderable: false, targets: [0] },
             { searchable: true, targets: [0, 1] },
-            { visible: false, targets: [6, 7] },
+            { visible: true, targets: [6,7] },
             { responsivePriority: 1, targets: 0 },
             { responsivePriority: 2, targets: -1 },
             { width: '20%', targets: 4 },
@@ -38,6 +38,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 "previous": "Anterior"
             }
         },
+        scrollY: '400px',  // altura fija para la tabla, scroll aparece si el contenido supera esa altura
+        scrollCollapse: true, // si hay menos filas que la altura, colapsa el espacio
         initComplete: function () {
             console.log("✅ Tabla inicializada");
             const wrapper = document.getElementById("companies-table-wrapper");
@@ -58,13 +60,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-/*Calculate the tax when adding the base*/
-$("#txtBase").change(function(){
-    var totalTaxcontrol = document.querySelector('#txtTotal');
-    var base =  parseFloat(document.getElementById("txtBase").value.replace(",","").replace(",","").replace(",",""));
-    var tax =  parseFloat(document.getElementById("txtTax").value);
-    totalTaxcontrol.value = (base * (tax/100)).toFixed(2).toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
-}); 
 
 /* colocar la fecha en imput date*/
 window.onload = function(){
@@ -79,6 +74,13 @@ window.onload = function(){
     document.getElementById('txtDate').value=ano+"-"+mes+"-"+dia;
   }
 
+  /*Calculate the tax when adding the base*/
+$("#txtBase").change(function(){
+    var totalTaxcontrol = document.querySelector('#txtTotal');
+    var base =  parseFloat(document.getElementById("txtBase").value.replace(",","").replace(",","").replace(",",""));
+    var tax =  parseFloat(document.getElementById("txtTax").value);
+    totalTaxcontrol.value = (base * (tax/100)).toFixed(2).toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
+}); 
 
 /*Get the value of a datatable*/
 $('#tableBody_Companies').on( 'click', '#btn-modal-create', function () {
