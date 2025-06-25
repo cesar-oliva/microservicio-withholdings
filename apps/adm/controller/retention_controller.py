@@ -9,6 +9,7 @@ from django.http import HttpResponse
 from django.template.loader import get_template
 from xhtml2pdf import pisa
 from decimal import Decimal
+from django.core.paginator import Paginator
 
 
 def update_retention(request, number):
@@ -79,13 +80,14 @@ def add_retention(request):
 
 def get_all_retention(request):
     try:
-        retentions = Retention.objects.all().order_by('-number')[:100]
-        context = {
-            'retentions': retentions
-        }
-        return render(request, 'retention/retention_details.html',context)
+        retentions_list = Retention.objects.filter(status=True).order_by('-number')
+        paginator = Paginator(retentions_list, 250)  # 250 registros por página
+        page_number = request.GET.get('page')
+        retentions = paginator.get_page(page_number)
+        context = {'retentions': retentions}
+        return render(request, 'retention/retention_details.html', context)
     except Exception as e:
-        messages.error(request,'Ha ocurrido un error %s' % e)
+        messages.error(request, 'Ha ocurrido un error %s' % e)
         return redirect('retention_details')
 
 def next_retention():

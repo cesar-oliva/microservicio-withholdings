@@ -1,59 +1,65 @@
 
 
-alert("Hola, esto es una prueba de alerta.");
-/*Datatable parameters*/
-const dataTableOptions = {
-    columnDefs: [
-        {className: "centered", targets: [0,1,2,3,4,5]},
-        {orderable: false, targets: [0]},
-        {searchable: false, targets: [0,1]},
-        {visible: false, targets: [2]},
-    ],
-    pageLength: 10,
-    destroy: true,
-};
+document.addEventListener("DOMContentLoaded", function () {
 
-/*Datatable initialization*/
-$('#datatable_Companies').DataTable({
-    dataTableOptions,
-    select: true,
-    responsive: true,
-    columnDefs: [
-      { responsivePriority: 1, targets: 0 },
-      { responsivePriority: 2, targets: -1 }
-    ],
-    order: [[0,"desc"]],
-    language: {
-      "decimal": "",
-      "emptyTable": "No hay información",
-      "info": "Mostrando _START_ a _END_ de _TOTAL_ Entradas",
-      "infoEmpty": "Mostrando 0 to 0 of 0 Entradas",
-      "infoFiltered": "(Filtrado de _MAX_ total entradas)",
-      "infoPostFix": "",
-      "thousands": ",",
-      "lengthMenu": "Mostrar _MENU_ Entradas",
-      "loadingRecords": "Cargando...",
-      "processing": "Procesando...",
-      "search": "Buscar:",
-      "zeroRecords": "Sin resultados encontrados",
-      "paginate": {
-          "first": "Primero",
-          "last": "Ultimo",
-          "next": "Siguiente",
-          "previous": "Anterior"
-      }
-    },
     
+    const dataTableOptions_Companies = {
+        columnDefs: [
+            { className: "centered", targets: [0, 1, 2, 3, 4, 5] },
+            { orderable: false, targets: [0] },
+            { searchable: true, targets: [0, 1] },
+            { visible: true, targets: [6,7] },
+            { responsivePriority: 1, targets: 0 },
+            { responsivePriority: 2, targets: -1 },
+            { width: '20%', targets: 4 },
+        ],
+        pageLength: 10,
+        destroy: true,
+        processing: true,
+        responsive: true,
+        autoWidth: false,
+        iDisplayLength: 10,
+        select: true,
+        order: [[0, "desc"]],
+        language: {
+            "emptyTable": "No hay información",
+            "info": "Mostrando _START_ a _END_ de _TOTAL_ Entradas",
+            "infoEmpty": "Mostrando 0 a 0 de 0 Entradas",
+            "infoFiltered": "(Filtrado de _MAX_ total entradas)",
+            "lengthMenu": "Mostrar _MENU_ Entradas",
+            "loadingRecords": "Cargando...",
+            "processing": "Procesando...",
+            "search": "Buscar:",
+            "zeroRecords": "Sin resultados encontrados",
+            "paginate": {
+                "first": "Primero",
+                "last": "Último",
+                "next": "Siguiente",
+                "previous": "Anterior"
+            }
+        },
+        scrollY: '400px',  // altura fija para la tabla, scroll aparece si el contenido supera esa altura
+        scrollCollapse: true, // si hay menos filas que la altura, colapsa el espacio
+        initComplete: function () {
+            console.log("✅ Tabla inicializada");
+            const wrapper = document.getElementById("companies-table-wrapper");
+            if (wrapper) {
+                wrapper.style.opacity = 1;
+                console.log("🎉 Opacity cambiado a 1");
+            }
+        }
+    };
+
+    const table = document.getElementById('datatable_Companies');
+    if (table) {
+        $('#datatable_Companies').DataTable(dataTableOptions_Companies);
+    } else {
+        console.warn("⚠️ No se encontró la tabla #datatable_Companies");
+    }
 });
 
 
-/*Calculate the tax when adding the base*/
-$("#txtBase").change(function(){
-    var totalTaxcontrol = document.querySelector('#txtTotal');
-    var base =  parseFloat(document.getElementById("txtBase").value.replace(",","").replace(",","").replace(",",""));
-    var tax =  parseFloat(document.getElementById("txtTax").value);
-    totalTaxcontrol.value = (base * (tax/100)).toFixed(2).toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
-}); 
+
 
 /* colocar la fecha en imput date*/
 window.onload = function(){
@@ -68,6 +74,13 @@ window.onload = function(){
     document.getElementById('txtDate').value=ano+"-"+mes+"-"+dia;
   }
 
+  /*Calculate the tax when adding the base*/
+$("#txtBase").change(function(){
+    var totalTaxcontrol = document.querySelector('#txtTotal');
+    var base =  parseFloat(document.getElementById("txtBase").value.replace(",","").replace(",","").replace(",",""));
+    var tax =  parseFloat(document.getElementById("txtTax").value);
+    totalTaxcontrol.value = (base * (tax/100)).toFixed(2).toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
+}); 
 
 /*Get the value of a datatable*/
 $('#tableBody_Companies').on( 'click', '#btn-modal-create', function () {

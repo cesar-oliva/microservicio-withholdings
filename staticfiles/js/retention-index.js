@@ -47,6 +47,8 @@ const dataTableOptions = {
             "previous": "Anterior"
         }
       },
+      scrollY: '400px',  // altura fija para la tabla, scroll aparece si el contenido supera esa altura
+      scrollCollapse: true, // si hay menos filas que la altura, colapsa el espacio
       initComplete: function() {
         document.getElementById("retention-table-wrapper").style.opacity = 1;
     }
