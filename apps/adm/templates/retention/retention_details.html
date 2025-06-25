@@ -10,10 +10,9 @@
 <link rel="stylesheet" type="text/css" href="{% static './datatables/css/responsive.bootstrap5.css' %}">
 <link rel="stylesheet" type="text/css" href="{% static './datatables/css/buttons.bootstrap5.css' %}">
 <link rel="stylesheet" type="text/css" href="{% static './datatables/css/select.bootstrap5.css' %}">
-
 {% endblock %}
 
- <!-- Custom js for this template -->
+<!-- Custom js for this template -->
 {% block js %}
 <script src="{% static './datatables/js/bootstrap.bundle.min.js' %}"></script>
 <script src="{% static './datatables/js/dataTables.js' %}"></script>
@@ -25,9 +24,7 @@
 <script src="{% static 'js/retention-index.js' %}"></script>
 {% endblock %} 
 
-
-{% block content%}
-
+{% block content %}
 {% block alert %}
 {% if messages %}
   {% for message in messages %}
@@ -37,7 +34,8 @@
   </div>
   {% endfor %}
 {% endif %}
-{% endblock %} 
+{% endblock %}
+
 <div class="d-flex flex-row justify-content-between">
   <div class="title">
     <h1>Retenciones</h1>
@@ -59,7 +57,7 @@
                   <th class="centered">#</th>
                   <th class="centered">Fecha</th>
                   <th class="centered">Cuit</th>
-		              <th class="centered">Empresa</th>
+                  <th class="centered">Empresa</th>
                   <th class="centered">Tasa %</th>
                   <th class="centered">No. Comp.</th>
                   <th class="centered">Monto $</th>
@@ -70,21 +68,21 @@
               </thead>
               <tbody id="tableBody_Retentions">
               {% for item in retentions %}
-                <tr>
-                    <td class="td-item">{{ item.number }}</td>
-                    <td class="td-item">{{ item.date }}</td>
-                    <td class="td-item">{{ item.cuit }}</td>
-		                <td class="td-item">{{ item.cuit.name}}</td>
-                    <td class="td-item">{{ item.tax}}</td>
-                    <td class="td-item">{{ item.number_receipt}}</td>
-                    <td class="td-item">{{ item.amount}}</td>
-                    <td class="td-item">{{ item.base_calculation}}</td>
-                    <td class="td-item">{{ item.total_tax}}</td>
-                    <td class="btn-icon">
-                        <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" class='btn btn-sm btn-outline-info'><i class="fa-solid fa-file-pdf"></i></a>
-                        <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateRetention"><i class="fa-solid fa-pencil"></i></button>
-                        <a id="btn-modal-delete" class='btn btn-sm btn-outline-danger' data-bs-toggle="modal" data-bs-target="#deleteRetention"><i class="fa-solid fa-trash"></i></a>
-                    </td>
+                <tr id="retention-{{ item.number }}" class="{% if not item.status %}retention-disabled{% endif %}">
+                  <td class="td-item">{{ item.number }}</td>
+                  <td class="td-item">{{ item.date }}</td>
+                  <td class="td-item">{{ item.cuit }}</td>
+                  <td class="td-item">{{ item.cuit.name}}</td>
+                  <td class="td-item">{{ item.tax}}</td>
+                  <td class="td-item">{{ item.number_receipt}}</td>
+                  <td class="td-item">{{ item.amount}}</td>
+                  <td class="td-item">{{ item.base_calculation}}</td>
+                  <td class="td-item">{{ item.total_tax}}</td>
+                  <td class="btn-icon">
+                      <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" class="btn btn-sm btn-outline-info" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-file-pdf"></i></a>
+                      <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateRetention" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-pencil"></i></button>
+                      <a id="btn-modal-delete" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteRetention" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-trash"></i></a>
+                  </td>
                 </tr>
               {% endfor %}
               </tbody>  
@@ -96,7 +94,6 @@
 </div>
 
 {% block modal %}
-
 <!-- Modal update retention-->
 <div class="modal fade" id="updateRetention" tabindex="-1" aria-labelledby="updateRetentionLabel" aria-hidden="true">
   {% include "./retention_update.html" %}
@@ -111,7 +108,6 @@
 <div class="modal fade" id="downloadRetention" tabindex="-1" aria-labelledby="downloadRetentionLabel" aria-hidden="true">
   {% include "./retention_download.html" %}
 </div>
-
 {% endblock %}
 
 {% endblock %}

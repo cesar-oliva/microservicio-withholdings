@@ -31,3 +31,15 @@ td{
     margin: 10px;
 }
 
+/* Clase para resaltar las filas deshabilitadas */
+.retention-disabled {
+    background-color:rgb(209, 136, 142) !important;
+    opacity: 0.7; /* Opacidad para dar la sensación de desactivado */
+}
+
+/* Desactivar interacciones en botones dentro de filas deshabilitadas */
+.retention-disabled button,
+.retention-disabled a {
+    cursor: not-allowed; /* Cambio de cursor a no permitido */
+    pointer-events: none; /* Desactiva interacciones con los botones y enlaces */
+}

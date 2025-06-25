@@ -80,7 +80,7 @@ def add_retention(request):
 
 def get_all_retention(request):
     try:
-        retentions_list = Retention.objects.filter(status=True).order_by('-number')
+        retentions_list = Retention.objects.all().order_by('-number')
         paginator = Paginator(retentions_list, 250)  # 250 registros por página
         page_number = request.GET.get('page')
         retentions = paginator.get_page(page_number)
