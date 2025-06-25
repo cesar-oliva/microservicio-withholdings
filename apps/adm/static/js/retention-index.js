@@ -82,21 +82,69 @@ $('#tableBody_Retentions').on( 'click', '#btn-modal-update', function () {
 })
 
 /*Get the value of a datatable for delete*/
-$('#tableBody_Retentions').on( 'click', '#btn-modal-delete', function () {
-    var number = $(this).closest('tr').find('td:eq(0)').text();
-    document.querySelector('#modal-message').innerHTML = `Estas seguro que quiere eliminar la retencion: ${number} ?`
-    var url = './delete/'+number
-    $('#btn-delete').attr('href',url);
-    $('#deleteRetention').modal('show');
-})
+// Asegurarnos de que el valor ingresado en el campo de la base no tenga comas
+$("#txtUpdateBase").on("input", function() {
+    // Eliminar cualquier coma mientras se escribe
+    var base = $(this).val().replace(/,/g, '');  // Eliminar cualquier coma
 
-/*Calculate the tax when adding the base*/
+    // Actualizar el valor del campo sin comas
+    $(this).val(base);
+
+    // Realizar el cálculo solo si el valor es un número válido
+    var totalTaxcontrol = document.querySelector('#txtUpdateTotal');
+    var baseValue = parseFloat(base);  // Convertir la base en número
+    var tax = parseFloat(document.getElementById("txtUpdateTax").value);
+
+    // Verificar si la base es un número válido
+    if (isNaN(baseValue)) {
+        totalTaxcontrol.value = "";  // Si no es un número, no se realiza el cálculo
+        return;
+    }
+
+    // Verificar si el impuesto es un número válido
+    if (isNaN(tax)) {
+        totalTaxcontrol.value = "";  // Si el impuesto no es válido, no se realiza el cálculo
+        return;
+    }
+
+    // Calcular el impuesto
+    var totalTax = baseValue * (tax / 100);
+
+    // Mostrar el resultado con dos decimales y agregar comas para miles
+    totalTaxcontrol.value = totalTax.toFixed(2).toString().replace(/(\d)(?=(\d{3})+\b)/g, "$1,");
+});
+
+// Prevenir que el usuario ingrese la coma directamente
+$("#txtUpdateBase").on("keydown", function(event) {
+    // Si la tecla presionada es la coma, evitar su ingreso
+    if (event.key === ',' || event.keyCode === 188) {
+        event.preventDefault();  // Impide que se ingrese la coma
+    }
+});
+
+/* 
 $("#txtUpdateBase").change(function(){
     var totalTaxcontrol = document.querySelector('#txtUpdateTotal');
     var base =  parseFloat(document.getElementById("txtUpdateBase").value.replace(",","").replace(",","").replace(",",""));
     var tax =  parseFloat(document.getElementById("txtUpdateTax").value);
     totalTaxcontrol.value = (base * (tax/100)).toFixed(2).toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
-}); 
+}); */ 
+
+/* $("#txtUpdateBase").on("input", function() {
+    var totalTaxcontrol = document.querySelector('#txtUpdateTotal');
+    var base = parseFloat(document.getElementById("txtUpdateBase").value.replace(/,/g, ""));
+    if (isNaN(base)) {
+        totalTaxcontrol.value = ""; // Si no es un número, no se realiza el cálculo
+        return;
+    }
+    var tax = parseFloat(document.getElementById("txtUpdateTax").value);
+    if (isNaN(tax)) {
+        totalTaxcontrol.value = ""; // Si el impuesto no es válido, no se realiza el cálculo
+        return;
+    }
+    var totalTax = base * (tax / 100);
+    totalTaxcontrol.value = totalTax.toFixed(2).toString().replace(/(\d)(?=(\d{3})+\b)/g, "$1,");
+}); */
 
 $('#alert').fadeIn();     
   setTimeout(function() {

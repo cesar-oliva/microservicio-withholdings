@@ -75,12 +75,54 @@ window.onload = function(){
   }
 
   /*Calculate the tax when adding the base*/
-$("#txtBase").change(function(){
+$("#txtBase").on("input", function() {
+    // Eliminar comas automáticamente mientras se escribe
+    var base = $(this).val().replace(/,/g, '');  // Eliminar cualquier coma
+
+    // Actualizar el valor del campo sin comas
+    $(this).val(base);
+
+    // Realizar el cálculo solo si el valor es un número válido
+    var totalTaxcontrol = document.querySelector('#txtTotal');
+    var baseValue = parseFloat(base);  // Convertir la base en número
+    var tax = parseFloat(document.getElementById("txtTax").value);
+
+    // Verificar si la base es un número válido
+    if (isNaN(baseValue)) {
+        totalTaxcontrol.value = "";  // Si no es un número, no se realiza el cálculo
+        return;
+    }
+
+    // Verificar si el impuesto es un número válido
+    if (isNaN(tax)) {
+        totalTaxcontrol.value = "";  // Si el impuesto no es válido, no se realiza el cálculo
+        return;
+    }
+
+    // Calcular el impuesto
+    var totalTax = baseValue * (tax / 100);
+
+    // Mostrar el resultado con dos decimales y agregar comas para miles
+    totalTaxcontrol.value = totalTax.toFixed(2).toString().replace(/(\d)(?=(\d{3})+\b)/g, "$1,");
+});
+
+// Prevenir que el usuario ingrese la coma directamente
+$("#txtBase").on("keydown", function(event) {
+    // Si la tecla presionada es la coma, evitar su ingreso
+    if (event.key === ',' || event.keyCode === 188) {
+        event.preventDefault();  // Impide que se ingrese la coma
+    }
+});
+
+
+/* 
+  $("#txtBase").change(function(){
     var totalTaxcontrol = document.querySelector('#txtTotal');
     var base =  parseFloat(document.getElementById("txtBase").value.replace(",","").replace(",","").replace(",",""));
     var tax =  parseFloat(document.getElementById("txtTax").value);
     totalTaxcontrol.value = (base * (tax/100)).toFixed(2).toString().replace(/(\d)(?:(?=\d+(?=[^\d.]))(?=(?:[0-9]{3})+\b)|(?=\d+(?=\.))(?=(?:[0-9]{3})+(?=\.)))/g, "$1,");
 }); 
+ */
 
 /*Get the value of a datatable*/
 $('#tableBody_Companies').on( 'click', '#btn-modal-create', function () {
