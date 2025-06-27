@@ -11,7 +11,9 @@ from IPython.display import display
 import os
 import chardet
 from io import StringIO
-from django.http import JsonResponse
+from django.http import JsonResponse # si tenés esa función
+import threading
+from apps.adm.globals import company_dict
 
 
 def get_companies():
@@ -128,7 +130,7 @@ def detect_encoding(file):
     result = chardet.detect(raw_data)
     return result['encoding']
 
-def file_upload(request):
+def file_upload(request): 
     try:
         print('init: ' + str(timezone.now()))
         if request.method == "POST":    
@@ -158,6 +160,9 @@ def file_upload(request):
 
             # Guardar el DataFrame como archivo .txt
             df.to_csv(file_path, sep='\t', encoding='ISO-8859-1', index=False)
+            
+             # 🧵 Ejecutar procesamiento en segundo plano
+            threading.Thread(target=process_company_file).start()
 
             list = create_list()  
             msj = refresh_company(list)
@@ -205,7 +210,7 @@ def delete_company(request, cuit):
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('company_details') 
     
-def search_company(request):
+""" def search_company(request):
     if request.method == 'POST':
         try:
             cuit = request.POST.get('cuit')
@@ -225,7 +230,7 @@ def search_company(request):
         except Exception as e:
             return JsonResponse({'status': 'danger', 'message': f'Ha ocurrido un error: {e}'})
     return JsonResponse({'status': 'warning', 'message': 'Método no permitido'}, status=405)  
-    
+     """
 def create_list():
     date_dt = datetime.today().strftime('%m-%Y')
     df = pd.read_csv(settings.MEDIA_ROOT+'/documents/ACREDITAN_'+date_dt+'.txt',header=4,delimiter=";", encoding='ISO-8859-1') 
@@ -234,9 +239,6 @@ def create_list():
     for index, row in df.iterrows():
         list.append((str(row[0][0:11]),str(row[0][40:191]).strip(),str(row[0][16:18]),str(row[0][192:198]).strip()))
     #ordeno la lista por el primer campo [0] 
-    
-    
-      
     return sorted(list, key=lambda lis:lis[0]) 
 
 def search_element(list, cuit):
@@ -283,3 +285,68 @@ def refresh_company(list):
         return 'Data update was successfull'
     except Exception as e:
         return 'An error occurred: %s' % e
+
+def process_company_file():
+    try:
+        date_dt = datetime.today().strftime('%m-%Y')
+        file_path = os.path.join(settings.MEDIA_ROOT, f'documents/ACREDITAN_{date_dt}.txt')
+        df = pd.read_csv(file_path, header=4, delimiter="\t", encoding='ISO-8859-1')
+
+        temp_dict = {}
+        for index, row in df.iterrows():
+            cuit = str(row.iloc[0][0:11])
+            name = str(row.iloc[0][40:191]).strip()
+            cod  = str(row.iloc[0][16:18])
+            other = str(row.iloc[0][192:198]).strip()
+            temp_dict[cuit] = (cuit, name, cod, other)
+
+        # Actualizar el diccionario global
+        company_dict.clear()
+        company_dict.update(temp_dict)
+        print("✔️ Diccionario actualizado en segundo plano")
+
+    except Exception as e:
+        print(f"❌ Error al procesar el archivo: {e}")
+        
+def search_company_opt(request): 
+    if request.method == 'POST':
+        try:
+            cuit = request.POST.get('cuit')
+
+            company_data = company_dict.get(cuit)
+            
+            if not company_data:
+                # Si no está en el diccionario, devuelvo el caso especial
+                return JsonResponse({
+                    'status': 'warning',
+                    'message': f'El CUIT {cuit} no está en el listado. Se aplica la alícuota más alta.',
+                    'data': {'condition': 'SP', 'cuit': cuit}
+                })
+            
+            # Ejemplo: extraigo información relevante del registro
+            _, name, cod, tax = company_data
+
+            context = {
+                'condition': 'OK',
+                'name': name,
+                'tax': tax,
+                'cuit': cuit,
+                'cod': cod
+            }
+
+            return JsonResponse({
+                'status': 'success',
+                'message': f'CUIT {cuit} encontrado. Alícuota: {tax}%',
+                'data': context
+            })
+
+        except Exception as e:
+            return JsonResponse({
+                'status': 'danger',
+                'message': f'Ha ocurrido un error: {e}'
+            })
+    
+    return JsonResponse({
+        'status': 'warning',
+        'message': 'Método no permitido'
+    }, status=405)

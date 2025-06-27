@@ -1,4 +1,8 @@
 @echo off
+
+echo Deteniendo servidor Django...
+taskkill /F /IM python.exe /T
+
 cd C:\Projects\django-lubresrl
 
 call .lubre\Scripts\activate.bat

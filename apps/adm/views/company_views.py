@@ -22,6 +22,6 @@ def company_delete(request, cuit):
     return delete_company(request, cuit)
 @login_required
 def company_search(request):
-    return search_company(request)
+    return search_company_opt(request)
 
 
