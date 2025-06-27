@@ -15,7 +15,38 @@
         </div>
       </form>
     </div>
-    <div class="modal-footer">
+    <div id="progressContainer" class="my-3" style="display:none;">
+        Actualizando...
+      <div class="progress" style="height: 20px;">
+        <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 0%"></div>
+      </div>
     </div>
   </div>
 </div>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form[action="{% url "company_upload" %}"]');
+    const progressContainer = document.getElementById('progressContainer');
+    const progressBar = document.getElementById('progressBar');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // prevenir el submit normal para simular progreso
+
+      progressContainer.style.display = 'block';
+      progressBar.style.width = '0%';
+
+      let width = 0;
+      const interval = setInterval(() => {
+        if (width >= 100) {
+          clearInterval(interval);
+          form.submit(); // enviar realmente el form cuando llegue a 100%
+        } else {
+          width += 10; // ajustá la velocidad si querés
+          progressBar.style.width = width + '%';
+        }
+      }, 3000);
+    });
+  });
+</script>

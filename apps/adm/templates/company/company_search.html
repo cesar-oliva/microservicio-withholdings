@@ -1,21 +1,107 @@
 <div class="modal-dialog">
   <div class="modal-content">
     <div class="modal-header">
-      <h5 class="modal-title" id="uploadCompanyLabel">Buscar alicuota Proveedor</h5>
+      <h5 class="modal-title" id="searchCompanyLabel">Búsqueda</h5>
       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
     </div>
+
     <div class="modal-body">
-      <form action="{% url 'company_upload' %}" method="POST" enctype="multipart/form-data">{% csrf_token %}
-        <div class="mb-3">
-          <input class="form-control" type="file" name="companyFile" required> 
-        </div>
-        <div class="row justify-content-around">
-          <a href="{% url 'company_details' %}" class="btn btn-outline-danger col-4 ms-4">Cancelar</a>
-          <button type="submit" class="btn btn-outline-success col-4 ms-4">Agregar a Proveedores</button>
+      <form id="searchForm" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <label for="companyCuit" class="form-label">Ingrese el CUIT del Proveedor</label>
+        
+        <div class="d-flex align-items-center mb-3">
+          <input 
+            class="form-control me-2 w-50" 
+            type="text" 
+            name="cuit" 
+            id="txtSearchCuit" 
+            value="{{ context.cuit }}" 
+            aria-describedby="inputGroupPrepend2"  
+            minlength="11" 
+            maxlength="11" 
+            required
+          >
+          <button type="submit" class="btn btn-outline-secondary w-50">
+            <i class="fa-solid fa-search me-2"></i>Buscar
+          </button>
         </div>
       </form>
+      <div id="searchMessage" class="mt-3"></div>
     </div>
-    <div class="modal-footer">
+    <!-- Contenedor de búsqueda -->
+    <div id="loadingContainer" style="display: none; margin-bottom: 10px;">
+      <div style="margin-right: 10px;">Buscando...</div>
+      <div class="progress" style="height: 20px;">
+        <div id="loadingBar" class="progress-bar progress-bar-striped progress-bar-animated bg-info" role="progressbar" 
+            style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
     </div>
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('searchForm');
+  const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  const loadingContainer = document.getElementById('loadingContainer');
+  const loadingBar = document.getElementById('loadingBar');
+  const messageBox = document.getElementById('searchMessage');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    messageBox.innerHTML = ''; // limpia mensajes
+    loadingContainer.style.display = 'block';  // muestra el contenedor
+    loadingBar.style.width = '0%';
+    loadingBar.setAttribute('aria-valuenow', 0);
+
+    let progress = 0;
+    const interval = setInterval(() => {
+      if (progress < 90) { // hasta 90% para simular progreso
+        progress += 10;
+        loadingBar.style.width = progress + '%';
+        loadingBar.setAttribute('aria-valuenow', progress);
+      }
+    }, 3000); // avanza cada 300ms
+
+    const formData = new FormData(form);
+
+    fetch("{% url 'company_search' %}", {
+      method: 'POST',
+      headers: { 'X-CSRFToken': csrfToken },
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      clearInterval(interval);
+      loadingBar.style.width = '100%';
+      loadingBar.setAttribute('aria-valuenow', 100);
+
+      // Ocultar la barra inmediatamente
+      loadingContainer.style.display = 'none';
+      loadingBar.style.width = '0%';
+
+      messageBox.innerHTML = `
+        <div class="alert alert-${data.status} alert-dismissible fade show" role="alert">
+          ${data.message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      `;
+    })
+    .catch(error => {
+      clearInterval(interval);
+      loadingContainer.style.display = 'none';
+      loadingBar.style.width = '0%';
+
+      messageBox.innerHTML = `
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          Ocurrió un error en la búsqueda.
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      `;
+      console.error('Error:', error);
+    });
+  });
+});
+</script>

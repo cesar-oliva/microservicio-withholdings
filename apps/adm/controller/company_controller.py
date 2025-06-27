@@ -11,6 +11,7 @@ from IPython.display import display
 import os
 import chardet
 from io import StringIO
+from django.http import JsonResponse
 
 
 def get_companies():
@@ -202,19 +203,28 @@ def delete_company(request, cuit):
         return redirect('company_details')
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('comapny_details') 
+        return redirect('company_details') 
     
-def search_company(request,cuit):
-    try:
-        """ company= Company.objects.get(cuit= cuit)
-        company.status = False
-        company.save() """
-        messages.error(request,'Se ha eliminado con exito la empresa %s' % cuit)
-        return redirect('company_details')
-    except Exception as e:
-        messages.error(request,'Ha ocurrido un error %s' % e)
-        return redirect('comapny_details')     
-    
+def search_company(request):
+    if request.method == 'POST':
+        try:
+            cuit = request.POST.get('cuit')
+            
+            context = file_find(request, cuit, name='none')
+            if context['condition'] == "SP": 
+                return JsonResponse({
+                    'status': 'warning',
+                    'message': f'El CUIT {cuit} no está en el listado se aplica la alicuota mas alta.',
+                    'data': context
+                })
+            return JsonResponse({
+                'status': 'success',
+                'message': f'CUIT {cuit} encontrado. Alícuota: {context["tax"]}%',
+                'data': context
+            })
+        except Exception as e:
+            return JsonResponse({'status': 'danger', 'message': f'Ha ocurrido un error: {e}'})
+    return JsonResponse({'status': 'warning', 'message': 'Método no permitido'}, status=405)  
     
 def create_list():
     date_dt = datetime.today().strftime('%m-%Y')

@@ -44,6 +44,7 @@
     <h1>Proveedores</h1>
   </div>
   <div class="button">
+    <button type="button" class="btn btn-outline-secondary mb-3 flex-fill" data-bs-toggle="modal" data-bs-target="#searchCompany"><i class="fa-solid fa-search"></i> Consultar Proveedor</button>
     <button type="button" class="btn btn-outline-success mb-3 flex-fill" data-bs-toggle="modal" data-bs-target="#addCompany"><i class="fa-solid fa-add"></i> Agregar Proveedor</button>
     <button type="button" class="btn btn-outline-primary mb-3 flex-fill" data-bs-toggle="modal" data-bs-target="#uploadCompany"><i class="fa-solid fa-cloud-arrow-up"></i> Actualizar Alicuota</button>
   </div>
@@ -128,6 +129,12 @@
 <div class="modal fade" id="addCompany" tabindex="-1" aria-labelledby="addCompanyLabel" aria-hidden="true">
   {% include "./company_create.html" %}
 </div>
+
+<!-- Modal search company-->
+<div class="modal fade" id="searchCompany" tabindex="-1" aria-labelledby="searchCompanyLabel" aria-hidden="true">
+  {% include "./company_search.html" %}
+</div> 
+
 {% endblock %}
 
 
