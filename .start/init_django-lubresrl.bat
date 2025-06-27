@@ -1,13 +1,29 @@
 @echo off
 
-echo Deteniendo servidor Django...
-taskkill /F /IM python.exe /T
-
+REM Ruta del proyecto
 cd C:\Projects\django-lubresrl
 
+REM Activar entorno virtual
 call .lubre\Scripts\activate.bat
 
-REM Ejecutar el servidor en segundo plano sin abrir nueva ventana
-start "" /B python manage.py runserver 192.168.20.253:8081 >nul 2>&1
+REM Iniciar servidor Django en ventana minimizada (independiente)
+start "" /MIN python manage.py runserver 192.168.20.253:8081
 
+echo Esperando a que el servidor esté listo...
+
+:WAITLOOP
+timeout /t 2 >nul
+
+REM Usar curl para probar la conexión (si no está instalado, podés usar PowerShell Invoke-WebRequest)
+curl --silent --head http://192.168.20.253:8081/ >nul 2>&1
+if %errorlevel%==0 (
+    echo Servidor Django activo y listo.
+    goto END
+) else (
+    echo Esperando servidor...
+    goto WAITLOOP
+)
+
+:END
+echo Cerrando consola.
 exit

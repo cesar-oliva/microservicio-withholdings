@@ -70,8 +70,8 @@ def add_company(request):
             zip = request.POST.get('zip')
             town = request.POST.get('town')
             state = request.POST.get('state')
-            
-            value = file_find(request,cuit, name)
+
+            value = file_find_dict(request,cuit, name)
 
             company = Company.objects.create(
                 cuit = cuit,
@@ -152,7 +152,7 @@ def file_upload(request):
             # Abrir el archivo con la codificación detectada en la fila 4
             df = pd.read_csv(file_buffer, header=4, delimiter='\t', encoding=encoding, index_col=None)
 
-            print(df)
+     
             
             # Asignar nombre al nuevo archivo de texto con la fecha actual
             date_dt = timezone.now().strftime('%m-%Y')
@@ -350,3 +350,37 @@ def search_company_opt(request):
         'status': 'warning',
         'message': 'Método no permitido'
     }, status=405)
+    
+def file_find_dict(request, cuit, name):
+    try:
+        company_data = company_dict.get(cuit)
+
+        if company_data:
+            _, real_name, condition, raw_tax = company_data
+
+            if raw_tax == "-----":
+                tax = Decimal('0.00')
+            else:
+                tax = Decimal(str(raw_tax))
+
+            context = {
+                'cuit': cuit,
+                'name': real_name,
+                'condition': condition,
+                'tax': tax
+            }
+        else:
+            # No está en el diccionario
+            tax = Decimal('7.00')
+            context = {
+                'cuit': cuit,
+                'name': name,
+                'condition': "SP",
+                'tax': tax
+            }
+
+        return context
+
+    except Exception as e:
+        messages.error(request, f'Ha ocurrido un error: {e}')
+        return None
