@@ -10,6 +10,7 @@ from django.contrib import messages
 from IPython.display import display
 import os
 import chardet
+import time
 from io import StringIO
 from django.http import JsonResponse # si tenés esa función
 import threading
@@ -91,7 +92,7 @@ def add_company(request):
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('company_details')
-
+""" 
 def file_find(request,cuit, name):
     try: 
         list = create_list()
@@ -123,7 +124,7 @@ def file_find(request,cuit, name):
                 }
         return(context) 
     except Exception as e:
-        messages.error(request,'Ha ocurrido un error %s' % e)
+        messages.error(request,'Ha ocurrido un error %s' % e) """
 
 def detect_encoding(file):
     raw_data = file.read(10000)  # Leer una muestra de 10,000 bytes
@@ -162,10 +163,10 @@ def file_upload(request):
             df.to_csv(file_path, sep='\t', encoding='ISO-8859-1', index=False)
             
              # 🧵 Ejecutar procesamiento en segundo plano
-            threading.Thread(target=process_company_file).start()
-
-            list = create_list()  
-            msj = refresh_company(list)
+            process_company_file()
+            #list = create_list()  
+            msj = refresh_company()
+            time.sleep(15)
             messages.success(request, msj)
             print('finish: ' + str(timezone.now()))
             return redirect('company_details')
@@ -231,7 +232,7 @@ def delete_company(request, cuit):
             return JsonResponse({'status': 'danger', 'message': f'Ha ocurrido un error: {e}'})
     return JsonResponse({'status': 'warning', 'message': 'Método no permitido'}, status=405)  
      """
-def create_list():
+""" def create_list():
     date_dt = datetime.today().strftime('%m-%Y')
     df = pd.read_csv(settings.MEDIA_ROOT+'/documents/ACREDITAN_'+date_dt+'.txt',header=4,delimiter=";", encoding='ISO-8859-1') 
     #guardar los datos en un array
@@ -253,8 +254,8 @@ def search_element(list, cuit):
             init = flat+1
         elif list[flat][0]> cuit:
             finish = flat-1
-    return -1
-
+    return -1 """
+""" 
 def refresh_company(list):
     try:
         company = Company.objects.all()
@@ -284,7 +285,45 @@ def refresh_company(list):
                 item.save()  
         return 'Data update was successfull'
     except Exception as e:
-        return 'An error occurred: %s' % e
+        return 'An error occurred: %s' % e """
+
+def refresh_company():
+    try:
+        company_queryset = Company.objects.all()
+
+        for item in company_queryset:
+            cuit = item.cuit
+
+            if cuit in company_dict:
+                new_cuit, new_name, new_condition, new_tax = company_dict[cuit]
+
+                item.cuit = new_cuit
+                item.name = new_name
+                item.condition = new_condition
+
+                # Asegurarse de que tax sea Decimal
+                if not isinstance(new_tax, Decimal):
+                    new_tax = Decimal(new_tax)
+
+                if new_condition == "CM":
+                    item.tax = new_tax / 2
+                    print(f"Updating {cuit}: {new_name}, Condition: {new_condition}, Tax reduced: {item.tax}")
+                else:
+                    item.tax = new_tax
+                    print(f"Updating {cuit}: {new_name}, Condition: {new_condition}, Tax: {item.tax}")
+
+            else:
+                item.condition = "SP"
+                item.tax = Decimal('7.00')
+                print(f"CUIT {cuit} not found in dictionary, setting to SP with tax 7.00")
+
+            item.date_updated = timezone.now()
+            item.save()
+
+        return 'Data update was successful'
+
+    except Exception as e:
+        return f'An error occurred: {e}'
 
 def process_company_file():
     try:
@@ -296,15 +335,18 @@ def process_company_file():
         for index, row in df.iterrows():
             cuit = str(row.iloc[0][0:11])
             name = str(row.iloc[0][40:191]).strip()
-            cod  = str(row.iloc[0][16:18])
-            other = str(row.iloc[0][192:198]).strip()
-            temp_dict[cuit] = (cuit, name, cod, other)
+            cond  = str(row.iloc[0][16:18])
+            tax = str(row.iloc[0][192:198]).strip()
+            
+            if tax == '-----':
+                tax = Decimal('0.00')
+                
+            temp_dict[cuit] = (cuit, name, cond, tax)
 
         # Actualizar el diccionario global
         company_dict.clear()
         company_dict.update(temp_dict)
         print("✔️ Diccionario actualizado en segundo plano")
-
     except Exception as e:
         print(f"❌ Error al procesar el archivo: {e}")
         
@@ -312,33 +354,42 @@ def search_company_opt(request):
     if request.method == 'POST':
         try:
             cuit = request.POST.get('cuit')
-
             company_data = company_dict.get(cuit)
             
             if not company_data:
                 # Si no está en el diccionario, devuelvo el caso especial
                 return JsonResponse({
                     'status': 'warning',
-                    'message': f'El CUIT {cuit} no está en el listado. Se aplica la alícuota más alta.',
+                    'message': f'El CUIT {cuit} no está en el listado. Se aplica la alícuota más alta 7%.',
                     'data': {'condition': 'SP', 'cuit': cuit}
                 })
             
             # Ejemplo: extraigo información relevante del registro
-            _, name, cod, tax = company_data
-
+            _, name, cond, tax = company_data
+          
             context = {
                 'condition': 'OK',
                 'name': name,
                 'tax': tax,
                 'cuit': cuit,
-                'cod': cod
+                'cond': cond
             }
 
-            return JsonResponse({
-                'status': 'success',
-                'message': f'CUIT {cuit} encontrado. Alícuota: {tax}%',
-                'data': context
-            })
+            if(cond == 'CM'):
+                aliquota_reducida = Decimal(tax) / 2
+                return JsonResponse({
+                    'status': 'success',
+                    'message': f'CUIT {cuit} encontrado. Alícuota reducida por CM: {aliquota_reducida}%',
+                    'data': context
+                })
+            else:
+                aliquota_normal = Decimal(tax)
+                return JsonResponse({
+                    'status': 'success',
+                    'message': f'CUIT {cuit} encontrado. Alícuota: {aliquota_normal}%',
+                    'data': context
+                })
+
 
         except Exception as e:
             return JsonResponse({

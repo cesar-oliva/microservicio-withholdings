@@ -136,10 +136,10 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-create', function () {
     $('#txtCompany').val(company);
     $('#txtAddress').val(address);
     $('#txtNumber').val(number);
-    if(condition == 'CM')
+/*     if(condition == 'CM')
         $('#txtTax').val(tax/2);
-    else
-        $('#txtTax').val(tax);
+    else */
+    $('#txtTax').val(tax);
     document.querySelector('#txtReceipt').focus();
 })
 
