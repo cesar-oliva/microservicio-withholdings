@@ -47,8 +47,6 @@ INSTALLED_APPS = [
     'fontawesomefree',
     'import_export',
     # my apps
-    'main',
-    'rrhh',
     'adm',
 ]
 

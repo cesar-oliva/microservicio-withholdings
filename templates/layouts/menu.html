@@ -5,7 +5,7 @@
         <a href="{% url 'adm_home' %}">
             <i class="fa fa-home fa-2x icon"  title="Home" ></i>
             <span class="text nav-text">
-            Home
+            Inicio
             </span>
         </a>
     </li>
@@ -13,7 +13,7 @@
         <a href="{% url 'company_details' %}">
             <i class="fa fa-globe fa-2x icon" title="Proveedores"></i>
             <span class="text nav-text">
-            Companies
+            Proveedores
             </span>
         </a>
     </li>
@@ -21,7 +21,15 @@
         <a href="{% url 'retention_details' %}">
             <i class="fa fa-book fa-2x icon" title="Retenciones"></i>
             <span class="text nav-text">
-            Retentions
+            Retenciones
+            </span>
+        </a>
+    </li>
+    <li class="has-subnav">
+        <a href="{% url 'company_search' %}">
+            <i class="fa fa-search fa-2x icon" title="Consultas"></i>
+            <span class="text nav-text">
+            Consultas
             </span>
         </a>
     </li>
@@ -82,7 +90,7 @@
         <a href="{% url 'logout' %}">
             <i class="fa fa-power-off fa-2x icon" title="Salir"></i>
             <span class="text nav-text">
-            Logout
+            Salir
             </span>
         </a>
     </li> 

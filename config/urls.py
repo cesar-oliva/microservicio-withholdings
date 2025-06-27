@@ -28,7 +28,6 @@ urlpatterns = [
     path('logout/', views.farewell, name="logout"),
     path('',include('apps.adm.urls')),
     path('adm/', include('apps.adm.urls')),
-    path('rrhh/', include('apps.rrhh.urls')),
     re_path(r'media/(?P<path>.*)$',serve,{'document_root':settings.MEDIA_ROOT}),
     re_path(r'^favicon\.ico$',RedirectView.as_view(url='/static/assets/icon/favicon.ico')),    
 ]

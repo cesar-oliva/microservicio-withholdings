@@ -203,7 +203,19 @@ def delete_company(request, cuit):
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('comapny_details') 
-                
+    
+def search_company(request,cuit):
+    try:
+        """ company= Company.objects.get(cuit= cuit)
+        company.status = False
+        company.save() """
+        messages.error(request,'Se ha eliminado con exito la empresa %s' % cuit)
+        return redirect('company_details')
+    except Exception as e:
+        messages.error(request,'Ha ocurrido un error %s' % e)
+        return redirect('comapny_details')     
+    
+    
 def create_list():
     date_dt = datetime.today().strftime('%m-%Y')
     df = pd.read_csv(settings.MEDIA_ROOT+'/documents/ACREDITAN_'+date_dt+'.txt',header=4,delimiter=";", encoding='ISO-8859-1') 

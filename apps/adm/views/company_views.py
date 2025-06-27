@@ -20,5 +20,8 @@ def company_find_file(request):
 @login_required
 def company_delete(request, cuit):
     return delete_company(request, cuit)
+@login_required
+def company_search(request, cuit):
+    return search_company(request, cuit)
 
 
