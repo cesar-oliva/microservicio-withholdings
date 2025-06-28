@@ -49,6 +49,21 @@
   const loadingBar = document.getElementById('loadingBar');
   const messageBox = document.getElementById('searchMessage');
 
+  const modal = document.getElementById('searchCompanyLabel').closest('.modal');
+
+  modal.addEventListener('show.bs.modal', function () {
+    // Limpiar el campo de texto
+    document.getElementById('txtSearchCuit').value = '';
+    
+    // Limpiar mensajes
+    document.getElementById('searchMessage').innerHTML = '';
+
+    // Resetear barra de carga si fuera necesario
+    loadingContainer.style.display = 'none';
+    loadingBar.style.width = '0%';
+    loadingBar.setAttribute('aria-valuenow', 0);
+  });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     messageBox.innerHTML = ''; // limpia mensajes

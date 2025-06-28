@@ -166,7 +166,7 @@ def file_upload(request):
             process_company_file()
             #list = create_list()  
             msj = refresh_company()
-            time.sleep(15)
+  
             messages.success(request, msj)
             print('finish: ' + str(timezone.now()))
             return redirect('company_details')
