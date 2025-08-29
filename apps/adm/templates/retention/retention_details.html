@@ -81,7 +81,18 @@
                   <td class="btn-icon">
                       <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" class="btn btn-sm btn-outline-info" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-file-pdf"></i></a>
                       <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateRetention" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-pencil"></i></button>
-                      <a id="btn-modal-delete" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteRetention" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-trash"></i></a>
+                      <a 
+                        href="#"
+                        class="btn btn-sm btn-outline-danger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteRetention"
+                        data-id="{{ item.number }}"
+                        data-name="{{ item.cuit.name }}"
+                        data-cuit="{{ item.cuit }}"
+                        data-fecha="{{ item.date }}">
+                        <i class="fa-solid fa-trash"></i>
+                      </a>
+                      {% comment %} <a id="btn-modal-delete" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteRetention" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-trash"></i></a> {% endcomment %}
                   </td>
                 </tr>
               {% endfor %}

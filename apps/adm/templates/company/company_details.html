@@ -88,7 +88,15 @@
                   <td class="btn-icon">
                     <button id="btn-modal-create" type="button" class="btn btn-sm btn-outline-info" data-bs-toggle="modal"  data-bs-target="#createRetention"><i class="fa-solid fa-file-invoice-dollar"></i></button>
                     <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateCompany"><i class="fa-solid fa-pencil"></i></button>
-                    <a id="btn-modal-delete" class='btn btn-sm btn-outline-danger' data-bs-toggle="modal" data-bs-target="#deleteCompany"><i class="fa-solid fa-trash"></i></a>
+                    <a 
+                      class="btn btn-sm btn-outline-danger btn-delete-company"
+                      data-bs-toggle="modal" 
+                      data-bs-target="#deleteCompany"
+                      data-cuit="{{ item.cuit }}"
+                      data-name="{{ item.name }}">
+                      <i class="fa-solid fa-trash"></i>
+                    </a>
+                    
                   </td>
               </tr>     
             {% endfor %}

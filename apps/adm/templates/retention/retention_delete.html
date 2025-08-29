@@ -5,11 +5,34 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <p id="modal-message"></p>
+        <p id="modal-message">¿Estás seguro que querés eliminar esta retención?</p>
       </div>
       <div class="modal-footer justify-content-around">
         <button type="button" class="btn btn-outline-danger col-4 ms-4" data-bs-dismiss="modal">Cancelar</button>
-        <a id="btn-delete" href="" type="submit" class="btn btn-outline-primary col-4 ms-4">Eliminar</a>
+        <a id="btn-delete" href="" class="btn btn-outline-primary col-4 ms-4">Eliminar</a>
       </div>
     </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const deleteModal = document.getElementById('deleteRetention');
+    const deleteButton = deleteModal.querySelector('#btn-delete');
+    const modalMessage = deleteModal.querySelector('#modal-message');
+
+    deleteModal.addEventListener('show.bs.modal', function (event) {
+      const button = event.relatedTarget;
+
+      const number = button.getAttribute('data-id');
+      const name = button.getAttribute('data-name');
+      const cuit = button.getAttribute('data-cuit');
+      const fecha = button.getAttribute('data-fecha');
+
+      // Mensaje personalizado
+      modalMessage.textContent = `¿Estás seguro que querés eliminar la retención de "${name}" (CUIT: ${cuit}) con fecha ${fecha}?`;
+
+      // URL de eliminación
+      deleteButton.href = `/adm/retention/delete/${number}`;
+    });
+  });
+</script>
