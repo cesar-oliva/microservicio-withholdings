@@ -1,4 +1,5 @@
 from io import BytesIO
+from datetime import datetime
 import json
 from django.conf import settings
 from django.contrib import messages
@@ -110,22 +111,46 @@ def delete_retention(request, number):
 def render_to_pdf(request, number):
     try:
         template_path = 'retention/retention_pdf.html'
-        retentions = Retention.objects.all()
+        
+        retention = Retention.objects.filter(number=number).first()
+        if not retention:
+            messages.error(request, f"No se encontró la retención {number}.")
+            return redirect('retention_details')
         context = {
-        'retentions': retentions.filter(number = number),
+        'retentions': [retention],
         'agent': 'LUBRE SRL',
         'cuit':'30710051859',
         'address': 'RUTA NACIONAL 9 KM 1306 ',
         'iibb': '924-404884-5'
         }
-        response = HttpResponse(content_type='application/pdf')
-        response['Content-Disposition'] = 'attachment; filename="retention.pdf"'
+        # response = HttpResponse(content_type='application/pdf')
+        # response['Content-Disposition'] = 'inline; filename="retention_6334.pdf"'
         template = get_template(template_path)
         html = template.render(context)
         result = BytesIO()
         pdf = pisa.pisaDocument(BytesIO(html.encode("ISO-8859-1")), result)
+        
         if not pdf.err:
-            return HttpResponse(result.getvalue(), content_type='application/pdf')
+            # Datos dinámicos del nombre del archivo
+            mes = retention.date.month
+            anio = retention.date.year
+            numero = retention.number
+
+            # ⚠️ Asegúrate de tener un campo en Company para el nombre
+            proveedor = getattr(retention.cuit, "name", "Proveedor")
+
+            # --- Limpieza del nombre ---
+            # 1. Reemplazar guiones bajos y puntos por espacios
+            proveedor = proveedor.replace("_", " ").replace(".", " ")
+
+            # Formato: mes-año-numero-proveedor.pdf
+            filename = f"{mes:02d}-{anio}-{numero}-{proveedor}.pdf"
+
+            # Respuesta HTTP con nombre personalizado
+            response = HttpResponse(result.getvalue(), content_type='application/pdf')
+            response['Content-Disposition'] = f'inline; filename="{filename}"'
+            return response
+
     except Exception as e:
         messages.error(request,'Ha ocurrido un error %s' % e)
         return redirect('retention_details')
