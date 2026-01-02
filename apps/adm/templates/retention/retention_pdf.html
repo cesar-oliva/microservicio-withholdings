@@ -64,7 +64,7 @@
       <div class="col-6">
       </div>
       <div class="col-6">
-         <h4 align="right">CERTIFICADO No.: <span>0001-{{item.date.year}}-{{ item.number }}</span></h4>
+         <h4 align="right">CERTIFICADO No.: <span>0001-{{item.date.year}}-{{ item.number|stringformat:"04d" }}</span></h4>
          <h4 align="right">FECHA: <span>{{ item.date }}</span></h4>
       </div>
    </div> 

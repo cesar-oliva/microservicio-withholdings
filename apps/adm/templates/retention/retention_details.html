@@ -69,7 +69,7 @@
               <tbody id="tableBody_Retentions">
               {% for item in retentions %}
                 <tr id="retention-{{ item.number }}" class="{% if not item.status %}retention-disabled{% endif %}">
-                  <td class="td-item">{{ item.number }}</td>
+                  <td class="td-item">{{ item.date.year }}-{{ item.number|stringformat:"04d" }}</td>
                   <td class="td-item">{{ item.date }}</td>
                   <td class="td-item">{{ item.cuit }}</td>
                   <td class="td-item">{{ item.cuit.name}}</td>

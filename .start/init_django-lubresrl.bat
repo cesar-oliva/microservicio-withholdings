@@ -1,29 +1,25 @@
 @echo off
 
 REM Ruta del proyecto
-cd C:\Projects\django-lubresrl
+cd /d C:\Projects\django-lubresrl
 
 REM Activar entorno virtual
-call .lubre\Scripts\activate.bat
+call .lubre\Scripts\activate.bat >nul 2>&1
 
-REM Iniciar servidor Django en ventana minimizada (independiente)
-start "" /MIN python manage.py runserver 192.168.20.253:8081
+REM Iniciar Django SIN heredar la consola
+start "" /B python manage.py runserver 192.168.20.253:8081
 
-echo Esperando a que el servidor esté listo...
-
+REM Esperar a que el servidor esté listo
 :WAITLOOP
 timeout /t 2 >nul
 
-REM Usar curl para probar la conexión (si no está instalado, podés usar PowerShell Invoke-WebRequest)
 curl --silent --head http://192.168.20.253:8081/ >nul 2>&1
 if %errorlevel%==0 (
-    echo Servidor Django activo y listo.
     goto END
 ) else (
-    echo Esperando servidor...
     goto WAITLOOP
 )
 
 :END
-echo Cerrando consola.
-exit
+REM Cerrar el BAT definitivamente
+exit /B

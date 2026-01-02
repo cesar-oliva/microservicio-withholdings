@@ -11,6 +11,8 @@ from django.template.loader import get_template
 from xhtml2pdf import pisa
 from decimal import Decimal
 from django.core.paginator import Paginator
+from datetime import date
+from django.db.models import Max
 
 
 def update_retention(request, number):
@@ -81,19 +83,31 @@ def add_retention(request):
 
 def get_all_retention(request):
     try:
-        retentions_list = Retention.objects.all().order_by('-number')
-        paginator = Paginator(retentions_list, 250)  # 250 registros por página
+        retentions_list = Retention.objects.all().order_by('-date')
+        paginator = Paginator(retentions_list, 500)
         page_number = request.GET.get('page')
         retentions = paginator.get_page(page_number)
         context = {'retentions': retentions}
         return render(request, 'retention/retention_details.html', context)
     except Exception as e:
-        messages.error(request, 'Ha ocurrido un error %s' % e)
+        messages.error(request, f'Ha ocurrido un error {e}')
         return redirect('retention_details')
 
 def next_retention():
-    next = Retention.objects.all().first()
-    return next.number+1
+    # next = Retention.objects.all().first()
+    # return next.number+1
+
+    current_year = date.today().year
+
+    last_number = (
+        Retention.objects
+        .filter(date__year=current_year)
+        .aggregate(Max('number'))['number__max']
+    )
+
+    if last_number is None:
+        return 1  # primera retención del año
+    return last_number + 1
  
 
 def delete_retention(request, number):
@@ -134,7 +148,7 @@ def render_to_pdf(request, number):
             # Datos dinámicos del nombre del archivo
             mes = retention.date.month
             anio = retention.date.year
-            numero = retention.number
+            numero = str(retention.number).zfill(4)
 
             # ⚠️ Asegúrate de tener un campo en Company para el nombre
             proveedor = getattr(retention.cuit, "name", "Proveedor")
