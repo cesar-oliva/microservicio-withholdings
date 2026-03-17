@@ -25,7 +25,7 @@ def update_retention(request, number):
             amount = Decimal(float(request.POST.get('amount').replace(",","").replace(",","").replace(",","")));           
             base_calculation = Decimal(float(request.POST.get('base').replace(",","").replace(",","").replace(",","")))
             total_tax = Decimal(float(request.POST.get('total').replace(",","").replace(",","").replace(",","")))
- 
+            
             retention = Retention.objects.get(number=number)
             retention.cuit = cuit
             retention.tax = tax

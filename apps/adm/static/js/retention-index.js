@@ -53,10 +53,11 @@ const dataTableOptions = {
         document.getElementById("retention-table-wrapper").style.opacity = 1;
     }
  });
- 
-/*Get the value of a datatable for update*/
-$('#tableBody_Retentions').on( 'click', '#btn-modal-update', function () {
-    var number = $(this).closest('tr').find('td:eq(0)').text();
+ /*Get the value of a datatable for update*/
+$('#tableBody_Retentions').on('click', '#btn-modal-update', function () {
+
+    var number = $(this).data('number');
+    console.log(number);
     var date = $(this).closest('tr').find('td:eq(1)').text();
     var cuit = $(this).closest('tr').find('td:eq(2)').text();
     var name= $(this).closest('tr').find('td:eq(3)').text();
@@ -75,11 +76,10 @@ $('#tableBody_Retentions').on( 'click', '#btn-modal-update', function () {
     $('#txtUpdateAmount').val(amount);
     $('#txtUpdateBase').val(base);
     $('#txtUpdateTotal').val(total);
-    
-    var url = './update/'+number
-    $('#form_retention_update').attr('action',url);
-    $('#updateRetention').modal('show');
-})
+
+    $('#form_retention_update').attr('action', `/adm/retention/update/${number}`);
+});
+
 
 /*Get the value of a datatable for delete*/
 // Asegurarnos de que el valor ingresado en el campo de la base no tenga comas

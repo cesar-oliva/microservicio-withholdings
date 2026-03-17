@@ -80,7 +80,24 @@
                   <td class="td-item">{{ item.total_tax}}</td>
                   <td class="btn-icon">
                       <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" class="btn btn-sm btn-outline-info" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-file-pdf"></i></a>
-                      <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateRetention" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-pencil"></i></button>
+                      {% comment %} <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateRetention" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-pencil"></i></button> {% endcomment %}
+                      <button 
+                        id="btn-modal-update" 
+                        type="button" 
+                        class="btn btn-sm btn-outline-warning" 
+                        data-bs-toggle="modal"  
+                        data-bs-target="#updateRetention"
+                        data-number="{{ item.number|stringformat:"04d" }}"
+                        data-cuit="{{ item.cuit }}"
+                        data-company="{{ item.cuit.name }}"
+                        data-receipt="{{ item.number_receipt }}"
+                        data-amount="{{ item.amount }}"
+                        data-base="{{ item.base_calculation }}"
+                        data-tax="{{ item.tax }}"
+                        data-total="{{ item.total_tax }}"
+                        {% if not item.status %} disabled {% endif %}>
+                      <i class="fa-solid fa-pencil"></i>
+                    </button>
                       <a 
                         href="#"
                         class="btn btn-sm btn-outline-danger"
