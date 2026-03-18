@@ -54,9 +54,8 @@ const dataTableOptions = {
     }
  });
  /*Get the value of a datatable for update*/
-$('#tableBody_Retentions').on('click', '#btn-modal-update', function () {
-
-    var number = $(this).data('number');
+$(document).on('click', '#tableBody_Retentions #btn-modal-update', function() {
+    var number = $(this).data('number').split('-').pop();
     console.log(number);
     var date = $(this).closest('tr').find('td:eq(1)').text();
     var cuit = $(this).closest('tr').find('td:eq(2)').text();
