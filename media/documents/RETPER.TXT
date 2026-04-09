@@ -1,96 +1,121 @@
-8020104020683BORTOLOTTI MARIO                        PJE OBISPO PIEDRABUENA                  01264SM TUCUMAN     TUCUMAN                       4000
-8020383473102NOGUERA GASTON HUGO                     BARTOLOME MITRE                         00125FAMAILLA       TUCUMAN                       4132
-8020371914162ULLA NICOLAS ANDRES                     ALVAREZ CONDARCO 1300 Dpto:5 S:7        01300SM TUCUMAN     TUCUMAN                       4000
-8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
-8030657611936SILVA SRL                               AV. COLON 120                           00120SM TUCUMAN     TUCUMAN                       4000
-8030657611936SILVA SRL                               AV. COLON 120                           00120SM TUCUMAN     TUCUMAN                       4000
-8030717027821ROBERTO SANDOVAL E HIJOS S A            MATHEU                                  00495CONCEPCION     TUCUMAN                       4146
-8030608788219SINTESIS SRL                            AV. KIRCHNER                            03200SM TUCUMAN     TUCUMAN                       4000
-8020413837635SUAREZ MATIAS IVAN                      LAS ROSAS                               00300YERBA BUENA    TUCUMAN                       4105
-8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
-8030717645800SAWA SAS                                DIEGO DE VILLARROEL                     01001SM TUCUMAN     TUCUMAN                       4000
-8030717219097SHOPPER TRADE S R L                     MARCOS PAZ                              01743SM TUCUMAN     TUCUMAN                       4000
-8030657611936SILVA SRL                               AV. COLON 120                           00120SM TUCUMAN     TUCUMAN                       4000
-8030708796065SHARE OUT S R L                         AV EJERCITO DEL NORTE                   01350SM TUCUMAN     TUCUMAN                       4000
-8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
-8030657611936SILVA SRL                               AV. COLON 120                           00120SM TUCUMAN     TUCUMAN                       4000
-8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
-8030707249850DISTRIBUIDORA FAR PEP SOCIEDAD DE HECHO RUTA 305 -KM 7,15 7 - LAS TALITAS       00001SM TUCUMAN     TUCUMAN                       4101
-8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
-8027451947996CUEVAS SOFIA ABIGAIL                    RUTA A                                  00174COLONIA TIROLESCORDOBA                       5101
-8020119107750LOPEZ LUIS ORLANDO                      LUCAS CORDOBA                           00678SM TUCUMAN     TUCUMAN                       4000
-8030688541952DISTRIBUIDORA CANION SRL                BERUTI                                  00928FAMAILLA       TUCUMAN                       4132
-8020307755786MARTINO MARIO RUBEN                     SANJOSE DE BUENA VISTA                  00000FAMAILLA       TUCUMAN                       4132
-8020402166313AGUIRRE LUIS EDUARDO                    TRES ALMACENES                          00000FAMAILLA       TUCUMAN                       4132
-8030717027821ROBERTO SANDOVAL E HIJOS S A            MATHEU                                  00495CONCEPCION     TUCUMAN                       4146
-8030717219097SHOPPER TRADE S R L                     MARCOS PAZ                              01743SM TUCUMAN     TUCUMAN                       4000
-8020383473102NOGUERA GASTON HUGO                     BARTOLOME MITRE                         00125FAMAILLA       TUCUMAN                       4132
-8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
-8030717645800SAWA SAS                                DIEGO DE VILLARROEL                     01001SM TUCUMAN     TUCUMAN                       4000
-8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
-8030542851836A B C SA                                CORDOBA                                 01177SM TUCUMAN     TUCUMAN                       4000
-8030708796065SHARE OUT S R L                         AV EJERCITO DEL NORTE                   01350SM TUCUMAN     TUCUMAN                       4000
-8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
-8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
-8020383473102NOGUERA GASTON HUGO                     BARTOLOME MITRE                         00125FAMAILLA       TUCUMAN                       4132
-8020264562423ZURITA FEDERICO LEONARDO                AV. ACONQUIJA 2343                      02343SM TUCUMAN     TUCUMAN                       4000
-8030714450928PASTORINO GLOBAL SERVICES S A           JULIO A. ROCA                           00435SM TUCUMAN     TUCUMAN                       4000
-8020232387883FEMENIAS HECTOR PABLO ARIEL             REPUBLICA DEL LIBANO                    02405SM TUCUMAN     TUCUMAN                       4000
-8030712304533ISI INSUMOS Y SERVICIOS INDUSTRIALES SRLLOMAS DE TAFI S14 MZA3 C9               00009TAFI VIEJO     TUCUMAN                       4103
-8030712085459J D G  NEUMATICOS S A                   AU JUAN D PERON Y AV CIRCUNVALACION     00001SM TUCUMAN     TUCUMAN                       4000
-8030714215309DIM TOLEDO S R L                        AV. EJERCITO DEL NORTE                  00619SM TUCUMAN     TUCUMAN                       4000
-8030715752936360 MEDIA S R L                         GUEMES 35 DPTO 2                        00000YERBA BUENA    TUCUMAN                       4107
-8020231179934CASTRO MATIAS JOSE                      ALBERDI 454                             00454SM TUCUMAN     TUCUMAN                       4000
-8030688541952DISTRIBUIDORA CANION SRL                BERUTI                                  00928FAMAILLA       TUCUMAN                       4132
-8030657611936SILVA SRL                               AV. COLON 120                           00120SM TUCUMAN     TUCUMAN                       4000
-8030717027821ROBERTO SANDOVAL E HIJOS S A            MATHEU                                  00495CONCEPCION     TUCUMAN                       4146
-8020082537830KATERYNICZ BASILIO SIMON                CONCEJAL JUSTO J. SEQUEIRA              03766ITUZAINGO      BUENOS AIRES                  1714
-8033717354899EMPRESA MAYORISTA INDUSTRIAL S  R  L    AV. ROCA                                00232SM TUCUMAN     TUCUMAN                       4000
-8020231179934CASTRO MATIAS JOSE                      ALBERDI 454                             00454SM TUCUMAN     TUCUMAN                       4000
-8020080644338ROMANO LUIS EUSEBIO                     AV. SARMIENTO                           01363SM TUCUMAN     TUCUMAN                       4000
-8020371914162ULLA NICOLAS ANDRES                     ALVAREZ CONDARCO 1300 Dpto:5 S:7        01300SM TUCUMAN     TUCUMAN                       4000
-8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
-8030542851836A B C SA                                CORDOBA                                 01177SM TUCUMAN     TUCUMAN                       4000
-8030717645800SAWA SAS                                DIEGO DE VILLARROEL                     01001SM TUCUMAN     TUCUMAN                       4000
 8020264052328ISA JAVIER ALEJANDRO                    LAPRIDA                                 00333FAMAILLA       TUCUMAN                       4132
-8030697172773PARAMERICA S A                          AUT. FAMAILLA                           00797FAMAILLA       TUCUMAN                       4132
-8020259232938MENDILAHARZU RAMIRO ELECTO              BOLIVAR                                 00556SM TUCUMAN     TUCUMAN                       4000
-8020258532075GOMEZ ALFREDO ALBERTO                   MANUELA PEDRAZA                         00864SM DE TUCUMAN  TUCUMAN                       4000
+8030708796065SHARE OUT S R L                         AV EJERCITO DEL NORTE                   01350SM TUCUMAN     TUCUMAN                       4000
 8030717219097SHOPPER TRADE S R L                     MARCOS PAZ                              01743SM TUCUMAN     TUCUMAN                       4000
+8030714875112ELECTROMECANICA DEL NOA   SERVICIOS Y VELUCAS CORDOBA                           00564SAN MIGUEL DE TTUCUMAN                       4000
+8030717645800SAWA SAS                                DIEGO DE VILLARROEL                     01001SM TUCUMAN     TUCUMAN                       4000
+8030657611936SILVA SRL                               AV. COLON 120                           00120SM TUCUMAN     TUCUMAN                       4000
+8020259232938MENDILAHARZU RAMIRO ELECTO              BOLIVAR                                 00556SM TUCUMAN     TUCUMAN                       4000
 8030707249850DISTRIBUIDORA FAR PEP SOCIEDAD DE HECHO RUTA 305 -KM 7,15 7 - LAS TALITAS       00001SM TUCUMAN     TUCUMAN                       4101
 8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
-8030709969583FOCA SOFTWARE FACTORY S.A.              PASO DE LOS ANDES                       01874MENDOZA        MENDOZA                       5500
-8020259284032SORIA WALTER FABIAN                     AV. SOLDATI                             00198SM TUCUMAN     TUCUMAN                       4000
-8020117622569SCOPEL SERGIO                           AV BELGRANO                             01858SM TUCUMAN     TUCUMAN                       4000
-8030715470078MAPA S R L                              MENDOZA                                 04088SM TUCUMAN     TUCUMAN                       4000
-8027325668607TAPIA ADRIANA GABRIELA                  JOSE MARIA PAN                          00331SGO DEL ESTERO SGO DEL ESTERO                4200
-8020259284032SORIA WALTER FABIAN                     AV. SOLDATI                             00198SM TUCUMAN     TUCUMAN                       4000
-8020255037154SANCHEZ ARTURO ARNALDO DEL VALLE        ALBERDI                                 00500ACHERAL        TUCUMAN                       4134
-8030718753402ALBIERO SISTEMAS DE SEGURIDAD S  R  L   CATAMARCA                               00479SM TUCUMAN     TUCUMAN                       4000
-8020119091226FIGUEROA RICARDO LUIS                   LUCIO V MANSILLA                        00150SM TUCUMAN     TUCUMAN                       4000
-8020161760626CANCELLIERI ANGEL MARCELO               AV. LAS AMERICAS                        01602SM TUCUMAN     TUCUMAN                       4000
-8020125227431LASARTE ROBERTO OSCAR                   AV SOLANO VERA  DPTO 47                 03500MAN. DE OVANTA TUCUMAN                       4105
+8030702360060NOANET SOCIEDAD ANONIMA                 AV. MARINA ALFARO 1110                  01110SM TUCUMAN     TUCUMAN                       4000
+8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
+8030717645800SAWA SAS                                DIEGO DE VILLARROEL                     01001SM TUCUMAN     TUCUMAN                       4000
+8030714450928PASTORINO GLOBAL SERVICES S A           JULIO A. ROCA                           00435SM TUCUMAN     TUCUMAN                       4000
+8027114634587SERENILLI GRACIELA DEL CARMEN           VIRGEN DE LA MERCED                     00318SM TUCUMAN     TUCUMAN                       4000
+8030708546301FRENOS Y ELASTICOS LA BANDA S R L       CONGRESO                                00040BANDA RIO SALI TUCUMAN                       4109
+8030717027821ROBERTO SANDOVAL E HIJOS S A            MATHEU                                  00495CONCEPCION     TUCUMAN                       4146
+8033696289919TRANSPORTES KATERYNICZ S A              TOMAS GUIDO                             02080ALVEAR         CORRIENTES                    3344
+8020383473102NOGUERA GASTON HUGO                     BARTOLOME MITRE                         00125FAMAILLA       TUCUMAN                       4132
 8020207599620CASTRO SERGIO ADALBERTO                 AZCUENAGA                               00249FAMAILLA       TUCUMAN                       4132
+8030641428104PEREZ CURBELO HNOS SRL                  AV. NESTOR KIRCHNER                     02226SM TUCUMAN     TUCUMAN                       4000
+8030562909342IMPEL SOCIEDAD ANONIMA                  24 DE SEPTIEMBRE                        01040SM TUCUMAN     TUCUMAN                       4000
+8030709893900NOA MATAFUEGOS S R L                    AYACUCHO                                00949SM TUCUMAN     TUCUMAN                       4000
+8030712346988ROCCHIO PARABRISAS SRL                  AV. BELGRANO 2183                       02183SM TUCUMAN     TUCUMAN                       4000
+8020242003021AREVALO CRISTIAN RAFAEL                 SALAS Y VALDEZ                          01496SAN MIGUEL DE TTUCUMAN                       4000
+8030707211942ROLCAR S A                              RUTA 9 KM                               01306SM TUCUMAN     TUCUMAN                       4101
+8030708196386BYBSA S A                               RUTA PROV 301                           00000SAN PABLO      TUCUMAN                       4129
+8030717219097SHOPPER TRADE S R L                     MARCOS PAZ                              01743SM TUCUMAN     TUCUMAN                       4000
+8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
+8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
+8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
+8030542851836A B C SA                                CORDOBA                                 01177SM TUCUMAN     TUCUMAN                       4000
+8020383473102NOGUERA GASTON HUGO                     BARTOLOME MITRE                         00125FAMAILLA       TUCUMAN                       4132
+8030716729628YUHMAK SEGURIDAD INDUSTRIAL S R L       JOSE COLOMBRES                          00168SM TUCUMAN     TUCUMAN                       4000
+8020307755786MARTINO MARIO RUBEN                     SANJOSE DE BUENA VISTA                  00000FAMAILLA       TUCUMAN                       4132
+8030707249850DISTRIBUIDORA FAR PEP SOCIEDAD DE HECHO RUTA 305 -KM 7,15 7 - LAS TALITAS       00001SM TUCUMAN     TUCUMAN                       4101
+8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
+8030717027821ROBERTO SANDOVAL E HIJOS S A            MATHEU                                  00495CONCEPCION     TUCUMAN                       4146
+8030716729628YUHMAK SEGURIDAD INDUSTRIAL S R L       JOSE COLOMBRES                          00168SM TUCUMAN     TUCUMAN                       4000
+8030657611936SILVA SRL                               AV. COLON 120                           00120SM TUCUMAN     TUCUMAN                       4000
+8020125227431LASARTE ROBERTO OSCAR                   AV SOLANO VERA  DPTO 47                 03500MAN. DE OVANTA TUCUMAN                       4105
+8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
+8030688541952DISTRIBUIDORA CANION SRL                BERUTI                                  00928FAMAILLA       TUCUMAN                       4132
+8033696289919TRANSPORTES KATERYNICZ S A              TOMAS GUIDO                             02080ALVEAR         CORRIENTES                    3344
+8033663159009FERMABRAS SA                            BOGOTA                                  01274MARTINEZ       BUENOS AIRES                  1640
+8020336089663FERNANDEZ JONATHAN GERMAN               B SAN JOSE OBRERO DPTO 1                00001FAMAILLA       TUCUMAN                       4132
+8020371914162ULLA NICOLAS ANDRES                     ALVAREZ CONDARCO 1300 Dpto:5 S:7        01300SM TUCUMAN     TUCUMAN                       4000
+8027114634587SERENILLI GRACIELA DEL CARMEN           VIRGEN DE LA MERCED                     00318SM TUCUMAN     TUCUMAN                       4000
 8020383473102NOGUERA GASTON HUGO                     BARTOLOME MITRE                         00125FAMAILLA       TUCUMAN                       4132
 8023451238264PIZZO GIULIANA VERONICA                 PADRE MANUEL BALLESTEROS                00128LULES          TUCUMAN                       4128
-8030578654182B P S  A                                SAN MARTIN 1301                         01301SM TUCUMAN     TUCUMAN                       4000
-8027232384641PELLASIO MARIA KARINA DE FATIMA         GRAL SAN MARTIN 4790 PISO PB DPTO 6     04790SM TUCUMAN     TUCUMAN                       4000
-8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
-8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
-8030688541952DISTRIBUIDORA CANION SRL                BERUTI                                  00928FAMAILLA       TUCUMAN                       4132
-8023218940579LUNA VIDAL WALTER                       B SITRAVI II CASA 29                    00001SM TUCUMAN     TUCUMAN                       4000
-8030714303194LEVEL SEVEN SRL                         MENDOZA                                 00654SM TUCUMAN     TUCUMAN                       4000
-8027346037615TORRES ANDREA CAROLINA                  CONGRESO                                00225FAMAILLA       TUCUMAN                       4132
-8020271423862SAAVEDRA WALTER DAVID                   ALBERDI                                 00566RIO SECO       TUCUMAN                       4145
-8030712304533ISI INSUMOS Y SERVICIOS INDUSTRIALES SRLLOMAS DE TAFI S14 MZA3 C9               00009TAFI VIEJO     TUCUMAN                       4103
-8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
-8030641428104PEREZ CURBELO HNOS SRL                  AV. NESTOR KIRCHNER                     02226SM TUCUMAN     TUCUMAN                       4000
-8030716729628YUHMAK SEGURIDAD INDUSTRIAL S R L       JOSE COLOMBRES                          00168SM TUCUMAN     TUCUMAN                       4000
-8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
+8030707592660CIAGESER SA                             SAN MARTIN                              00631SM TUCUMAN     TUCUMAN                       4000
 8030717645800SAWA SAS                                DIEGO DE VILLARROEL                     01001SM TUCUMAN     TUCUMAN                       4000
-8033715784659VOLTAJE S R L                           SOLANO VERA                             00598YERBA BUENA    TUCUMAN                       4107
+8030708796065SHARE OUT S R L                         AV EJERCITO DEL NORTE                   01350SM TUCUMAN     TUCUMAN                       4000
+8020371914162ULLA NICOLAS ANDRES                     ALVAREZ CONDARCO 1300 Dpto:5 S:7        01300SM TUCUMAN     TUCUMAN                       4000
+8027451947996CUEVAS SOFIA ABIGAIL                    RUTA A                                  00174COLONIA TIROLESCORDOBA                       5101
 8030717219097SHOPPER TRADE S R L                     MARCOS PAZ                              01743SM TUCUMAN     TUCUMAN                       4000
+8020248027097GIMENEZ LASCANO JAVIER JOSE             AV. MITRE                               00725SM TUCUMAN     TUCUMAN                       4000
+8020383473102NOGUERA GASTON HUGO                     BARTOLOME MITRE                         00125FAMAILLA       TUCUMAN                       4132
+8030688541952DISTRIBUIDORA CANION SRL                BERUTI                                  00928FAMAILLA       TUCUMAN                       4132
+8030562909342IMPEL SOCIEDAD ANONIMA                  24 DE SEPTIEMBRE                        01040SM TUCUMAN     TUCUMAN                       4000
+8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
+8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
+8030707249850DISTRIBUIDORA FAR PEP SOCIEDAD DE HECHO RUTA 305 -KM 7,15 7 - LAS TALITAS       00001SM TUCUMAN     TUCUMAN                       4101
+8033714576629HORMECO S R L                           JUJUY                                   04445SM TUCUMAN     TUCUMAN                       4000
+8030714014346NORTE DISTRIBUCIONES S R L              SAN MARTIN                              01447SM TUCUMAN     TUCUMAN                       4000
+8030641428104PEREZ CURBELO HNOS SRL                  AV. NESTOR KIRCHNER                     02226SM TUCUMAN     TUCUMAN                       4000
+8030717027821ROBERTO SANDOVAL E HIJOS S A            MATHEU                                  00495CONCEPCION     TUCUMAN                       4146
+8030709969583FOCA SOFTWARE FACTORY S.A.              PASO DE LOS ANDES                       01874MENDOZA        MENDOZA                       5500
+8030717645800SAWA SAS                                DIEGO DE VILLARROEL                     01001SM TUCUMAN     TUCUMAN                       4000
+8030717219097SHOPPER TRADE S R L                     MARCOS PAZ                              01743SM TUCUMAN     TUCUMAN                       4000
+8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
+8020371914162ULLA NICOLAS ANDRES                     ALVAREZ CONDARCO 1300 Dpto:5 S:7        01300SM TUCUMAN     TUCUMAN                       4000
+8033500057039ALBA CIA ARGENTINA DE SEGUROS SA        BELGRANO AV. 875 Piso:PB                00001CABA           BUENOS AIRES                  1092
+8030718753402ALBIERO SISTEMAS DE SEGURIDAD S  R  L   CATAMARCA                               00479SM TUCUMAN     TUCUMAN                       4000
+8030709969583FOCA SOFTWARE FACTORY S.A.              PASO DE LOS ANDES                       01874MENDOZA        MENDOZA                       5500
+8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
+8030707249850DISTRIBUIDORA FAR PEP SOCIEDAD DE HECHO RUTA 305 -KM 7,15 7 - LAS TALITAS       00001SM TUCUMAN     TUCUMAN                       4101
+8020255037154SANCHEZ ARTURO ARNALDO DEL VALLE        ALBERDI                                 00500ACHERAL        TUCUMAN                       4134
+8027325668607TAPIA ADRIANA GABRIELA                  JOSE MARIA PAN                          00331SGO DEL ESTERO SGO DEL ESTERO                4200
+8030715470078MAPA S R L                              MENDOZA                                 04088SM TUCUMAN     TUCUMAN                       4000
+8020259284032SORIA WALTER FABIAN                     AV. SOLDATI                             00198SM TUCUMAN     TUCUMAN                       4000
+8030718261070T Y A S R L                             LAVALLE                                 00425FAMAILLA       TUCUMAN                       4132
+8030712304533ISI INSUMOS Y SERVICIOS INDUSTRIALES SRLLOMAS DE TAFI S14 MZA3 C9               00009TAFI VIEJO     TUCUMAN                       4103
+8030542851836A B C SA                                CORDOBA                                 01177SM TUCUMAN     TUCUMAN                       4000
+8020259284032SORIA WALTER FABIAN                     AV. SOLDATI                             00198SM TUCUMAN     TUCUMAN                       4000
+8020255037154SANCHEZ ARTURO ARNALDO DEL VALLE        ALBERDI                                 00500ACHERAL        TUCUMAN                       4134
+8020181866943ZINGALE GABRIEL HUMBERTO                SANTA FE                                01537SM TUCUMAN     TUCUMAN                       4000
+8020293383589AMARGOS CARLOS DANIEL                   ANTARTIDA ARGENTINA                     00010BANDA RIO SALI TUCUMAN                       4109
+8030714303194LEVEL SEVEN SRL                         MENDOZA                                 00654SM TUCUMAN     TUCUMAN                       4000
+8033717354899EMPRESA MAYORISTA INDUSTRIAL S  R  L    AV. ROCA                                00232SM TUCUMAN     TUCUMAN                       4000
+8020307755786MARTINO MARIO RUBEN                     SANJOSE DE BUENA VISTA                  00000FAMAILLA       TUCUMAN                       4132
+8027114634587SERENILLI GRACIELA DEL CARMEN           VIRGEN DE LA MERCED                     00318SM TUCUMAN     TUCUMAN                       4000
+8020342268111FELIPE JOSE IGNACIO                     RIVADAVIA                               00336FAMAILLA       TUCUMAN                       4132
+8020232537788DIAZ JOSE EDUARDO                       24 DE SEPTIEMBRE                        00019SAN PABLO      TUCUMAN                       4129
+8030688541952DISTRIBUIDORA CANION SRL                BERUTI                                  00928FAMAILLA       TUCUMAN                       4132
+8030707249850DISTRIBUIDORA FAR PEP SOCIEDAD DE HECHO RUTA 305 -KM 7,15 7 - LAS TALITAS       00001SM TUCUMAN     TUCUMAN                       4101
+8023256326329ECHAZU ANDRES ALBERTO                   SAN MARTIN                              00440FAMAILLA       TUCUMAN                       4132
 8030657611936SILVA SRL                               AV. COLON 120                           00120SM TUCUMAN     TUCUMAN                       4000
 8030717027821ROBERTO SANDOVAL E HIJOS S A            MATHEU                                  00495CONCEPCION     TUCUMAN                       4146
+8020161760626CANCELLIERI ANGEL MARCELO               AV. LAS AMERICAS                        01602SM TUCUMAN     TUCUMAN                       4000
+8023275943479CONTRERAS MARIO GABRIEL                 AV. ADOLFO DE LA VEGA                   00635SAN MIGUEL DE TTUCUMAN                       4000
+8020080644338ROMANO LUIS EUSEBIO                     AV. SARMIENTO                           01363SM TUCUMAN     TUCUMAN                       4000
+8020457281464LORENZO FRANCO JOSE                     SARMIENTO                               00269FAMAILLA       TUCUMAN                       4132
+8030717091775METALURGICA S P  S A S                  RUTA 301 KM 99                          00000FAMAILLA       TUCUMAN                       4132
+8023218940579LUNA VIDAL WALTER                       B SITRAVI II CASA 29                    00001SM TUCUMAN     TUCUMAN                       4000
 8030657611936SILVA SRL                               AV. COLON 120                           00120SM TUCUMAN     TUCUMAN                       4000
+8020117622569SCOPEL SERGIO                           AV BELGRANO                             01858SM TUCUMAN     TUCUMAN                       4000
+8030702360060NOANET SOCIEDAD ANONIMA                 AV. MARINA ALFARO 1110                  01110SM TUCUMAN     TUCUMAN                       4000
+8030702355601NUEVO POLO NORTE S R L                  SANTIAGO                                01046SM TUCUMAN     TUCUMAN                       4000
 8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
+8027123184748MOLINA CELIA GRACIELA                   AMADOR LUCERO                           00378SM TUCUMAN     TUCUMAN                       4000
+8030708796065SHARE OUT S R L                         AV EJERCITO DEL NORTE                   01350SM TUCUMAN     TUCUMAN                       4000
+8030717645800SAWA SAS                                DIEGO DE VILLARROEL                     01001SM TUCUMAN     TUCUMAN                       4000
+8030717219097SHOPPER TRADE S R L                     MARCOS PAZ                              01743SM TUCUMAN     TUCUMAN                       4000
+8020143520618DE LA VEGA JOSE ALBERTO                 VICENTE GALLO                           00232SM TUCUMAN     TUCUMAN                       4000
+8030717316297CATADOR SA                              SAN MARTIN                              00920S R DE RIO 1RO CORDOBA                       5133
+8030657611936SILVA SRL                               AV. COLON 120                           00120SM TUCUMAN     TUCUMAN                       4000
+8027232384641PELLASIO MARIA KARINA DE FATIMA         GRAL SAN MARTIN 4790 PISO PB DPTO 6     04790SM TUCUMAN     TUCUMAN                       4000
+8020119107750LOPEZ LUIS ORLANDO                      LUCAS CORDOBA                           00678SM TUCUMAN     TUCUMAN                       4000
+8030518408689SALTA REFRESCOS S A                     AV.CHILE Y RUTA NRO 9                   01541SALTA          SALTA                         4400
+8030545220802CASA JAIME S R L                        AV BRIGIDO TERAN                        00075SM TUCUMAN     TUCUMAN                       4000
+8020125227431LASARTE ROBERTO OSCAR                   AV SOLANO VERA  DPTO 47                 03500MAN. DE OVANTA TUCUMAN                       4105

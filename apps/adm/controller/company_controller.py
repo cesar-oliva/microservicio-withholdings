@@ -15,6 +15,7 @@ from io import StringIO
 from django.http import JsonResponse # si tenés esa función
 import threading
 from apps.adm.globals import company_dict
+from django.core.cache import cache
 
 
 def get_companies():
@@ -347,6 +348,11 @@ def process_company_file():
         company_dict.clear()
         company_dict.update(temp_dict)
         print("✔️ Diccionario actualizado en segundo plano")
+        print(f"📊 Total de empresas cargadas: {len(company_dict)}")
+     
+        # Guardamos el diccionario en cache después de procesarlo
+        cache.set('company_dict', temp_dict, timeout=None)
+        print(f"📦 Diccionario cargado en cache con {len(temp_dict)} elementos")
     except Exception as e:
         print(f"❌ Error al procesar el archivo: {e}")
         
@@ -354,8 +360,51 @@ def search_company_opt(request):
     if request.method == 'POST':
         try:
             cuit = request.POST.get('cuit')
-            company_data = company_dict.get(cuit)
+            #company_data = company_dict.get(cuit)
+            company_dict = cache.get('company_dict', {})
+                        
+            # CUIT recibido
+            cuit_input = request.POST.get('cuit', '').strip().replace('-', '')
+            print(f"🔎 CUIT recibido (normalizado): '{cuit_input}'")
+
+            # Primeras 5 claves del diccionario
+            sample_keys = list(company_dict.keys())[:5]
+            print("📌 Primeras claves del diccionario:")
+            for key in sample_keys:
+                print(f"  '{key}'")
+
+            # Comparación simple
+            for key in sample_keys:
+                if key == cuit_input:
+                    print(f"✅ Coincidencia exacta encontrada: {key}")
+                elif key.endswith(cuit_input) or key.startswith(cuit_input):
+                    print(f"⚠ Coincidencia parcial encontrada: {key}")
+                elif cuit_input in key or key in cuit_input:
+                    print(f"⚠ Contiene parcialmente: {key}")
+
+            # Número de coincidencias exactas en todo el diccionario
+            matches = [k for k in company_dict.keys() if k == cuit_input]
+            print(f"📊 Coincidencias exactas en todo el diccionario: {len(matches)}")
             
+            company_data = company_dict.get(cuit)
+            print(f"🔎 CUIT recibido: '{cuit}'")
+            print(f"🔎 Tipo: {type(cuit)}")
+            print(f"🔎 Ejemplo clave dict: '{next(iter(company_dict.keys()))}'")
+
+            print(f"🧠 PID actual: {os.getpid()}") 
+            # DEBUG del diccionario
+            print(f"📊 Tamaño del diccionario: {len(company_dict)}")
+
+            if company_dict:
+                first_key = next(iter(company_dict))
+                first_value = company_dict[first_key]
+
+                print(f"🔑 Primer CUIT en dict: '{first_key}'")
+                print(f"📦 Datos asociados: {first_value}")
+                print(f"🔤 Tipo clave: {type(first_key)}")
+            else:
+                print("❌ El diccionario está vacío")
+                                    
             if not company_data:
                 # Si no está en el diccionario, devuelvo el caso especial
                 return JsonResponse({
