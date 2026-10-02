@@ -1,0 +1,24 @@
+.company-search-panel,
+#searchForm {
+  border-left: 3px solid var(--color-primary);
+}
+
+#companies-table-wrapper {
+  overflow-x: auto;
+}
+
+.btn-delete-company {
+  color: #B94A48;
+  border-color: #B94A48;
+}
+
+.btn-delete-company:hover,
+.btn-delete-company:focus-visible {
+  color: var(--bg-color-white);
+  background: #B94A48;
+  border-color: #B94A48;
+}
+
+#searchMessage .alert {
+  margin-bottom: 0;
+}

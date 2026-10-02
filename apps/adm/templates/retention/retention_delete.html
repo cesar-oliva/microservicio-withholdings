@@ -9,7 +9,10 @@
       </div>
       <div class="modal-footer justify-content-around">
         <button type="button" class="btn btn-outline-danger col-4 ms-4" data-bs-dismiss="modal">Cancelar</button>
-        <a id="btn-delete" href="" class="btn btn-outline-primary col-4 ms-4">Eliminar</a>
+        <form id="delete-form" method="post" class="col-4 ms-4">
+          {% csrf_token %}
+          <button id="btn-delete" type="submit" class="btn btn-outline-primary w-100">Eliminar</button>
+        </form>
       </div>
     </div>
 </div>
@@ -24,6 +27,7 @@
       const button = event.relatedTarget;
 
       const number = button.getAttribute('data-id');
+      const year = button.getAttribute('data-year');
       const name = button.getAttribute('data-name');
       const cuit = button.getAttribute('data-cuit');
       const fecha = button.getAttribute('data-fecha');
@@ -32,7 +36,7 @@
       modalMessage.textContent = `¿Estás seguro que querés eliminar la retención de "${name}" (CUIT: ${cuit}) con fecha ${fecha}?`;
 
       // URL de eliminación
-      deleteButton.href = `/adm/retention/delete/${number}`;
+      deleteButton.formAction = `/adm/retention/delete/${year}/${number}`;
     });
   });
 </script>

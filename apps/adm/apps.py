@@ -21,7 +21,10 @@ class AdmConfig(AppConfig):
         def run_background_load():
             try:
                 print("🔁 Cargando diccionario al iniciar el servidor...")
-                process_company_file()
+                loaded = process_company_file()
+                if not loaded:
+                    print("⚠️ No se actualizan empresas porque no se pudo cargar el archivo.")
+                    return
                 print("✅ Diccionario cargado correctamente.")
 
                 print("🔄 Ejecutando refresh_company después del procesamiento...")

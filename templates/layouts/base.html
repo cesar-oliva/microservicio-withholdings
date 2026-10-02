@@ -19,7 +19,9 @@
   <body>
     <script>
       const selectedTheme = localStorage.getItem('darkMode')
-      document.body.classList.add([selectedTheme === 'false' ? 'ligth' : 'dark'])
+      if (selectedTheme !== 'false') {
+        document.body.classList.add('dark')
+      }
       // const body = document.querySelector("body")
       // console.log(selectedTheme)
       // if(selectedTheme){

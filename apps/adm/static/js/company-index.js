@@ -156,7 +156,7 @@ $('#tableBody_Companies').on( 'click', '#btn-modal-update', function () {
     var condition = $(this).closest('tr').find('td:eq(8)').text();
 
     $('#txtUpdateCuit').val(cuit);
-    $('#txtUpdateCompany').val(company);
+    $('#txtUpdateName').val(company);
     $('#txtUpdateTax').val(tax);
     $('#txtUpdateStreet').val(street)
     $('#txtUpdateNumber').val(number);

@@ -11,29 +11,55 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
 from pathlib import Path
-import os, sys, dotenv
+import os
+import secrets
+import sys
+import dotenv
 from django.contrib.messages import constants as messages
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, os.path.join(BASE_DIR,'apps')) # definir carpeta apps
 
-dotenv.load_dotenv() #load the environment variables
+dotenv.load_dotenv()
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-=l@jxho_cq2*cxqk21d(x3#sj!w9j39fuac9i^wv=9rk45y@#n'
+def env_bool(name, default=False):
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {'1', 'true', 'yes', 'on'}
+
+
+def required_env(name):
+    value = os.getenv(name)
+    if not value:
+        raise ImproperlyConfigured(f'Missing required environment variable: {name}')
+    return value
+
+
+DEBUG = env_bool('DEBUG', default=False)
+SECRET_KEY = os.getenv('SECRET_KEY')
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = secrets.token_urlsafe(50)
+    else:
+        raise ImproperlyConfigured('SECRET_KEY must be configured outside DEBUG mode')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 SECURE_CROSS_ORIGIN_OPENER_POLICY = None # coorige error en consola de  cors
-DEBUG = True
 # format date
 DATE_INPUT_FORMATS = ["%Y%m%d"]
 USE_L10N = False
 
-ALLOWED_HOSTS = [os.getenv('HOST_IP'), 'retenciones.lubresrl.local', '*', '127.0.0.1']
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    if host.strip()
+]
 
 # Application definition
 
@@ -86,27 +112,26 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
+DB_ENGINE = os.getenv("DB_ENGINE", "sqlite").lower()
 
-DATABASES = {
-    'default': {
-        'NAME': os.getenv('MYSQL_DATABASE'),
-        'ENGINE': 'django.db.backends.mysql',
-        'USER': os.getenv('MYSQL_USER'),
-        'PASSWORD': os.getenv('MYSQL_PASSWORD'),
-        'HOST': os.getenv('MYSQL_HOST'),
-        'PORT': os.getenv('MYSQL_PORT', '3306')
+if DB_ENGINE == "mysql":
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": required_env("MYSQL_DATABASE"),
+            "USER": required_env("MYSQL_USER"),
+            "PASSWORD": required_env("MYSQL_PASSWORD"),
+            "HOST": os.getenv("MYSQL_HOST", "localhost"),
+            "PORT": os.getenv("MYSQL_PORT", "3306"),
+        }
     }
-}
-# DATABASES = {
-    # "default": {
-        # "ENGINE": "django.db.backends.sqlite3",
-        # # ...
-        # "OPTIONS": {
-            # "init_command": "PRAGMA synchronous=3; PRAGMA cache_size=2000;",
-        # },
-    # }
-# }
-
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": os.getenv("DB_NAME", str(BASE_DIR / "db.sqlite3")),
+        }
+    }
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
 
@@ -125,10 +150,13 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+
 CACHES = {
     "default": {
         "BACKEND": "django_redis.cache.RedisCache",
-        "LOCATION": "redis://redis:6379/1",  # redis es el nombre del servicio en docker-compose
+        "LOCATION": (
+            f"redis://{os.getenv('REDIS_HOST', 'redis')}:{os.getenv('REDIS_PORT', '6379')}/1"
+        ),
         "OPTIONS": {
             "CLIENT_CLASS": "django_redis.client.DefaultClient",
         }
@@ -170,3 +198,14 @@ MEDIA_ROOT = os.path.join(BASE_DIR,"media")
 MESSAGE_TAGS = {
     messages.ERROR:'danger'
 }
+
+SECURE_SSL_REDIRECT = env_bool('SECURE_SSL_REDIRECT', default=not DEBUG)
+SESSION_COOKIE_SECURE = env_bool('SESSION_COOKIE_SECURE', default=not DEBUG)
+CSRF_COOKIE_SECURE = env_bool('CSRF_COOKIE_SECURE', default=not DEBUG)
+SECURE_HSTS_SECONDS = int(
+    os.getenv('SECURE_HSTS_SECONDS', '31536000' if not DEBUG else '0')
+)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool('SECURE_HSTS_INCLUDE_SUBDOMAINS')
+SECURE_HSTS_PRELOAD = env_bool('SECURE_HSTS_PRELOAD')
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = 'DENY'

@@ -1,0 +1,47 @@
+#retention-table-wrapper {
+  overflow-x: auto;
+}
+
+.retention-disabled {
+  color: #7A3434;
+  background: #FCE8E8;
+}
+
+.retention-disabled > td {
+  background: #FCE8E8 !important;
+  border-color: #F2CACA;
+}
+
+.retention-disabled .btn:not(.retention-restore) {
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.retention-disabled .retention-restore {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+body.dark .retention-disabled,
+body.dark .retention-disabled > td {
+  color: #F3CACA;
+  background: #4A2F32 !important;
+  border-color: #684247;
+}
+
+#retention-query,
+[name="date_from"],
+[name="date_to"] {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .main .row.g-2 > [class*="col-"] {
+    width: 100%;
+  }
+
+  .main .row.g-2 .btn {
+    flex: 1;
+  }
+}

@@ -11,7 +11,15 @@ class Command(BaseCommand):
 
         self.stdout.write("🔁 Cargando diccionario...")
 
-        process_company_file()
+        loaded = process_company_file()
+
+        if not loaded:
+            self.stderr.write(
+                self.style.WARNING(
+                    'No se actualizan empresas porque no se pudo cargar el archivo.'
+                )
+            )
+            return
 
         self.stdout.write("✅ Diccionario cargado correctamente.")
 

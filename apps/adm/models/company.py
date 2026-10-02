@@ -21,6 +21,6 @@ class Company(models.Model):
     zip =  models.IntegerField(default=4000, blank=False, null=False)
     condition =  models.CharField(default='SP', max_length=4, blank=False, null=False)
     tax = models.DecimalField(default=0.00, max_digits=6, decimal_places=3, blank=False, null=False)
-    date_creation = models.DateTimeField(auto_now=True) # se registra una sola vez
-    date_updated = models.DateTimeField(auto_now_add=True) #va cambiando a medida que se actualiza
+    date_creation = models.DateTimeField(auto_now_add=True)
+    date_updated = models.DateTimeField(auto_now=True)
     status = models.BooleanField(default=False)

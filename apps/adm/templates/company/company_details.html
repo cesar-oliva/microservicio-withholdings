@@ -23,6 +23,7 @@
 <script src="{% static './datatables/js/dataTables.select.js' %}"></script>
 <script src="{% static './datatables/js/select.bootstrap5.js' %}"></script>
 <script src="{% static 'js/company-index.js' %}"></script>
+<script src="{% static 'js/live-filters.js' %}"></script>
 {% endblock %} 
 
 
@@ -44,18 +45,34 @@
     <h1>Proveedores</h1>
   </div>
   <div class="button">
-    <button type="button" class="btn btn-outline-secondary mb-3 flex-fill" data-bs-toggle="modal" data-bs-target="#searchCompany"><i class="fa-solid fa-search"></i> Consultar Proveedor</button>
+    <button type="button" class="btn btn-outline-secondary mb-3 flex-fill" data-bs-toggle="modal" data-bs-target="#searchCompany"><i class="fa-solid fa-search"></i> Consultar alícuota del archivo</button>
     <button type="button" class="btn btn-outline-success mb-3 flex-fill" data-bs-toggle="modal" data-bs-target="#addCompany"><i class="fa-solid fa-add"></i> Agregar Proveedor</button>
     <button type="button" class="btn btn-outline-primary mb-3 flex-fill" data-bs-toggle="modal" data-bs-target="#uploadCompany"><i class="fa-solid fa-cloud-arrow-up"></i> Actualizar Alicuota</button>
   </div>
 </div>
+
+<form method="get" class="filter-toolbar row g-2 mb-3" data-table="#datatable_Companies" action="{% url 'company_details' %}">
+  <div class="col-md-9">
+    <label class="visually-hidden" for="company-query">Buscar empresa</label>
+    <input id="company-query" class="form-control" name="q" value="{{ request.GET.q }}"
+          placeholder="Buscar por CUIT, razón social, calle, localidad o condición"
+          title="Busca por CUIT, razón social, calle, localidad o condición">
+  </div>
+  <div class="col-md-3">
+    <select class="form-select" name="status" aria-label="Estado">
+      <option value="active" {% if request.GET.status != 'inactive' %}selected{% endif %}>Activas</option>
+      <option value="inactive" {% if request.GET.status == 'inactive' %}selected{% endif %}>Inactivas</option>
+      <option value="all" {% if request.GET.status == 'all' %}selected{% endif %}>Todas</option>
+    </select>
+  </div>
+</form>
 
 <div class="row">
   <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
     {% if companies %}
     <div class="card">
       <div class="card-body">
-        <div class="table-wrapper" id="companies-table-wrapper" style="opacity: 0; transition: opacity 0.2s ease;">
+        <div class="table-wrapper" id="companies-table-wrapper">
           <table id="datatable_Companies" class="table table-striped nowrap" style="width:100%">
             <thead>
               <tr>
@@ -86,8 +103,19 @@
                   <td class="td-item">{{ item.condition }}</td>
                   <td class="td-item">{{ item.date_updated }}</td>
                   <td class="btn-icon">
-                    <button id="btn-modal-create" type="button" class="btn btn-sm btn-outline-info" data-bs-toggle="modal"  data-bs-target="#createRetention"><i class="fa-solid fa-file-invoice-dollar"></i></button>
-                    <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateCompany"><i class="fa-solid fa-pencil"></i></button>
+                    {% if item.status %}
+                    <button id="btn-modal-create" type="button" class="btn btn-sm btn-outline-info"
+                      data-bs-toggle="modal" data-bs-target="#createRetention"
+                      data-cuit="{{ item.cuit }}" data-name="{{ item.name }}"
+                      data-street="{{ item.street }}" data-number="{{ item.number }}"
+                      data-tax="{{ item.tax }}"><i class="fa-solid fa-file-invoice-dollar"></i></button>
+                    <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning"
+                      data-bs-toggle="modal" data-bs-target="#updateCompany"
+                      data-cuit="{{ item.cuit }}" data-name="{{ item.name }}"
+                      data-condition="{{ item.condition }}" data-tax="{{ item.tax }}"
+                      data-street="{{ item.street }}" data-number="{{ item.number }}"
+                      data-zip="{{ item.zip }}" data-town="{{ item.town }}"
+                      data-state="{{ item.state }}"><i class="fa-solid fa-pencil"></i></button>
                     <a 
                       class="btn btn-sm btn-outline-danger btn-delete-company"
                       data-bs-toggle="modal" 
@@ -96,6 +124,14 @@
                       data-name="{{ item.name }}">
                       <i class="fa-solid fa-trash"></i>
                     </a>
+                    {% else %}
+                    <form method="post" action="{% url 'company_restore' cuit=item.cuit %}" class="d-inline">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-sm btn-outline-success" title="Restaurar proveedor">
+                        <i class="fa-solid fa-rotate-left"></i>
+                      </button>
+                    </form>
+                    {% endif %}
                     
                   </td>
               </tr>     

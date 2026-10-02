@@ -22,6 +22,7 @@
 <script src="{% static './datatables/js/dataTables.select.js' %}"></script>
 <script src="{% static './datatables/js/select.bootstrap5.js' %}"></script>
 <script src="{% static 'js/retention-index.js' %}"></script>
+<script src="{% static 'js/live-filters.js' %}"></script>
 {% endblock %} 
 
 {% block content %}
@@ -46,11 +47,34 @@
   </div>
 </div>
 
+<form method="get" class="filter-toolbar row g-2 mb-3" data-table="#datatable_retentions" action="{% url 'retention_details' %}">
+  <div class="col-md-4">
+    <label class="visually-hidden" for="retention-query">Buscar retención</label>
+    <input id="retention-query" class="form-control" name="q" value="{{ request.GET.q }}"
+          placeholder="Buscar por AAAA-NNNN, CUIT, comprobante o empresa"
+          title="Ejemplo: 2026-0125, CUIT, número de comprobante o empresa">
+  </div>
+  <div class="col-md-2">
+    <input class="form-control" type="date" name="date_from" value="{{ request.GET.date_from }}" aria-label="Desde">
+  </div>
+  <div class="col-md-2">
+    <input class="form-control" type="date" name="date_to" value="{{ request.GET.date_to }}" aria-label="Hasta">
+  </div>
+  <div class="col-md-2">
+    <select class="form-select" name="status" aria-label="Estado">
+      <option value="active" {% if request.GET.status != 'inactive' %}selected{% endif %}>Activas</option>
+      <option value="inactive" {% if request.GET.status == 'inactive' %}selected{% endif %}>Inactivas</option>
+      <option value="all" {% if request.GET.status == 'all' %}selected{% endif %}>Todas</option>
+    </select>
+  </div>
+  <div class="col-md-2"></div>
+</form>
+
 <div class="row">
   <div class="col">
     <div class="card col py-2">
         <div class="card-body">
-          <div class="table-wrapper" style="opacity: 0; transition: opacity 0.2s ease;" id="retention-table-wrapper">
+          <div class="table-wrapper" id="retention-table-wrapper">
             <table id="datatable_retentions" class="table table-striped nowrap" style="width:100%">
               <thead>
                 <tr>
@@ -79,8 +103,8 @@
                   <td class="td-item">{{ item.base_calculation}}</td>
                   <td class="td-item">{{ item.total_tax}}</td>
                   <td class="btn-icon">
-                      <a href="{% url 'retention_pdf' number=item.number  %}" target="_blank" class="btn btn-sm btn-outline-info" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-file-pdf"></i></a>
-                      {% comment %} <button id="btn-modal-update" type="button" class="btn btn-sm btn-outline-warning" data-bs-toggle="modal"  data-bs-target="#updateRetention" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-pencil"></i></button> {% endcomment %}
+                      {% if item.status %}
+                      <a href="{% url 'retention_pdf' year=item.date.year number=item.number %}" target="_blank" class="btn btn-sm btn-outline-info"><i class="fa-solid fa-file-pdf"></i></a>
                       <button 
                         id="btn-modal-update" 
                         type="button" 
@@ -88,6 +112,7 @@
                         data-bs-toggle="modal"  
                         data-bs-target="#updateRetention"
                         data-number="{{ item.number|stringformat:"04d" }}"
+                        data-year="{{ item.date.year }}"
                         data-cuit="{{ item.cuit }}"
                         data-company="{{ item.cuit.name }}"
                         data-receipt="{{ item.number_receipt }}"
@@ -104,12 +129,20 @@
                         data-bs-toggle="modal"
                         data-bs-target="#deleteRetention"
                         data-id="{{ item.number }}"
+                        data-year="{{ item.date.year }}"
                         data-name="{{ item.cuit.name }}"
                         data-cuit="{{ item.cuit }}"
                         data-fecha="{{ item.date }}">
                         <i class="fa-solid fa-trash"></i>
                       </a>
-                      {% comment %} <a id="btn-modal-delete" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteRetention" {% if not item.status %} disabled {% endif %}><i class="fa-solid fa-trash"></i></a> {% endcomment %}
+                      {% else %}
+                      <form method="post" action="{% url 'retention_restore' year=item.date.year number=item.number %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-success retention-restore" title="Restaurar retención">
+                          <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                      </form>
+                      {% endif %}
                   </td>
                 </tr>
               {% endfor %}

@@ -1,7 +1,7 @@
 <div class="modal-dialog">
   <div class="modal-content">
     <div class="modal-header">
-      <h5 class="modal-title" id="searchCompanyLabel">Búsqueda</h5>
+      <h5 class="modal-title" id="searchCompanyLabel">Consultar alícuota del archivo</h5>
       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
     </div>
 
@@ -9,7 +9,7 @@
       <form id="searchForm" method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         
-        <label for="companyCuit" class="form-label">Ingrese el CUIT del Proveedor</label>
+        <label for="companyCuit" class="form-label">Ingrese el CUIT para consultar el archivo de alícuotas</label>
         
         <div class="d-flex align-items-center mb-3">
           <input 

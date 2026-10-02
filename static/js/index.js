@@ -3,8 +3,12 @@ const body = document.querySelector("body"),
     toggle = body.querySelector(".toggle"),
     modeSwitch = body.querySelector(".toggle-switch"),
     modeText = body.querySelector(".mode-text");
-    
-    // loadDarkModeLocalStorage()
+
+if (!sidebar || !toggle || !modeSwitch || !modeText) {
+    // The shared script is also loaded by pages without the application shell.
+    // Those pages do not have theme or sidebar controls to initialize.
+} else {
+        modeText.innerText = body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
 
     toggle.addEventListener("click", () =>{
         sidebar.classList.toggle("close");
@@ -22,10 +26,4 @@ const body = document.querySelector("body"),
         }
 
     });
-
-    // function loadDarkModeLocalStorage(){
-    //     const darkModeSave = localStorage.getItem("darkMode")==="true"
-    //     if(darkModeSave){
-    //         body.classList.add("dark");
-    //     }
-    // }
+}

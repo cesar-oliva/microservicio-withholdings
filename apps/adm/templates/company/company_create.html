@@ -24,17 +24,17 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">#</span>
               </div>
-              <input type="text" name ="cuit" maxlength="11" class="form-control" id="txtNewCuit" values={{ context.cuit}} aria-describedby="inputGroupPrepend2"  minlength="11" maxlength="11" required>
+              <input type="text" name="cuit" maxlength="11" class="form-control" id="txtNewCuit" value="{{ context.cuit|default:'' }}" aria-describedby="inputGroupPrepend2" minlength="11" required>
             </div>      
           </div>
 
           <div class="col-md-6 mb-6">
-            <label for="validationCustomUsername">Razon Social</label>
+            <label for="txtNewName">Razon Social</label>
             <div class="input-group">
               <div class="input-group-prepend">
                 <span class="input-group-text" id="inputGroupPrepend2">nombre</span>
               </div>
-              <input type="text" name ="company" maxlength="40" class="form-control" id="txtNewCompany" aria-describedby="inputGroupPrepend2">
+              <input type="text" name="name" maxlength="190" class="form-control" id="txtNewName" aria-describedby="inputGroupPrepend2" required>
             </div>      
           </div>
         </div>

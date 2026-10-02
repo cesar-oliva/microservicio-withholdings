@@ -56,7 +56,7 @@ const dataTableOptions = {
  /*Get the value of a datatable for update*/
 $(document).on('click', '#tableBody_Retentions #btn-modal-update', function() {
     var number = $(this).data('number').split('-').pop();
-    console.log(number);
+    var year = $(this).data('year');
     var date = $(this).closest('tr').find('td:eq(1)').text();
     var cuit = $(this).closest('tr').find('td:eq(2)').text();
     var name= $(this).closest('tr').find('td:eq(3)').text();
@@ -76,7 +76,7 @@ $(document).on('click', '#tableBody_Retentions #btn-modal-update', function() {
     $('#txtUpdateBase').val(base);
     $('#txtUpdateTotal').val(total);
 
-    $('#form_retention_update').attr('action', `/adm/retention/update/${number}`);
+    $('#form_retention_update').attr('action', `/adm/retention/update/${year}/${number}`);
 });
 
 

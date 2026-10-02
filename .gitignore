@@ -9,6 +9,15 @@ migrations/*
 __pycache__
 db.sqlite3
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+credentials.json
+secrets.json
  
 # Backup files #
 *.bak
@@ -107,3 +116,5 @@ Control.ca-list
 Control.ca-bundle
 Control.system-ca-bundle
 GitHub.sublime-settings
+
+!static/bootstrap-5.3.6-dist.zip
