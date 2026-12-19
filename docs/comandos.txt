@@ -1,0 +1,42 @@
+/*crear entorno de trabajo*/
+cd ruta\de\tu\proyecto
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+
+/*actualizar .env*/
+DEBUG=1
+SECRET_KEY=generate-a-unique-django-secret
+ALLOWED_HOSTS=192.168.1.20
+
+# Required only when DB_ENGINE=mysql
+DB_ENGINE=sqlite
+
+SQLITE_NAME=data/db.sqlite3
+
+DB_HOST=mariadb
+DB_NAME=database_name
+DB_USER=database_user
+DB_PASSWORD=database_password
+DB_PORT=3306
+
+SECURE_SSL_REDIRECT=0
+SESSION_COOKIE_SECURE=0
+CSRF_COOKIE_SECURE=0
+SECURE_HSTS_SECONDS=0
+
+/*realizar migraciones y crear usuario administrador*/
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser
+
+/*recopilar archivos estaticos*/
+python manage.py collectstatic --noinput
+
+/*recopilar archivos estaticos*/
+
+/*ejecutar proyecto*/
+python manage.py runserver 192.168.1.20:8000
+
+/*ejecutar tests*/

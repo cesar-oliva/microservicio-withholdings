@@ -1,0 +1,25 @@
+services:
+  django:
+    container_name: retentions-dev
+    build: .
+    command: python manage.py runserver 0.0.0.0:6000
+    ports:
+      - "6001:6000"
+    volumes:
+      - .:/app
+    environment:
+      DEBUG: "1"
+      DB_ENGINE: sqlite
+      DB_NAME: /app/db.sqlite3
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    depends_on:
+      - redis
+
+  redis:
+    container_name: retentions-dev-redis
+    image: redis:7
+
+networks:
+  default:
+    name: retentions_dev_net
