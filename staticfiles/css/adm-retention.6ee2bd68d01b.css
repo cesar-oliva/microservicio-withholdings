@@ -1,0 +1,33 @@
+.collapse{
+    justify-content: space-between;
+    
+}
+
+.btn-icon{
+    text-align: center;
+}
+td{
+    width: 50px;
+}
+.centered{
+    text-align: center !important;
+    vertical-align: middle !important;
+    font-size: 14px;
+}
+.td-item { 
+    font-size: 14px; 
+    text-align: center !important;
+}
+
+#txtUpdateCompany, #txtUpdateCuit, #txtUpdateTax, #txtUpdateNumber{
+    background-color: rgb(234, 236, 235);
+}
+
+#txtUpdateTotal, #txtUpdateAmount, #txtUpdateBase, #txtUpdateReceipt{
+    background-color: rgb(171, 243, 213);
+}
+
+.button{
+    margin: 10px;
+}
+

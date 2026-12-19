@@ -28,12 +28,12 @@ SECRET_KEY = 'django-insecure-=l@jxho_cq2*cxqk21d(x3#sj!w9j39fuac9i^wv=9rk45y@#n
 
 # SECURITY WARNING: don't run with debug turned on in production!
 SECURE_CROSS_ORIGIN_OPENER_POLICY = None # coorige error en consola de  cors
-DEBUG = True
+DEBUG = os.getenv('DEBUG', 'True').lower() in ('true', '1', 'yes')
 # format date
 DATE_INPUT_FORMATS = ["%Y%m%d"]
 USE_L10N = False
 
-ALLOWED_HOSTS = [os.getenv('HOST_IP'),'localhost','127.0.0.1']
+ALLOWED_HOSTS = [os.getenv('ALLOWED_HOSTS'),'localhost','127.0.0.1']
 
 # Application definition
 
@@ -49,13 +49,14 @@ INSTALLED_APPS = [
     'rest_framework',
     'corsheaders',
     # my apps
-    'main',
     'rrhh',
+    'main',  
     'adm',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     "corsheaders.middleware.CorsMiddleware",
     'django.middleware.common.CommonMiddleware',
@@ -95,16 +96,44 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'NAME': os.getenv('DB_NAME'),
-        'ENGINE': 'django.db.backends.mysql',
-        'USER': os.getenv('DB_USER'),
-        'PASSWORD': os.getenv('DB_PASSWORD'),
-        'HOST': os.getenv('DB_HOST'),
-        'PORT': os.getenv('DB_PORT')
+# Database configuration
+
+DB_ENGINE = os.getenv("DB_ENGINE", "sqlite").strip().lower()
+
+if DB_ENGINE == "sqlite":
+
+    SQLITE_NAME = os.getenv("SQLITE_NAME", "db.sqlite3")
+
+    DATABASE_PATH = BASE_DIR / SQLITE_NAME
+
+    # Create parent directory if it does not exist
+    DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": DATABASE_PATH,
+        }
     }
-}
+
+elif DB_ENGINE == "mysql":
+
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.getenv("DB_NAME"),
+            "USER": os.getenv("DB_USER"),
+            "PASSWORD": os.getenv("DB_PASSWORD"),
+            "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+            "PORT": os.getenv("DB_PORT", "3306"),
+        }
+    }
+
+else:
+    raise ValueError(
+        f"DB_ENGINE no soportado: {DB_ENGINE}. "
+        "Utilice 'sqlite' o 'mysql'."
+    )
 
 
 # Password validation
@@ -139,13 +168,21 @@ USE_TZ = True
 
 
 # Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/4.2/howto/static-files/
-
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+# Project static files directory
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR,"static"),
+    BASE_DIR / 'static',
 ]
-STATIC_ROOT = os.path.join(BASE_DIR,'staticfiles')
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
