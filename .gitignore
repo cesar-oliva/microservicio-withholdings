@@ -1,39 +1,71 @@
-#ignorar migrations
-*/migrations/*
-!*/migrations/__init__.py
-migrations/*
-# Django #
+# ==========================================
+# DJANGO - MIGRATIONS
+# ==========================================
+
+# Ignorar archivos de migraciones, excepto __init__.py
+**/migrations/*
+!**/migrations/__init__.py
+
+# ==========================================
+# DJANGO
+# ==========================================
+
 *.log
 *.pot
 *.pyc
-__pycache__
+__pycache__/
 db.sqlite3
 .env
- 
-# Backup files #
-*.bak
- 
-# If you are using PyCharm #
-.idea/**/workspace.xml
-.idea/**/tasks.xml
-.idea/dictionaries
-.idea/**/dataSources/
-.idea/**/dataSources.ids
-.idea/**/dataSources.xml
-.idea/**/dataSources.local.xml
-.idea/**/sqlDataSources.xml
-.idea/**/dynamic.xml
-.idea/**/uiDesigner.xml
-.idea/**/gradle.xml
-.idea/**/libraries
-*.iws /out/
- 
-# Python #
+
+# ==========================================
+# PYTHON
+# ==========================================
+
 *.py[cod]
 *$py.class
- 
-# Distribution / packaging
-.Python build/
+.Python
+*.egg
+*.egg-info/
+.installed.cfg
+*.manifest
+*.spec
+
+# ==========================================
+# ENTORNOS VIRTUALES
+# ==========================================
+
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==========================================
+# ARCHIVOS ESTÁTICOS DJANGO
+# ==========================================
+
+# Archivos recopilados por collectstatic
+staticfiles/
+
+# IMPORTANTE:
+# NO ignorar static/
+# Aquí deben versionarse Bootstrap, DataTables,
+# imágenes, CSS y JavaScript del proyecto.
+
+# ==========================================
+# BASES DE DATOS Y BACKUPS
+# ==========================================
+
+*.bak
+*.sqlite3
+*.db
+
+# ==========================================
+# BUILD Y DISTRIBUCIÓN
+# ==========================================
+
+build/
 develop-eggs/
 dist/
 downloads/
@@ -45,65 +77,61 @@ parts/
 sdist/
 var/
 wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-*.manifest
-*.spec
- 
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
- 
-# Unit test / coverage reports
+
+# ==========================================
+# TESTING Y COBERTURA
+# ==========================================
+
 htmlcov/
 .tox/
 .coverage
 .coverage.*
-.cache
+.cache/
 .pytest_cache/
 nosetests.xml
 coverage.xml
 *.cover
 .hypothesis/
- 
-# pyenv
+
+# ==========================================
+# PYENV / MYPY
+# ==========================================
+
 .python-version
- 
-# celery
-celerybeat-schedule.*
- 
-# SageMath parsed files
-*.sage.py
- 
-# Environments
-.env
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
- 
-# mkdocs documentation
-/site
- 
-# mypy
 .mypy_cache/
- 
-# Sublime Text #
+
+# ==========================================
+# CELERY
+# ==========================================
+
+celerybeat-schedule.*
+
+# ==========================================
+# DOCUMENTACIÓN
+# ==========================================
+
+/site
+
+# ==========================================
+# IDE - PYCHARM
+# ==========================================
+
+.idea/
+*.iws
+/out/
+
+# ==========================================
+# SUBLIME TEXT
+# ==========================================
+
 *.tmlanguage.cache
 *.tmPreferences.cache
 *.stTheme.cache
 *.sublime-workspace
 *.sublime-project
- 
-# sftp configuration file
+
+# ==========================================
+# SFTP
+# ==========================================
+
 sftp-config.json
- 
-# Package control specific files Package
-Control.last-run
-Control.ca-list
-Control.ca-bundle
-Control.system-ca-bundle
-GitHub.sublime-settings
